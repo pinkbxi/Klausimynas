@@ -185,11 +185,17 @@ const EL_PRE_OPTS=[['T',1e12],['G',1e9],['M',1e6],['k',1e3],['',1],['m',1e-3],['
 /* ---------- rodinys ---------- */
 const ElView={
   area:'el',
-  leave(){ Eq.stop(true); },
+  leave(){ Eq.stop(true); EarPar.stop(); },
   render(el,sub,arg){
     const tabs=[['','Teorija'],['formules','Formulių lapas'],['uzdaviniai','Uždaviniai'],['treniruoklis','Treniruoklis'],['skaiciuotuvas','Skaičiuotuvas']];
-    Eq.stop(true);
-    const top='<div class="subtabs scroll" style="margin-bottom:14px"><a href="#/elektra"'+(sub!=='eq'?' aria-current="page"':'')+'>Elektrofizika</a><a href="#/elektra/eq"'+(sub==='eq'?' aria-current="page"':'')+'>EQ atpažinimas</a></div>';
+    Eq.stop(true); EarPar.stop();
+    const top='<div class="subtabs scroll" style="margin-bottom:14px"><a href="#/elektra"'+(sub!=='eq'&&sub!=='par'?' aria-current="page"':'')+'>Elektrofizika</a><a href="#/elektra/eq"'+(sub==='eq'?' aria-current="page"':'')+'>EQ atpažinimas</a><a href="#/elektra/par"'+(sub==='par'?' aria-current="page"':'')+'>Parametrinis EQ</a></div>';
+    if(sub==='par'){
+      const O=Object.assign({},Store.get('ear',{}));
+      el.innerHTML='<div><h2>Muzikos technologijų įvadas: parametrinis EQ</h2><p class="sub">Užduoties EQ (dažnis, stiprinimas, Q) reikia atkartoti arba panaikinti trimis slankikliais. Pagal dėstytojo „Technical Ear Trainer“ idėją.</p></div>'+top+'<section class="card" id="parbox"></section>';
+      EarPar.render($('#parbox',el),O,()=>Store.set('ear',O));
+      return;
+    }
     if(sub==='eq'){
       const O=Object.assign({ivdir:'mix',ivlvl:'easy',chlvl:'easy',chsty:'block',scl:'easy'},Store.get('ear',{}));
       el.innerHTML='<div><h2>Muzikos technologijų įvadas: EQ atpažinimas</h2><p class="sub">Muzikos technologijų įvado egzaminą sudaro elektrofizika ir EQ dažnių atpažinimas. Čia treniruojamas EQ: rožinis triukšmas, dažnis ir stiprinimas.</p></div>'+top+'<section class="card" id="eqbox"></section>';

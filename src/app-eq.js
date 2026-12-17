@@ -75,7 +75,7 @@ function eqCurve(cv,sets,q){
   const N=160, fr=new Float32Array(N); for(let i=0;i<N;i++) fr[i]=lo*Math.pow(hi/lo,i/(N-1));
   sets.forEach(s=>{
     const sum=new Float32Array(N);
-    s.bands.forEach(b=>{ const f=c.createBiquadFilter(); f.type='peaking'; f.frequency.value=b.f; f.Q.value=q; f.gain.value=b.g; const m=new Float32Array(N),p=new Float32Array(N); f.getFrequencyResponse(fr,m,p); for(let i=0;i<N;i++) sum[i]+=20*Math.log10(m[i]); });
+    s.bands.forEach(b=>{ const f=c.createBiquadFilter(); f.type='peaking'; f.frequency.value=b.f; f.Q.value=b.q||q; f.gain.value=b.g; const m=new Float32Array(N),p=new Float32Array(N); f.getFrequencyResponse(fr,m,p); for(let i=0;i<N;i++) sum[i]+=20*Math.log10(m[i]); });
     x.beginPath(); x.lineWidth=2.4; x.strokeStyle=col(s.color); x.setLineDash(s.dash?[6,4]:[]);
     for(let i=0;i<N;i++){ const X=px(fr[i]),Y=py(Math.max(-15,Math.min(15,sum[i]))); i?x.lineTo(X,Y):x.moveTo(X,Y); }
     x.stroke(); x.setLineDash([]);
