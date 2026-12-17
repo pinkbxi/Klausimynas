@@ -194,4 +194,5 @@ const Ear={
     } else mount();
   }
 };
-Views.ausis=Ear;
+/* skiltis „Ausis“ panaikinta; kodas paliktas tik bendroms funkcijoms */
+Views.ausis={area:'home',render(el){ location.replace('#/'); },leave(){}};
