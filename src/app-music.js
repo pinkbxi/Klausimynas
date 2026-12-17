@@ -1,11 +1,12 @@
 /* ===================== MUZIKOS ISTORIJA: 20 KLAUSIMŲ ===================== */
+function musTabs(cur){return '<div class="subtabs scroll" style="margin-bottom:14px"><a href="#/muzika"'+(cur==='q'?' aria-current="page"':'')+'>20 klausimų</a><a href="#/egzaminas"'+(cur==='e'?' aria-current="page"':'')+'>Egzaminas: tvarka, rubrika, simuliatorius</a></div>';}
 const Music={
   area:'music',
   render(el,arg){
     const learned=Store.get('learned',{}); const open=arg&&!isNaN(+arg)?+arg:null;
     const groups=[...new Set(MQA.map(q=>q.g))];
     const cnt=Object.keys(learned).filter(k=>learned[k]).length;
-    el.innerHTML='<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h2>Muzikos istorija: 20 klausimų</h2><p class="sub">Atsakymų planai pagal egzamino rubriką: esmė, sąvokos, pavyzdžiai, palyginimas.</p></div><div style="min-width:200px"><div class="muted mono" style="font-size:13px" id="prog">Išmokta '+cnt+' / 20</div><div class="bar" style="margin-top:6px"><i id="progb" style="width:'+cnt/20*100+'%"></i></div></div></div>'+
+    el.innerHTML=musTabs('q')+'<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h2>Muzikos istorija: 20 klausimų</h2><p class="sub">Atsakymų planai pagal egzamino rubriką: esmė, sąvokos, pavyzdžiai, palyginimas.</p></div><div style="min-width:200px"><div class="muted mono" style="font-size:13px" id="prog">Išmokta '+cnt+' / 20</div><div class="bar" style="margin-top:6px"><i id="progb" style="width:'+cnt/20*100+'%"></i></div></div></div>'+
     '<div class="note card" style="padding:12px 14px;font-size:14px"><strong>Pastaba.</strong> Tai mokymosi planai, sudaryti pagal klausimų sąrašą ir XX a. muzikos istoriją (šaltiniai: Nakas, Griffiths, Taruskin, Ross, Hanning ir Burkholder). Datas ir faktus palyginkite su paskaitų užrašais ir savo literatūra.</div>'+
     '<div class="row"><input type="text" id="qs" placeholder="Ieškoti: kompozitorius, sąvoka, kūrinys..." style="max-width:380px"><div class="seg" id="qf"><button class="chip" type="button" data-f="all" aria-pressed="true">Visi</button><button class="chip" type="button" data-f="todo" aria-pressed="false">Neišmokti</button><button class="chip" type="button" data-f="done" aria-pressed="false">Išmokti</button></div></div>'+
     '<div class="qgrid" id="ql"></div>';
@@ -45,16 +46,16 @@ const RUBRIC=[
  {k:'Aiškumas ir struktūra',max:0.5,step:0.5,desc:['0 – chaotiškas, sunkiai suprantamas','0,5 – aiškus, nuoseklus']}
 ];
 const Exam={
-  area:'exam', sim:null,
+  area:'music', sim:null,
   render(el,arg){
     const dates=Store.get('dates',{});
-    el.innerHTML='<div><h2>Muzikos istorijos egzaminas</h2><p class="sub">Tvarka, vertinimo kriterijai ir simuliatorius galioja tik <strong>XX a. muzikos istorijos</strong> egzaminui. Logikos ir elektrofizikos (muzikos technologijų įvado) atsiskaitymams jų netaikykite.</p></div>'+
+    el.innerHTML=musTabs('e')+'<div><h2>Muzikos istorijos egzaminas</h2><p class="sub">Tvarka, vertinimo kriterijai ir simuliatorius galioja tik <strong>XX a. muzikos istorijos</strong> egzaminui. Logikos ir elektrofizikos (muzikos technologijų įvado) atsiskaitymams jų netaikykite.</p></div>'+
     '<div class="grid g2"><section class="card"><h3>Muzikos istorijos egzamino tvarka</h3><ul style="margin:10px 0 0;padding-left:20px"><li>Studentas išsitraukia <strong>2 klausimus</strong> iš bendro 20 klausimų sąrašo.</li><li>Atsako žodžiu.</li><li>Rekomenduojama <strong>5–7 min.</strong> vienam klausimui.</li><li>Maksimalus įvertinimas: <strong>10 balų</strong> (1 klausimas = iki 5 balų).</li></ul></section>'+
     '<section class="card"><h3>Visų egzaminų datos</h3><p class="sub">Pagal tvarkaraštį: muzikos istorija 2027-01-05, 13:30–15:00, aud. 106. Logikos pagrindai 2027-01-07, 11:00–12:30 arba 13:30–15:00, aud. 016. Muzikos technologijų įvadas (elektrofizika) 2027-01-18, 15:00–16:30, aud. 209. Datas galite pakeisti.</p><div class="grid g2" style="margin-top:10px"><div class="fld"><label class="lbl" for="dm">Muzikos istorija</label><input type="date" id="dm" value="'+esc(dates.music||'')+'"></div><div class="fld"><label class="lbl" for="de">Elektrofizika (muzikos technologijų įvadas)</label><input type="date" id="de" value="'+esc(dates.el||'')+'"></div><div class="fld"><label class="lbl" for="dl">Logika</label><input type="date" id="dl" value="'+esc(dates.logic||'')+'"></div></div><div class="muted" id="dleft" style="margin-top:8px;font-size:14px"></div></section></div>'+
     '<section class="card"><h3>Muzikos istorijos vertinimo rubrika (1 klausimas = 5 balai)</h3><div class="scroll" style="margin-top:8px"><table><thead><tr><th>Kategorija</th><th>Balai</th><th>Lygiai</th></tr></thead><tbody>'+RUBRIC.map(r=>'<tr><td>'+esc(r.k)+'</td><td class="mono">'+String(r.max).replace('.',',')+'</td><td>'+r.desc.map(esc).join('<br>')+'</td></tr>').join('')+'</tbody></table></div><p class="muted" style="margin-top:10px;font-size:14px">Kiekvienas klausimas vertinamas pagal tas pačias 5 kategorijas: 2 + 1 + 1 + 0,5 + 0,5 = 5.</p></section>'+
     '<section class="card" id="simcard"></section>'+
     '<section class="card"><h3>Literatūros šaltiniai</h3><ol style="margin:10px 0 0;padding-left:22px">'+MUSIC_LIT.map(l=>'<li style="margin-bottom:6px">'+esc(l)+'</li>').join('')+'</ol></section>'+
-    '<section class="card"><h3>Kiti egzaminai</h3><p class="muted" style="margin:6px 0 0">Logikos ir elektrofizikos atsiskaitymams ši tvarka ir rubrika netaikoma, jiems skirta treniruotė: <a href="#/logika/treniruoklis">Logika</a>, <a href="#/elektra/treniruoklis">Elektrofizika</a>.</p></section>';
+    '<section class="card"><h3>Kiti egzaminai</h3><p class="muted" style="margin:6px 0 0">Logikos ir elektrofizikos atsiskaitymams ši tvarka ir rubrika netaikoma, jiems skirta treniruotė: <a href="#/logika/treniruoklis">Logika</a>, <a href="#/elektra/treniruoklis">Muzikos tech (elektrofizika ir EQ)</a>.</p></section>';
     const upd=()=>{ const d=Store.get('dates',{}); const t=(k,l)=>{ if(!d[k]) return l+': data nenustatyta'; const days=Math.ceil((new Date(d[k]+'T00:00:00')-new Date())/864e5); return l+': '+(days>0?('liko '+days+' d.'):days===0?'šiandien':'praėjo'); }; $('#dleft',el).innerHTML=t('music','Muzika')+'<br>'+t('logic','Logika')+(d.el?'<br>'+t('el','Elektrofizika'):''); };
     $('#dm',el).onchange=e=>{const d=Store.get('dates',{});d.music=e.target.value;Store.set('dates',d);upd();};
     $('#de',el).onchange=e=>{const d=Store.get('dates',{});d.el=e.target.value;Store.set('dates',d);upd();};

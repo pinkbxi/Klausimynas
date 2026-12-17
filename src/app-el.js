@@ -185,10 +185,18 @@ const EL_PRE_OPTS=[['T',1e12],['G',1e9],['M',1e6],['k',1e3],['',1],['m',1e-3],['
 /* ---------- rodinys ---------- */
 const ElView={
   area:'el',
+  leave(){ Eq.stop(true); },
   render(el,sub,arg){
     const tabs=[['','Teorija'],['formules','Formulių lapas'],['uzdaviniai','Uždaviniai'],['treniruoklis','Treniruoklis'],['skaiciuotuvas','Skaičiuotuvas']];
-    const B0=document.createElement('div');
-    el.innerHTML='<div><h2>Elektrofizika</h2><p class="sub">Teorija, formulės, tavo uždavinių sąrašai, treniruoklis su skaičiavimais ir skaičiuotuvas.</p></div>'+subtabs('elektra',tabs,sub||'')+'<section id="elb"></section>';
+    Eq.stop(true);
+    const top='<div class="subtabs scroll" style="margin-bottom:14px"><a href="#/elektra"'+(sub!=='eq'?' aria-current="page"':'')+'>Elektrofizika</a><a href="#/elektra/eq"'+(sub==='eq'?' aria-current="page"':'')+'>EQ atpažinimas</a></div>';
+    if(sub==='eq'){
+      const O=Object.assign({ivdir:'mix',ivlvl:'easy',chlvl:'easy',chsty:'block',scl:'easy'},Store.get('ear',{}));
+      el.innerHTML='<div><h2>Muzikos technologijos</h2><p class="sub">Muzikos technologijų įvado egzaminą sudaro elektrofizika ir EQ dažnių atpažinimas. Čia treniruojamas EQ: rožinis triukšmas, dažnis ir stiprinimas.</p></div>'+top+'<section class="card" id="eqbox"></section>';
+      EarEq.render($('#eqbox',el),O,()=>Store.set('ear',O));
+      return;
+    }
+    el.innerHTML='<div><h2>Muzikos technologijos: elektrofizika</h2><p class="sub">Muzikos technologijų įvado egzaminą sudaro elektrofizika ir EQ atpažinimas. Čia elektrofizika: teorija, formulės, uždaviniai, treniruoklis ir skaičiuotuvas.</p></div>'+top+subtabs('elektra',tabs,sub||'')+'<section id="elb"></section>';
     const B=$('#elb',el);
     if(sub==='formules') this.formulas(B);
     else if(sub==='uzdaviniai') this.problems(B,arg);

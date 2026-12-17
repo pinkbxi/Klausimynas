@@ -128,9 +128,10 @@ const Ear={
   render(el,sub){
     const O=Object.assign({ivdir:'mix',ivlvl:'easy',chlvl:'easy',chsty:'block',scl:'easy'},Store.get('ear',{}));
     const save=()=>Store.set('ear',O);
-    const tabs=[['','Intervalai'],['akordai','Akordai'],['gamos','Gamos ir modusai'],['xx','XX a. skambesiai'],['eq','EQ (dažniai)'],['zinynas','Žinynas']];
+    const tabs=[['','Intervalai'],['akordai','Akordai'],['gamos','Gamos ir modusai'],['xx','XX a. skambesiai'],['zinynas','Žinynas']];
+    if(sub==='eq'){ location.hash='#/elektra/eq'; return; }
     Eq.stop(true); const mode=['akordai','gamos','xx','eq','zinynas'].includes(sub)?sub:'int';
-    el.innerHTML='<div><h2>Ausies lavinimas</h2><p class="sub">Techninis klausos lavinimas: intervalai, akordai, gamos, XX a. skambesiai ir EQ dažnių atpažinimas su rožiniu triukšmu. Garsas sintezuojamas čia pat, interneto nereikia.</p></div>'+
+    el.innerHTML='<div><h2>Ausies lavinimas</h2><p class="sub">Techninis klausos lavinimas: intervalai, akordai, gamos, XX a. skambesiai. EQ dažnių atpažinimas perkeltas į skiltį „Muzikos tech“. Garsas sintezuojamas čia pat, interneto nereikia.</p></div>'+
       subtabs('ausis',tabs,sub||'')+'<section class="card" id="ear"></section>';
     const box=$('#ear',el);
     const chips=(label,key,items)=>'<div class="fld"><span class="lbl">'+label+'</span><div class="seg" style="margin-top:6px" data-key="'+key+'">'+items.map(([k,l])=>'<button class="chip" type="button" data-k="'+k+'" aria-pressed="'+(O[key]===k)+'">'+l+'</button>').join('')+'</div></div>';

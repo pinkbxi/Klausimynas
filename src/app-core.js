@@ -49,7 +49,7 @@ function navigate(){
   if(curView&&curView.leave){try{curView.leave();}catch(e){}}
   curView=view;
   document.body.dataset.area=view.area||'home';
-  $$('#nav a').forEach(a=>{ if(a.dataset.v===name) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  $$('#nav a').forEach(a=>{ if(a.dataset.v===(name==='egzaminas'?'muzika':name)) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   const el=$('#view'); el.innerHTML='';
   view.render(el,parts[1],parts[2]);
   if(!view.keepScroll) window.scrollTo(0,0);
