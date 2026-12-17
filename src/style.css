@@ -1,4 +1,4 @@
-/* Išdėstymas: viršutinė juosta + viena kolona turinio; muzika = gintarinė, logika = žydra; apačioje išsiskleidžianti konsolė. */
+/* Išdėstymas: viršutinė juosta + viena kolona turinio; muzika = gintarinė, logika = žydra. */
 :root{
   --bg:#f3f4f9; --surface:#ffffff; --surface2:#eceef8; --ink:#10142a; --muted:#566086; --line:#d8dcec;
   --music:#b45f06; --music-bg:#fdeed8; --logic:#0a7898; --logic-bg:#d9f1f8;
@@ -26,7 +26,7 @@ body[data-area="home"]{--acc:var(--logic);--acc-bg:var(--logic-bg)}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);padding-bottom:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);padding-bottom:40px}
 h1,h2,h3,h4{font-family:var(--f-head);margin:0;text-wrap:balance;letter-spacing:-.01em;line-height:1.2}
 h1{font-size:clamp(30px,5vw,46px)} h2{font-size:22px} h3{font-size:17px} h4{font-size:15px}
 p{margin:0 0 10px} a{color:var(--acc)}
@@ -197,17 +197,7 @@ details .in{padding:0 14px 14px}
 .verdict{padding:12px 14px;border-radius:10px;font-weight:600;margin-top:12px}
 .verdict.ok{background:var(--good-bg);color:var(--good)} .verdict.no{background:var(--bad-bg);color:var(--bad)}
 
-/* konsolė */
-#console{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--term-bg);color:var(--term-fg);font:13px/1.6 var(--f-mono);border-top:2px solid var(--term-acc);height:min(46vh,420px);display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.4);padding-bottom:env(safe-area-inset-bottom,0px)}
-#console .bar2{display:flex;justify-content:space-between;align-items:center;padding:6px 14px;color:var(--term-dim);font-size:12px;border-bottom:1px solid #1e2748}
-#console .bar2 button{background:none;border:0;color:var(--term-dim);font:inherit}
-#cout{flex:1;overflow:auto;padding:8px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
-#cout .c{color:var(--term-acc)} #cout .e{color:var(--term-err)} #cout .o{color:var(--term-ok)} #cout .d{color:var(--term-dim)}
-#cout a{color:var(--term-acc)}
-#cin{display:flex;gap:8px;align-items:center;padding:8px 14px;border-top:1px solid #1e2748}
-#cin span{color:var(--term-acc)}
-#cin input{flex:1;background:transparent;border:0;color:var(--term-fg);font:inherit;padding:0;outline:none;min-width:0}
-#fab{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--term-bg);color:var(--term-acc);border:1px solid #28325e;border-radius:12px;padding:10px 14px;font:700 14px var(--f-mono);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+
 footer{max-width:1000px;margin:24px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));color:var(--muted);font-size:13px}
 
 @media (max-width:620px){

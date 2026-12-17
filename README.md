@@ -1,4 +1,4 @@
-# Sesijos konsolė
+# Sesijos centras
 
 Vieta mokytis sesijai: **muzikos istorija** ir **teiginių logika**. Viena statinė svetainė (`index.html`), be serverio ir be diegimo. Duomenys (išmokti klausimai, rezultatai, datos) saugomi tik naršyklės `localStorage`.
 
@@ -11,22 +11,10 @@ Vieta mokytis sesijai: **muzikos istorija** ir **teiginių logika**. Viena stati
 | **Muzikos istorija** | 20 klausimų su atsakymų planais, sąvokomis, pavyzdžiais, paieška, „išmokta“ žymėjimu |
 | **Egzaminas** | Tvarka ir vertinimo rubrika, simuliatorius (atsitiktiniai klausimai, laikmatis, savęs vertinimas iš 10), literatūra, datos |
 | **Logika** | Temų santraukos (6, 7, 9, 14, 15), 9 išvedimo ir 10 ekvivalencijos taisyklių, treniruoklis (6 režimai), teisingumo lentelės, įrodymų tikrintuvas |
-| **Konsolė** | Terminalo stiliaus komandų langas, atidaromas klavišu `` ` `` arba `Ctrl+K`. Reikia slaptažodžio |
 
-### Konsolės komandos
+### Logikos įvestis
 
-`help`, `go`, `q`, `rule`, `tt`, `proof`, `search`, `stats`, `date`, `theme`, `reset confirm`, `clear`, `logout`, `about`
-
-Pavyzdžiai:
-
-```
-tt A > B ; A ∴ B
-rule MP
-proof 1. A>B | 2. A.C /∴ B | 3. A Simp 2 | 4. B MP 1, 3
-go logika
-```
-
-Logikos įvestyje galima rašyti `~ ! ¬`, `· . & ∧`, `v | ∨`, `> ->  →`, `= <-> ≡` ir skliaustus `( ) [ ] { }`.
+Teisingumo lentelėse, treniruoklyje ir įrodymų tikrintuve galima rašyti `~ ! ¬`, `· . & ∧`, `v | ∨`, `> ->  →`, `= <-> ≡` ir skliaustus `( ) [ ] { }`.
 
 ## Paleidimas
 
@@ -54,5 +42,4 @@ python3 build.py     # rašo į dist/index.html
 ## Pastabos
 
 - Muzikos atsakymų planai yra mokymosi pagalbinė medžiaga, sudaryta ne iš paskaitų užrašų. Palyginkite su paskaitomis ir literatūra (Griffiths, Taruskin, Ross, Burkholder).
-- Konsolės slaptažodis tikrinamas naršyklėje (PBKDF2 maiša kode). Tai užraktas nuo atsitiktinių lankytojų, o ne tikra apsauga: visas kodas viešas.
 - „Kantata apie Staliną“ kompozitorius šaltinyje nenurodytas.

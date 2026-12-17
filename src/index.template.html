@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sesijos konsolė</title>
+<title>Sesijos centras</title>
 <meta name="description" content="Muzikos istorijos ir logikos egzaminų pasiruošimas: klausymo testas, 20 klausimų, logikos treniruoklis ir įrodymų tikrintuvas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 </head>
 <body data-area="home">
 <header class="top"><div class="top-in">
-  <a class="brand" href="#/"><b>›_</b><span class="full">Sesijos konsolė</span></a>
+  <a class="brand" href="#/"><b>›_</b><span class="full">Sesijos centras</span></a>
   <nav id="nav" aria-label="Pagrindinė navigacija">
     <a href="#/" data-v="home">Pradžia</a>
     <a href="#/klausymas" data-v="klausymas">Klausymas</a>
@@ -23,7 +23,6 @@
     <a href="#/egzaminas" data-v="egzaminas">Egzaminas</a>
   </nav>
   <button class="cbtn" id="themeBtn" type="button" title="Tema" aria-label="Keisti temą">◐</button>
-  <button class="cbtn" id="cbtn" type="button" title="Konsolė ( ` arba Ctrl+K )" aria-label="Atidaryti konsolę">›_</button>
 </div></header>
 
 <div class="wrap">
@@ -48,13 +47,6 @@
   <main id="view"></main>
 </div>
 <footer><p>Medžiaga paruošta pagal įkeltus egzaminų failus. Duomenys saugomi tik šioje naršyklėje.</p></footer>
-
-<button id="fab" type="button" aria-label="Atidaryti konsolę">›_ konsolė</button>
-<aside id="console" hidden aria-label="Konsolė">
-  <div class="bar2"><span>sesijos-konsolė · Tab papildo · ↑↓ istorija · Esc uždaro</span><button id="cclose" type="button" aria-label="Uždaryti">✕</button></div>
-  <div id="cout" role="log"></div>
-  <div id="cin"><span>›</span><input id="cinput" type="text" autocomplete="off" spellcheck="false" aria-label="Komanda" placeholder="help"></div>
-</aside>
 
 <script>
 /*JS*/
