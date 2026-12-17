@@ -11,7 +11,7 @@ Pavadinimas: muzikoje *modusas* yra gama, logikoje *modus ponens* yra išvedimo 
 | **Muzikos istorija** | 20 klausimų su atsakymų planais, sąvokomis, pavyzdžiais, paieška, „išmokta“ žymėjimu |
 | **Muzikos istorija: egzaminas** (antra tos pačios skilties kortelė) | Tik muzikos istorijai: tvarka ir vertinimo rubrika, simuliatorius (atsitiktiniai klausimai, laikmatis, savęs vertinimas iš 10), literatūra, datos |
 | **Muzikos technologijų įvadas** (elektrofizika + EQ atpažinimas) | **EQ treniruoklis su rožiniu triukšmu** (dažnio atpažinimas, atitikimas pagal atmintį, stiprinimas/slopinimas ir dB; nustatomi skiriamoji geba, juostos, ±dB, Q, diapazonas). Elektrofizika: Teorija pagal kurso skaidres (elektrostatika, kondensatoriai, nuolatinė ir kintamoji srovė, magnetizmas, puslaidininkiai, garso technikos taikymai), formulių lapas, visi 228 uždaviniai iš dėstytojo sąrašų su žymėjimu „išspręsta“, treniruoklis su atsitiktiniais skaičiavimo uždaviniais (28 tipai, su sprendimu ir dažnomis klaidomis) bei sąvokų klausimais, skaičiuotuvas (38 formulės su SI priešdėliais) |
-| **Logika** | Temų santraukos (6, 7, 9, 14, 15), 9 išvedimo ir 10 ekvivalencijos taisyklių, treniruoklis (6 režimai), teisingumo lentelės, įrodymų tikrintuvas |
+| **Teiginių logika** | Temų santraukos (6, 7, 9, 14, 15), 9 išvedimo ir 10 ekvivalencijos taisyklių, treniruoklis (6 režimai), teisingumo lentelės, įrodymų tikrintuvas |
 
 ### Logikos įvestis
 

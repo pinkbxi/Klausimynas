@@ -81,7 +81,7 @@ const Logic={
   area:'logic',
   render(el,sub){
     sub=sub||'santrauka';
-    el.innerHTML='<div class="row" style="justify-content:space-between"><div><h2>Logika</h2><p class="sub">Teiginių logika, išvedimo ir ekvivalencijos taisyklės, tiesioginis išvedimas.</p></div>'+subtabs('logika',[['santrauka','Santrauka'],['taisykles','Taisyklės'],['treniruoklis','Treniruoklis'],['lentele','Teisingumo lentelė'],['irodymai','Įrodymų tikrintuvas']],sub)+'</div><div id="lb"></div>';
+    el.innerHTML='<div class="row" style="justify-content:space-between"><div><h2>Teiginių logika</h2><p class="sub">Išvedimo ir ekvivalencijos taisyklės, tiesioginis išvedimas.</p></div>'+subtabs('logika',[['santrauka','Santrauka'],['taisykles','Taisyklės'],['treniruoklis','Treniruoklis'],['lentele','Teisingumo lentelė'],['irodymai','Įrodymų tikrintuvas']],sub)+'</div><div id="lb"></div>';
     const B=$('#lb',el); (this[sub]||this.santrauka).call(this,B);
   },
   santrauka(B){

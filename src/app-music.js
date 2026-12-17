@@ -49,12 +49,12 @@ const Exam={
   area:'music', sim:null,
   render(el,arg){
     const dates=Store.get('dates',{});
-    el.innerHTML=musTabs('e')+'<div><h2>Muzikos istorijos egzaminas</h2><p class="sub">Tvarka, vertinimo kriterijai ir simuliatorius galioja tik <strong>XX a. muzikos istorijos</strong> egzaminui. Logikos ir muzikos technologijų įvado atsiskaitymams jų netaikykite.</p></div>'+
+    el.innerHTML=musTabs('e')+'<div><h2>Muzikos istorijos egzaminas</h2><p class="sub">Tvarka, vertinimo kriterijai ir simuliatorius galioja tik <strong>XX a. muzikos istorijos</strong> egzaminui. Teiginių logikos ir muzikos technologijų įvado atsiskaitymams jų netaikykite.</p></div>'+
     '<section class="card"><h3>Muzikos istorijos egzamino tvarka</h3><ul style="margin:10px 0 0;padding-left:20px"><li>Studentas išsitraukia <strong>2 klausimus</strong> iš bendro 20 klausimų sąrašo.</li><li>Atsako žodžiu.</li><li>Rekomenduojama <strong>5–7 min.</strong> vienam klausimui.</li><li>Maksimalus įvertinimas: <strong>10 balų</strong> (1 klausimas = iki 5 balų).</li></ul></section>'+
     '<section class="card"><h3>Muzikos istorijos vertinimo rubrika (1 klausimas = 5 balai)</h3><div class="scroll" style="margin-top:8px"><table><thead><tr><th>Kategorija</th><th>Balai</th><th>Lygiai</th></tr></thead><tbody>'+RUBRIC.map(r=>'<tr><td>'+esc(r.k)+'</td><td class="mono">'+String(r.max).replace('.',',')+'</td><td>'+r.desc.map(esc).join('<br>')+'</td></tr>').join('')+'</tbody></table></div><p class="muted" style="margin-top:10px;font-size:14px">Kiekvienas klausimas vertinamas pagal tas pačias 5 kategorijas: 2 + 1 + 1 + 0,5 + 0,5 = 5.</p></section>'+
     '<section class="card" id="simcard"></section>'+
     '<section class="card"><h3>Literatūros šaltiniai</h3><ol style="margin:10px 0 0;padding-left:22px">'+MUSIC_LIT.map(l=>'<li style="margin-bottom:6px">'+esc(l)+'</li>').join('')+'</ol></section>'+
-    '<section class="card"><h3>Kiti egzaminai</h3><p class="muted" style="margin:6px 0 0">Logikos ir muzikos technologijų įvado atsiskaitymams ši tvarka ir rubrika netaikoma, jiems skirta treniruotė: <a href="#/logika/treniruoklis">Logika</a>, <a href="#/elektra/treniruoklis">Muzikos technologijų įvadas</a>.</p></section>';
+    '<section class="card"><h3>Kiti egzaminai</h3><p class="muted" style="margin:6px 0 0">Teiginių logikos ir muzikos technologijų įvado atsiskaitymams ši tvarka ir rubrika netaikoma, jiems skirta treniruotė: <a href="#/logika/treniruoklis">Logika</a>, <a href="#/elektra/treniruoklis">Muzikos technologijų įvadas</a>.</p></section>';
     this.el=el; const pre=arg&&!isNaN(+arg)?+arg:null; this.simStart(pre);
     if(pre!==null) setTimeout(()=>$('#simcard',el).scrollIntoView({block:'start'}),60);
   },
