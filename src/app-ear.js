@@ -30,7 +30,7 @@ const Aud={
   /* events: [{m:[midi...], at:sekundės, d:trukmė}] */
   play(events,onStart,onEnd){
     const c=this.init(); if(!c) return 0;
-    this.stop();
+    this.stop(); if(typeof Eq!=='undefined') Eq.stop(true);
     const t0=c.currentTime+.06; let end=0;
     events.forEach(e=>{ const v=.42/Math.sqrt(e.m.length); e.m.forEach(m=>this.tone(m,t0+e.at,e.d,v)); end=Math.max(end,e.at+e.d); });
     if(onStart) onStart();
@@ -124,13 +124,13 @@ function earQuestion(items,correct,title,eventsFn,explainHtml){
 
 const Ear={
   area:'ear',
-  leave(){ Aud.stop(); },
+  leave(){ Aud.stop(); Eq.stop(true); },
   render(el,sub){
     const O=Object.assign({ivdir:'mix',ivlvl:'easy',chlvl:'easy',chsty:'block',scl:'easy'},Store.get('ear',{}));
     const save=()=>Store.set('ear',O);
-    const tabs=[['','Intervalai'],['akordai','Akordai'],['gamos','Gamos ir modusai'],['xx','XX a. skambesiai'],['zinynas','Žinynas']];
-    const mode=['akordai','gamos','xx','zinynas'].includes(sub)?sub:'int';
-    el.innerHTML='<div><h2>Ausies lavinimas</h2><p class="sub">Techninis klausos lavinimas: intervalai, akordai, gamos, modusai ir XX a. skambesiai. Garsas sintezuojamas čia pat, interneto nereikia.</p></div>'+
+    const tabs=[['','Intervalai'],['akordai','Akordai'],['gamos','Gamos ir modusai'],['xx','XX a. skambesiai'],['eq','EQ (dažniai)'],['zinynas','Žinynas']];
+    Eq.stop(true); const mode=['akordai','gamos','xx','eq','zinynas'].includes(sub)?sub:'int';
+    el.innerHTML='<div><h2>Ausies lavinimas</h2><p class="sub">Techninis klausos lavinimas: intervalai, akordai, gamos, XX a. skambesiai ir EQ dažnių atpažinimas su rožiniu triukšmu. Garsas sintezuojamas čia pat, interneto nereikia.</p></div>'+
       subtabs('ausis',tabs,sub||'')+'<section class="card" id="ear"></section>';
     const box=$('#ear',el);
     const chips=(label,key,items)=>'<div class="fld"><span class="lbl">'+label+'</span><div class="seg" style="margin-top:6px" data-key="'+key+'">'+items.map(([k,l])=>'<button class="chip" type="button" data-k="'+k+'" aria-pressed="'+(O[key]===k)+'">'+l+'</button>').join('')+'</div></div>';
@@ -174,7 +174,9 @@ const Ear={
       },'ear_xx','XX a. skambesiai');
     }
 
-    if(mode==='zinynas'){
+    if(mode==='eq'){
+      EarEq.render(box,O,save);
+    } else if(mode==='zinynas'){
       const items=[]; const reg=ev=>items.push(ev)-1;
       const sect=(t,rows)=>'<h3 style="margin:18px 0 8px">'+t+'</h3><div class="earref">'+rows.join('')+'</div>';
       const row=(name,note,evs)=>'<div class="erow"><button class="ibtn" type="button" data-p="'+reg(evs)+'" aria-label="Groti: '+esc(name)+'">▶</button><div><b>'+esc(name)+'</b><div class="muted" style="font-size:13px">'+esc(note)+'</div></div></div>';
@@ -183,8 +185,11 @@ const Ear={
         sect('Intervalai (kylantys)',EAR_IV.map(x=>row(x[1],x[2],evInterval(R,x[0],'up'))))+
         sect('Akordai',EAR_CH.map(x=>row(x[1],x[3],evChord(R,x[2],'block'))))+
         sect('Gamos ir modusai',EAR_SC.map(x=>row(x[1],x[3],evScale(R,x[2]))))+
-        sect('XX a. skambesiai',EAR_XX.map(x=>row(x[1],x[3],evBlock(R-6,x[2]))));
+        sect('XX a. skambesiai',EAR_XX.map(x=>row(x[1],x[3],evBlock(R-6,x[2]))))+
+        '<h3 style="margin:18px 0 8px">EQ dažniai (rožinis triukšmas, +9 dB, Q 2)</h3><p class="muted" style="margin:0 0 8px;font-size:14px">Girdėsite 1 s originalo, tada paryškintą dažnių rajoną.</p><div class="earref">'+
+        EQ_CHAR.map(c=>'<div class="erow"><button class="ibtn" type="button" data-eq="'+c[0]+'" aria-label="Groti EQ pavyzdį '+eqHz(c[0])+'">▶</button><div><b>'+eqHz(c[0])+'</b><div class="muted" style="font-size:13px">'+esc(c[1])+'</div></div></div>').join('')+'</div>';
       $$('[data-p]',box).forEach(b=>b.onclick=()=>Aud.play(items[+b.dataset.p]));
+      $$('[data-eq]',box).forEach(b=>b.onclick=()=>EarEq.demo(+b.dataset.eq));
     } else mount();
   }
 };

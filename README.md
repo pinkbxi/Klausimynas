@@ -8,7 +8,7 @@ Pavadinimas: muzikoje *modusas* yra gama, logikoje *modus ponens* yra išvedimo 
 |---|---|
 | **Pradžia** | Laiko skaičiuokliai iki atsiskaitymų, pažangos suvestinė |
 | **Klausymas** | 14 temų, 68 kūriniai (YouTube). Žinotiniems reikia atspėti stilių, pavadinimą ir kompozitorių, stiliaus atpažinimo kūriniams – tik stilių. Pavadinimas paslėptas, atsakymų tikrinimas toleruoja rašybos klaidas |
-| **Ausis** | Techninis klausos lavinimas (garsas sintezuojamas naršyklėje, Web Audio): intervalai (kylantys, krintantys, kartu), akordai, gamos ir modusai, XX a. skambesiai (kvartų akordas, klasteris, Tristano, Petruškos, mistinis akordas), žinynas su pavyzdžiais |
+| **Ausis** | Techninis klausos lavinimas (garsas sintezuojamas naršyklėje, Web Audio): intervalai (kylantys, krintantys, kartu), akordai, gamos ir modusai, XX a. skambesiai (kvartų akordas, klasteris, Tristano, Petruškos, mistinis akordas), **EQ treniruoklis su rožiniu triukšmu** (dažnio atpažinimas, atitikimas pagal atmintį, stiprinimas/slopinimas ir dB; nustatomi oktavos skiriamoji geba, juostų skaičius, ±dB, Q, dažnių diapazonas; EQ kreivės vaizdas), žinynas su pavyzdžiais |
 | **Muzikos istorija** | 20 klausimų su atsakymų planais, sąvokomis, pavyzdžiais, paieška, „išmokta“ žymėjimu |
 | **Egzaminas** | Tvarka ir vertinimo rubrika, simuliatorius (atsitiktiniai klausimai, laikmatis, savęs vertinimas iš 10), literatūra, datos |
 | **Logika** | Temų santraukos (6, 7, 9, 14, 15), 9 išvedimo ir 10 ekvivalencijos taisyklių, treniruoklis (6 režimai), teisingumo lentelės, įrodymų tikrintuvas |
@@ -38,7 +38,7 @@ Atidarius failą tiesiogiai (`file://`) arba iš programėlių peržiūros YouTu
 python3 build.py     # rašo į dist/index.html
 ```
 
-`src/` turinys: `data-music.js` (temos, kūriniai, 20 klausimų), `data-logic.js` (santraukos, pavyzdžiai), `app-ear.js` (ausies lavinimas), `logic-engine.js` (analizatorius, taisyklės, įrodymų tikrintuvas), `app-*.js` (rodiniai), `style.css`, `index.template.html`.
+`src/` turinys: `data-music.js` (temos, kūriniai, 20 klausimų), `data-logic.js` (santraukos, pavyzdžiai), `app-ear.js` ir `app-eq.js` (ausies lavinimas, EQ treniruoklis), `logic-engine.js` (analizatorius, taisyklės, įrodymų tikrintuvas), `app-*.js` (rodiniai), `style.css`, `index.template.html`.
 
 ## Pastabos
 
