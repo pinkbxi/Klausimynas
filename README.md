@@ -11,6 +11,7 @@ Pavadinimas: muzikoje *modusas* yra gama, logikoje *modus ponens* yra išvedimo 
 | **Ausis** | Techninis klausos lavinimas (garsas sintezuojamas naršyklėje, Web Audio): intervalai (kylantys, krintantys, kartu), akordai, gamos ir modusai, XX a. skambesiai (kvartų akordas, klasteris, Tristano, Petruškos, mistinis akordas), **EQ treniruoklis su rožiniu triukšmu** (dažnio atpažinimas, atitikimas pagal atmintį, stiprinimas/slopinimas ir dB; nustatomi oktavos skiriamoji geba, juostų skaičius, ±dB, Q, dažnių diapazonas; EQ kreivės vaizdas), žinynas su pavyzdžiais |
 | **Muzikos istorija** | 20 klausimų su atsakymų planais, sąvokomis, pavyzdžiais, paieška, „išmokta“ žymėjimu |
 | **Egzaminas** | Tvarka ir vertinimo rubrika, simuliatorius (atsitiktiniai klausimai, laikmatis, savęs vertinimas iš 10), literatūra, datos |
+| **Elektrofizika** | Teorija pagal kurso skaidres (elektrostatika, kondensatoriai, nuolatinė ir kintamoji srovė, magnetizmas, puslaidininkiai, garso technikos taikymai), formulių lapas, visi 228 uždaviniai iš dėstytojo sąrašų su žymėjimu „išspręsta“, treniruoklis su atsitiktiniais skaičiavimo uždaviniais (28 tipai, su sprendimu ir dažnomis klaidomis) bei sąvokų klausimais, skaičiuotuvas (38 formulės su SI priešdėliais) |
 | **Logika** | Temų santraukos (6, 7, 9, 14, 15), 9 išvedimo ir 10 ekvivalencijos taisyklių, treniruoklis (6 režimai), teisingumo lentelės, įrodymų tikrintuvas |
 
 ### Logikos įvestis
@@ -28,6 +29,8 @@ python3 -m http.server 8000
 # tada http://localhost:8000
 ```
 
+Teksto dydį galima keisti mygtuku „Aa“ viršuje (100 / 115 / 130 %).
+
 Atidarius failą tiesiogiai (`file://`) arba iš programėlių peržiūros YouTube grotuvas neveiks, nes YouTube užblokuoja įterpimą.
 
 ## Kūrimas iš šaltinių
@@ -38,7 +41,7 @@ Atidarius failą tiesiogiai (`file://`) arba iš programėlių peržiūros YouTu
 python3 build.py     # rašo į dist/index.html
 ```
 
-`src/` turinys: `data-music.js` (temos, kūriniai, 20 klausimų), `data-logic.js` (santraukos, pavyzdžiai), `app-ear.js` ir `app-eq.js` (ausies lavinimas, EQ treniruoklis), `logic-engine.js` (analizatorius, taisyklės, įrodymų tikrintuvas), `app-*.js` (rodiniai), `style.css`, `index.template.html`.
+`src/` turinys: `data-music.js` (temos, kūriniai, 20 klausimų), `data-logic.js` (santraukos, pavyzdžiai), `app-ear.js` ir `app-eq.js` (ausies lavinimas, EQ treniruoklis), `data-el*.js` ir `app-el.js` (elektrofizika; uždavinių sąrašas sugeneruotas iš PDF), `logic-engine.js` (analizatorius, taisyklės, įrodymų tikrintuvas), `app-*.js` (rodiniai), `style.css`, `index.template.html`.
 
 ## Pastabos
 
