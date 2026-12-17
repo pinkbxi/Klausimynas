@@ -29,7 +29,7 @@ const Store={
   key:'sesijos_konsole_v1', d:{},
   load(){try{const r=localStorage.getItem(this.key); if(r) this.d=JSON.parse(r)||{};}catch(e){}},
   save(){try{localStorage.setItem(this.key,JSON.stringify(this.d));}catch(e){}},
-  get(k,def){ if(k==='dates') return Object.assign({music:'2027-01-05',logic:'2027-01-07'},this.d.dates||{}); return (k in this.d)?this.d[k]:def;},
+  get(k,def){ if(k==='dates') return Object.assign({music:'2027-01-05',logic:'2027-01-07',el:'2027-01-18'},this.d.dates||{}); return (k in this.d)?this.d[k]:def;},
   set(k,v){this.d[k]=v;this.save();},
   bump(key,ok){const s=this.get('qstats',{}); const x=s[key]||(s[key]={n:0,ok:0}); x.n++; if(ok) x.ok++; this.set('qstats',s);}
 };
