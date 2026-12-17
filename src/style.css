@@ -364,6 +364,7 @@ footer{max-width:calc(1000px / var(--zoom,1))}
 .prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 28px;margin-top:10px}
 .prog div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0;font-size:16px}
 .prog b{white-space:nowrap}
-@media (max-width:1180px){.brand .full{display:none}}
+@media (max-width:1500px){.brand .full{display:none}}
+nav a{padding:9px 11px!important}
 body[data-area="home"] #view>*+*{margin-top:16px}
 body[data-area="home"] #view>.card.progcard{margin-top:16px}

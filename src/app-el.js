@@ -192,11 +192,11 @@ const ElView={
     const top='<div class="subtabs scroll" style="margin-bottom:14px"><a href="#/elektra"'+(sub!=='eq'?' aria-current="page"':'')+'>Elektrofizika</a><a href="#/elektra/eq"'+(sub==='eq'?' aria-current="page"':'')+'>EQ atpažinimas</a></div>';
     if(sub==='eq'){
       const O=Object.assign({ivdir:'mix',ivlvl:'easy',chlvl:'easy',chsty:'block',scl:'easy'},Store.get('ear',{}));
-      el.innerHTML='<div><h2>Muzikos technologijos</h2><p class="sub">Muzikos technologijų įvado egzaminą sudaro elektrofizika ir EQ dažnių atpažinimas. Čia treniruojamas EQ: rožinis triukšmas, dažnis ir stiprinimas.</p></div>'+top+'<section class="card" id="eqbox"></section>';
+      el.innerHTML='<div><h2>Muzikos technologijų įvadas: EQ atpažinimas</h2><p class="sub">Muzikos technologijų įvado egzaminą sudaro elektrofizika ir EQ dažnių atpažinimas. Čia treniruojamas EQ: rožinis triukšmas, dažnis ir stiprinimas.</p></div>'+top+'<section class="card" id="eqbox"></section>';
       EarEq.render($('#eqbox',el),O,()=>Store.set('ear',O));
       return;
     }
-    el.innerHTML='<div><h2>Muzikos technologijos: elektrofizika</h2><p class="sub">Muzikos technologijų įvado egzaminą sudaro elektrofizika ir EQ atpažinimas. Čia elektrofizika: teorija, formulės, uždaviniai, treniruoklis ir skaičiuotuvas.</p></div>'+top+subtabs('elektra',tabs,sub||'')+'<section id="elb"></section>';
+    el.innerHTML='<div><h2>Muzikos technologijų įvadas: elektrofizika</h2><p class="sub">Muzikos technologijų įvado egzaminą sudaro elektrofizika ir EQ atpažinimas. Čia elektrofizika: teorija, formulės, uždaviniai, treniruoklis ir skaičiuotuvas.</p></div>'+top+subtabs('elektra',tabs,sub||'')+'<section id="elb"></section>';
     const B=$('#elb',el);
     if(sub==='formules') this.formulas(B);
     else if(sub==='uzdaviniai') this.problems(B,arg);
