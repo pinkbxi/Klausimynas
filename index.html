@@ -292,6 +292,10 @@ nav a[aria-current="page"]{background:var(--ink);color:var(--bg);box-shadow:0 4p
 .eqcard{flex-wrap:wrap}
 @media (max-width:560px){.msl{grid-template-columns:1fr auto}.msl .lbl{grid-column:1/-1}.msl input{grid-column:1}}
 
+.fixbox{border:1px dashed var(--line);border-radius:12px;padding:12px;background:var(--surface2)}
+.fixbox input{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px}
+#fixtoggle{font-size:13px}
+
 </style>
 </head>
 <body data-area="home">
@@ -325,7 +329,9 @@ nav a[aria-current="page"]{background:var(--ink);color:var(--bg);box-shadow:0 4p
       <span class="time" id="time">0:00 / 0:00</span>
     </div>
     <div class="perr" id="perr" hidden></div>
+    <div class="fixbox" id="fixbox" hidden></div>
     <div class="nowp" id="nowp" hidden></div>
+    <button class="linkbtn" id="fixtoggle" type="button" style="align-self:flex-start">Neveikia arba rodo reklamą? Pakeisti įrašą</button>
   </section>
   <main id="view"></main>
 </div>
@@ -1217,6 +1223,37 @@ function loadApi(){
   });
 }
 function perr(msg){const e=$('#perr'); if(msg){e.textContent=msg;e.hidden=false;}else e.hidden=true;}
+
+/* ---------- įrašo keitimas (neveikiantiems arba su reklama) ---------- */
+function ytParse(v){
+  v=(v||'').trim(); if(!v) return null;
+  let id=null, start=0, m;
+  if(/^[\w-]{11}$/.test(v)) id=v;
+  else if((m=v.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/))) id=m[1];
+  if(!id) return null;
+  if((m=v.match(/[?&#](?:t|start)=(\d+)/))) start=+m[1];
+  return {id,s:start};
+}
+const vidOf=w=>{ const o=Store.get('yt',{})[w.id]; return o?o.id:w.id; };
+const startOf=w=>{ const o=Store.get('yt',{})[w.id]; return o?o.s||0:0; };
+const markBad=(w,code)=>{ const b=Store.get('ytbad',{}); b[w.id]=code; Store.set('ytbad',b); };
+function openFix(w,msg){
+  if(!w) return; const B=$('#fixbox'), inTest=!!(LS_.phase==='ask'&&Views.klausymas===curView&&LS_.queue&&LS_.queue[LS_.i]&&LS_.queue[LS_.i].w===w);
+  const hasOv=!!Store.get('yt',{})[w.id];
+  B.hidden=false;
+  B.innerHTML=(msg?'<div class="perr" style="margin-bottom:6px">'+esc(msg)+'</div>':'')+
+    '<div class="muted" style="font-size:13px;margin-bottom:6px">Reklamų pašalinti negaliu, jas rodo „YouTube“. Padeda „YouTube Premium“ (prisijungus šioje naršyklėje) arba kitas to paties kūrinio įrašas. Įklijuokite „YouTube“ nuorodą:</div>'+
+    '<div class="row"><input type="text" id="fixin" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off" style="flex:1 1 240px;min-width:0"><button class="btn sm" id="fixgo" type="button">Išbandyti</button>'+
+    (hasOv?'<button class="btn alt sm" id="fixreset" type="button">Grąžinti originalą</button>':'')+
+    (inTest?'<button class="btn alt sm" id="fixskip" type="button">Praleisti šį kūrinį</button>':'')+
+    '<button class="btn alt sm" id="fixclose" type="button">Uždaryti</button></div><div id="fixmsg" class="perr" style="margin-top:6px" hidden></div>';
+  $('#fixgo').onclick=()=>{ const p=ytParse($('#fixin').value); const m=$('#fixmsg'); if(!p){ m.textContent='Nepavyko atpažinti nuorodos.'; m.hidden=false; return; }
+    const o=Store.get('yt',{}); o[w.id]=p; Store.set('yt',o); const b=Store.get('ytbad',{}); delete b[w.id]; Store.set('ytbad',b); B.hidden=true; playWork(w,{cover:PL.cover,random:false}); if(!inTest) nowPlaying(w); };
+  if(hasOv) $('#fixreset').onclick=()=>{ const o=Store.get('yt',{}); delete o[w.id]; Store.set('yt',o); B.hidden=true; playWork(w,{cover:PL.cover}); };
+  if(inTest) $('#fixskip').onclick=()=>{ B.hidden=true; Listen.skipBroken(); };
+  $('#fixclose').onclick=()=>{ B.hidden=true; };
+  setTimeout(()=>{ try{$('#fixin').focus();}catch(e){} },30);
+}
 function ensurePlayer(){
   if(PL.ready) return PL.ready;
   PL.ready=loadApi().then(()=>new Promise(res=>{
@@ -1227,8 +1264,9 @@ function ensurePlayer(){
       onStateChange:onPState,
       onError:e=>{
         const m={2:'Neteisingas vaizdo identifikatorius.',5:'Grotuvo klaida.',100:'Vaizdo įrašas nerastas arba pašalintas.',101:'Autorius neleidžia įterpti šio įrašo.',150:'Autorius neleidžia įterpti šio įrašo.',153:'„YouTube“ nepriėmė puslapio šaltinio (klaida 153). Paleiskite per vietinį serverį arba GitHub Pages.'};
-        perr((m[e.data]||('Klaida '+e.data))+' Galite atidaryti įrašą „YouTube“ svetainėje.');
-        const l=$('#nowp'); if(PL.cur){l.hidden=false;l.innerHTML='<a href="'+ytUrl(PL.cur.id)+'" target="_blank" rel="noopener">Atidaryti „YouTube“</a>';}
+        perr('');
+        if(PL.cur){ markBad(PL.cur,e.data); openFix(PL.cur,(m[e.data]||('Klaida '+e.data))); }
+        else perr(m[e.data]||('Klaida '+e.data));
       }}});
   })).catch(err=>{ PL.ready=null; perr('Nepavyko pasiekti „YouTube“ grotuvo. Patikrinkite interneto ryšį, blokatorių ir perkraukite puslapį.'); throw err; });
   return PL.ready;
@@ -1238,7 +1276,7 @@ function onPState(e){
   ['#stage','#playerCard'].forEach(s=>$(s).classList.toggle('playing',playing));
   $('#bPlay').innerHTML=(playing?ICON_PAUSE+'Pauzė':ICON_PLAY+'Groti');
   if(playing) perr('');
-  if(playing&&PL.pendingRandom){ PL.pendingRandom=false; const d=PL.player.getDuration(); if(d>90) PL.player.seekTo(d*(0.08+Math.random()*0.6),true); }
+  if(playing&&PL.pendingRandom){ const d=PL.player.getDuration(); if(d>90){ PL.pendingRandom=false; PL.player.seekTo(d*(0.08+Math.random()*0.6),true); } }
 }
 function startPoll(){
   clearInterval(PL.timer);
@@ -1252,12 +1290,13 @@ function startPoll(){
 function setCover(on){PL.cover=on;$('#cover').hidden=!on;$('#stage').classList.toggle('hid',!!on);}
 function showPlayer(v){$('#playerCard').hidden=!v;}
 async function playWork(w,o){
-  o=o||{}; PL.cur=w; perr(''); showPlayer(true); setCover(!!o.cover); $('#nowp').hidden=true; $('#bPlay').innerHTML=ICON_PLAY+'Groti';
-  try{ await ensurePlayer(); PL.pendingRandom=!!o.random&&!w.fs; PL.player.loadVideoById({videoId:w.id,startSeconds:0}); }catch(e){}
+  o=o||{}; PL.cur=w; perr(''); $('#fixbox').hidden=true; showPlayer(true); setCover(!!o.cover); $('#nowp').hidden=true; $('#bPlay').innerHTML=ICON_PLAY+'Groti';
+  try{ await ensurePlayer(); PL.pendingRandom=!!o.random&&!w.fs&&!startOf(w); PL.player.loadVideoById({videoId:vidOf(w),startSeconds:startOf(w)}); }catch(e){}
 }
 function stopPlayer(){ try{ if(PL.player&&PL.player.pauseVideo) PL.player.pauseVideo(); }catch(e){} }
-function nowPlaying(w){ const n=$('#nowp'); n.hidden=false; n.innerHTML='Groja: <strong>'+esc(w.c)+' – '+esc(w.ti)+'</strong> · <a href="'+ytUrl(w.id)+'" target="_blank" rel="noopener">Atidaryti „YouTube“</a>'; }
+function nowPlaying(w){ const n=$('#nowp'); n.hidden=false; n.innerHTML='Groja: <strong>'+esc(w.c)+' – '+esc(w.ti)+'</strong> · <a href="'+ytUrl(vidOf(w))+'" target="_blank" rel="noopener">Atidaryti „YouTube“</a>'; }
 (function bindPlayer(){
+  $('#fixtoggle').addEventListener('click',()=>{ if(PL.cur) openFix(PL.cur,''); });
   $('#bPlay').innerHTML=ICON_PLAY+'Groti';
   $('#bPlay').addEventListener('click',()=>{ if(PL.player) PL.state===1?PL.player.pauseVideo():PL.player.playVideo(); });
   $('#bBack').addEventListener('click',()=>{ if(PL.player) PL.player.seekTo(Math.max(0,PL.player.getCurrentTime()-10),true); });
@@ -1318,6 +1357,7 @@ const Listen={
     LS_.msg=''; LS_.queue=p.slice(0,Math.min(LOPT.count,p.length)).map(w=>({w,pick:null,parts:null})); LS_.i=0; LS_.results=[]; this.load();
   },
   load(){ const q=LS_.queue[LS_.i]; LS_.phase='ask'; this.question(); playWork(q.w,{cover:true,random:LOPT.start==='rand'}); },
+  skipBroken(){ LS_.queue.splice(LS_.i,1); if(LS_.i>=LS_.queue.length) return this.finish(); this.load(); },
   partsFor(w){return (LOPT.mode==='exam'&&w.kind==='k')?['style','composer','title']:['style'];},
   question(){
     const B=this.body, q=LS_.queue[LS_.i], w=q.w, parts=this.partsFor(w), shown=LS_.phase==='shown', total=LS_.queue.length;
@@ -1381,7 +1421,7 @@ const Listen={
     else{
       h+='<div class="row" style="margin-top:10px;gap:20px;align-items:flex-end"><div class="score">'+pct+'%</div><div class="sub">'+pts+' iš '+max+' dalių teisingai, '+R.length+' kūrinių</div></div>';
       h+='<div class="grp"><span class="lbl">Pagal temas</span><div class="scroll"><table><thead><tr><th>Tema</th><th>Taškai</th><th></th></tr></thead><tbody>'+Object.keys(byT).sort((a,b)=>a-b).map(t=>{const b=byT[t];return '<tr><td>'+esc(TOPICS[t].n)+'</td><td>'+b.p+' / '+b.m+'</td><td><div class="mini"><i style="width:'+(b.p/b.m*100)+'%"></i></div></td></tr>';}).join('')+'</tbody></table></div></div>';
-      if(wrong.length) h+='<div class="grp"><span class="lbl">Ką kartoti</span><div class="scroll"><table><thead><tr><th>Kūrinys</th><th>Stilius</th><th>Klaidos</th></tr></thead><tbody>'+wrong.map(r=>'<tr><td><a href="'+ytUrl(r.w.id)+'" target="_blank" rel="noopener">'+esc(r.w.c)+' – '+esc(r.w.ti)+'</a></td><td>'+esc(TOPICS[r.w.t].n)+'</td><td>'+Object.keys(r.parts).filter(k=>!r.parts[k].ok).map(k=>({style:'stilius',composer:'kompozitorius',title:'pavadinimas'})[k]).join(', ')+'</td></tr>').join('')+'</tbody></table></div></div>';
+      if(wrong.length) h+='<div class="grp"><span class="lbl">Ką kartoti</span><div class="scroll"><table><thead><tr><th>Kūrinys</th><th>Stilius</th><th>Klaidos</th></tr></thead><tbody>'+wrong.map(r=>'<tr><td><a href="'+ytUrl(vidOf(r.w))+'" target="_blank" rel="noopener">'+esc(r.w.c)+' – '+esc(r.w.ti)+'</a></td><td>'+esc(TOPICS[r.w.t].n)+'</td><td>'+Object.keys(r.parts).filter(k=>!r.parts[k].ok).map(k=>({style:'stilius',composer:'kompozitorius',title:'pavadinimas'})[k]).join(', ')+'</td></tr>').join('')+'</tbody></table></div></div>';
       else h+='<p class="sub">Klaidų nebuvo.</p>';
       Store.bump('listen',pct>=70);
     }
@@ -1397,9 +1437,10 @@ const Listen={
     TOPICS.forEach((t,i)=>{
       if(only!==null&&only!==i) return; const ws=WORKS.filter(w=>w.t===i); if(!ws.length) return;
       h+='<section class="card" id="top'+i+'" style="margin-bottom:12px"><h3>'+esc(t.n)+'</h3><p class="muted" style="margin:4px 0 8px;font-size:14px">'+esc(t.h)+'</p>'+
-        ws.map(w=>'<div class="work"><div class="t"><strong>'+esc(w.c)+'</strong> – '+esc(w.ti)+' <span class="tag '+(w.kind==='k'?'acc':'')+'">'+(w.kind==='k'?'žinotinas':'stiliui')+'</span>'+(w.sub?' <span class="tag">'+esc(w.sub)+'</span>':'')+(w.note?'<div class="muted" style="font-size:13px">'+esc(w.note)+'</div>':'')+'</div><button class="ibtn" type="button" data-id="'+w.id+'">'+ICON_PLAY+'Klausyti</button></div>').join('')+'</section>';
+        ws.map(w=>'<div class="work"><div class="t"><strong>'+esc(w.c)+'</strong> – '+esc(w.ti)+' <span class="tag '+(w.kind==='k'?'acc':'')+'">'+(w.kind==='k'?'žinotinas':'stiliui')+'</span>'+(w.sub?' <span class="tag">'+esc(w.sub)+'</span>':'')+(w.note?'<div class="muted" style="font-size:13px">'+esc(w.note)+'</div>':'')+'</div><button class="ibtn" type="button" data-id="'+w.id+'">'+ICON_PLAY+'Klausyti</button><button class="linkbtn" type="button" data-fix="'+w.id+'" title="Pakeisti įrašą">'+(Store.get('ytbad',{})[w.id]?'⚠ ':'')+'Pakeisti įrašą</button></div>').join('')+'</section>';
     });
     this.body.innerHTML=h;
+    $$('[data-fix]',this.body).forEach(b=>b.addEventListener('click',()=>{ const w=WORKS.find(x=>x.id===b.dataset.fix); playWork(w,{cover:false}); nowPlaying(w); openFix(w,''); }));
     $$('[data-id]',this.body).forEach(b=>b.addEventListener('click',()=>{const w=WORKS.find(x=>x.id===b.dataset.id); playWork(w,{cover:false}); nowPlaying(w);}));
   }
 };

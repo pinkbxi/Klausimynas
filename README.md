@@ -42,5 +42,6 @@ python3 build.py     # rašo į dist/index.html
 
 ## Pastabos
 
+- Jei „YouTube“ įrašas neveikia (pašalintas ar uždrausta įterpti) arba rodo reklamą, grotuvo apačioje spauskite „Pakeisti įrašą“ ir įklijuokite kitą nuorodą. Pakeitimas saugomas naršyklėje. Reklamų pašalinti neįmanoma, jas rodo „YouTube“.
 - Muzikos atsakymų planai yra mokymosi pagalbinė medžiaga, sudaryta ne iš paskaitų užrašų. Palyginkite su paskaitomis ir literatūra (Griffiths, Taruskin, Ross, Burkholder).
 - „Kantata apie Staliną“ kompozitorius šaltinyje nenurodytas.
