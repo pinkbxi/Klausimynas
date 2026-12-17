@@ -39,7 +39,7 @@ const Home={
       '<a class="navcard ea" href="#/ausis"><h3>Ausies lavinimas <span class="tag ear">ausis</span></h3><p class="muted" style="margin:0">Intervalai, akordai, gamos, XX a. skambesiai ir EQ dažnių atpažinimas su rožiniu triukšmu.</p></a>'+
       '<a class="navcard el" href="#/elektra"><h3>Elektrofizika <span class="tag el">fizika</span></h3><p class="muted" style="margin:0">Teorija, formulės, 228 uždaviniai su žymėjimu, treniruoklis ir skaičiuotuvas.</p></a>'+
       '<a class="navcard l" href="#/logika"><h3>Logika <span class="tag logic">logika</span></h3><p class="muted" style="margin:0">Santraukos, 9 + 10 taisyklių, treniruoklis, teisingumo lentelės, įrodymų tikrintuvas.</p></a>'+
-      '<a class="navcard e" href="#/egzaminas"><h3>Egzaminas <span class="tag">tvarka</span></h3><p class="muted" style="margin:0">Tvarka, rubrika, simuliatorius su laikmačiu, literatūra, datos.</p></a></div>'+
+      '<a class="navcard e" href="#/egzaminas"><h3>Muzikos egzaminas <span class="tag">tik muzikos istorijai</span></h3><p class="muted" style="margin:0">Muzikos istorijos egzamino tvarka, rubrika, simuliatorius su laikmačiu, literatūra, visų egzaminų datos.</p></a></div>'+
       '<div class="row"><a class="btn" style="text-decoration:none" href="#/muzika/'+(1+Math.floor(Math.random()*20))+'">Atsitiktinis muzikos klausimas</a><a class="btn alt" style="text-decoration:none" href="#/logika/treniruoklis">Greita logikos užduotis</a></div>';
     cancelAnimationFrame(glyphRAF); glyphs($('#gl',el));
   },
