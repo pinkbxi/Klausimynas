@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sesijos centras</title>
+<title>Modus Ponens</title>
 <meta name="description" content="Muzikos istorijos ir logikos egzaminų pasiruošimas: klausymo testas, 20 klausimų, logikos treniruoklis ir įrodymų tikrintuvas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,22 +16,24 @@
   --good:#14875c; --good-bg:#dff3ea; --bad:#c8334c; --bad-bg:#fbe3e7;
   --on-acc:#ffffff; --term-bg:#0c1124; --term-fg:#d5dcf7; --term-dim:#7f8bbc; --term-ok:#6ee7b7; --term-err:#ff8fa3; --term-acc:#ffc46b;
   --f-head:"Space Grotesk",system-ui,sans-serif; --f-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ear:#6d3fe0; --ear-bg:#ece5ff; --grad:linear-gradient(120deg,var(--music),var(--logic));
   --acc:var(--logic); --acc-bg:var(--logic-bg);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#080b17; --surface:#10162e; --surface2:#171f40; --ink:#e8ebfa; --muted:#94a0cc; --line:#252f5c;
     --music:#ffb454; --music-bg:#33260f; --logic:#4fd0f0; --logic-bg:#0c2f3b;
-    --good:#4fd6a0; --good-bg:#12382d; --bad:#ff8097; --bad-bg:#3d1822; --on-acc:#0a0e1c; color-scheme:dark;
+    --good:#4fd6a0; --good-bg:#12382d; --bad:#ff8097; --bad-bg:#3d1822; --on-acc:#0a0e1c; --ear:#b79bff; --ear-bg:#2a1d55; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#080b17; --surface:#10162e; --surface2:#171f40; --ink:#e8ebfa; --muted:#94a0cc; --line:#252f5c;
   --music:#ffb454; --music-bg:#33260f; --logic:#4fd0f0; --logic-bg:#0c2f3b;
-  --good:#4fd6a0; --good-bg:#12382d; --bad:#ff8097; --bad-bg:#3d1822; --on-acc:#0a0e1c; color-scheme:dark;
+  --good:#4fd6a0; --good-bg:#12382d; --bad:#ff8097; --bad-bg:#3d1822; --on-acc:#0a0e1c; --ear:#b79bff; --ear-bg:#2a1d55; color-scheme:dark;
 }
 body[data-area="music"]{--acc:var(--music);--acc-bg:var(--music-bg)}
 body[data-area="logic"]{--acc:var(--logic);--acc-bg:var(--logic-bg)}
+body[data-area="ear"]{--acc:var(--ear);--acc-bg:var(--ear-bg)}
 body[data-area="exam"]{--acc:var(--ink);--acc-bg:var(--surface2)}
 body[data-area="home"]{--acc:var(--logic);--acc-bg:var(--logic-bg)}
 
@@ -219,15 +221,70 @@ footer{max-width:1000px;margin:24px auto 0;padding:0 max(16px,env(safe-area-inse
   .qrow summary .x{display:none}
 }
 
+/* ===== Modus Ponens: dizaino atnaujinimas ===== */
+body{background:var(--bg);background-image:radial-gradient(900px 480px at 0% -8%,color-mix(in srgb,var(--music) 13%,transparent),transparent 62%),radial-gradient(900px 520px at 100% -6%,color-mix(in srgb,var(--logic) 14%,transparent),transparent 60%);background-attachment:fixed;background-repeat:no-repeat}
+h1,h2,h3{letter-spacing:-.02em}
+h2{font-size:26px}
+.brand{font:700 19px var(--f-head);letter-spacing:-.02em;gap:10px}
+.brand .mk{display:inline-flex;filter:drop-shadow(0 2px 6px color-mix(in srgb,var(--logic) 40%,transparent))}
+.brand .full{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{transition:background .15s,color .15s}
+nav a[aria-current="page"]{background:var(--ink);color:var(--bg);box-shadow:0 4px 14px -6px rgba(0,0,0,.45)}
+.card{border-radius:16px;box-shadow:0 1px 2px rgba(16,20,42,.04),0 14px 30px -20px rgba(16,20,42,.28)}
+:root[data-theme="dark"] .card{box-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card{box-shadow:none}}
+.btn{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 70%,var(--ink)));border:0;border-radius:11px;padding:10px 20px;box-shadow:0 8px 18px -10px var(--acc);transition:transform .12s,box-shadow .12s}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 12px 22px -10px var(--acc)}
+.btn.alt{background:var(--surface);border:1px solid var(--line);box-shadow:none}
+.chip{border-radius:999px;padding:6px 14px;transition:border-color .12s,background .12s}
+.chip:hover{border-color:var(--acc)}
+.subtabs{border-radius:12px}
+.subtabs a[aria-current="page"]{border-radius:9px}
+.tag.ear{background:var(--ear-bg);color:var(--ear)}
+
+.hero{border-radius:22px;padding:44px 34px 36px;background:radial-gradient(520px 260px at 8% 0%,color-mix(in srgb,var(--music) 26%,transparent),transparent 70%),radial-gradient(560px 300px at 100% 100%,color-mix(in srgb,var(--logic) 28%,transparent),transparent 70%),var(--surface);box-shadow:0 30px 60px -40px rgba(16,20,42,.5)}
+.hero h1{font-size:clamp(34px,6.2vw,60px);line-height:1.04;letter-spacing:-.035em}
+.hero h1 span.m{background:linear-gradient(120deg,var(--music),color-mix(in srgb,var(--music) 55%,#ff5a7a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span.l{background:linear-gradient(120deg,var(--logic),color-mix(in srgb,var(--logic) 55%,#6d3fe0));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:16.5px}
+.term{border:1px solid #232c55;box-shadow:0 18px 34px -22px #000}
+
+.navcard{position:relative;overflow:hidden;border-radius:16px;padding:18px 18px 18px 22px;box-shadow:0 1px 2px rgba(16,20,42,.04),0 14px 30px -22px rgba(16,20,42,.3);transition:transform .18s,box-shadow .18s,border-color .18s}
+.navcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--acc)}
+.navcard:hover{transform:translateY(-3px);box-shadow:0 22px 34px -22px color-mix(in srgb,var(--acc) 60%,#000)}
+.navcard.ea{--acc:var(--ear)}
+.count{font-size:40px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.opt{border-radius:12px;padding:12px 16px;transition:border-color .12s,transform .1s}
+.opt:hover:not(:disabled){transform:translateX(2px)}
+.optgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:8px}
+.optgrid .opt{margin-top:0}
+.optgrid .opt:hover:not(:disabled){transform:translateY(-1px)}
+
+/* ausies lavinimas */
+.earcard{display:flex;align-items:center;gap:18px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,var(--ear-bg),var(--surface2));border:1px solid var(--line);margin:12px 0 4px;color:var(--ear)}
+.playbtn{flex:none;width:68px;height:68px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--ear),color-mix(in srgb,var(--ear) 60%,var(--logic)));color:#fff;font-size:26px;padding:0 0 0 4px;box-shadow:0 14px 26px -12px var(--ear);transition:transform .12s}
+.playbtn:hover{transform:scale(1.06)}
+.earcard .bars i{background:currentColor}
+.earcard.playing .bars i{animation:eq 800ms ease-in-out infinite alternate}
+.earcard.playing .bars i:nth-child(2){animation-delay:-.2s}.earcard.playing .bars i:nth-child(3){animation-delay:-.5s}.earcard.playing .bars i:nth-child(4){animation-delay:-.1s}.earcard.playing .bars i:nth-child(5){animation-delay:-.7s}.earcard.playing .bars i:nth-child(6){animation-delay:-.35s}.earcard.playing .bars i:nth-child(7){animation-delay:-.6s}
+.earcard .lbl{color:var(--ear)}
+@media (prefers-reduced-motion:reduce){.earcard.playing .bars i{animation:none;height:20px}}
+.earref{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.erow{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.erow .ibtn{flex:none;border-radius:50%;width:38px;padding:0;color:var(--ear);border-color:var(--ear)}
+.erow .ibtn:hover{background:var(--ear);color:#fff}
+
 </style>
 </head>
 <body data-area="home">
 <header class="top"><div class="top-in">
-  <a class="brand" href="#/"><b>›_</b><span class="full">Sesijos centras</span></a>
+  <a class="brand" href="#/"><span class="mk" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e07a10"/><stop offset="1" stop-color="#0a8fb4"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#bg)"/><ellipse cx="11" cy="21.5" rx="3.6" ry="2.7" transform="rotate(-20 11 21.5)" fill="#fff"/><path d="M14 20.5V8.5l5 1.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 22h8m-3-3 3 3-3 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="full">Modus Ponens</span></a>
   <nav id="nav" aria-label="Pagrindinė navigacija">
     <a href="#/" data-v="home">Pradžia</a>
     <a href="#/klausymas" data-v="klausymas">Klausymas</a>
     <a href="#/muzika" data-v="muzika">Muzikos istorija</a>
+    <a href="#/ausis" data-v="ausis">Ausis</a>
     <a href="#/logika" data-v="logika">Logika</a>
     <a href="#/egzaminas" data-v="egzaminas">Egzaminas</a>
   </nav>
@@ -255,7 +312,7 @@ footer{max-width:1000px;margin:24px auto 0;padding:0 max(16px,env(safe-area-inse
   </section>
   <main id="view"></main>
 </div>
-<footer><p>Medžiaga paruošta pagal įkeltus egzaminų failus. Duomenys saugomi tik šioje naršyklėje.</p></footer>
+<footer><p><b>Modus Ponens</b>: muzikoje modusas yra gama, logikoje „modus ponens“ yra išvedimo taisyklė (A → B, A ∴ B). Medžiaga paruošta pagal įkeltus egzaminų failus. Duomenys saugomi tik šioje naršyklėje.</p></footer>
 
 <script>
 /* ===================== MUZIKA: temos, kūriniai, 20 klausimų ===================== */
@@ -1108,8 +1165,9 @@ function quizRun(el,gen,statKey,title){
   function next(){ q=gen(); answered=false; render(); }
   function render(){
     el.innerHTML='<div class="row" style="justify-content:space-between"><span class="lbl">'+esc(title||'')+'</span><span class="muted mono">'+S.ok+'/'+S.n+' · serija '+S.streak+'</span></div>'+
-      q.prompt+'<div>'+q.options.map((o,i)=>'<button class="opt" data-i="'+i+'">'+(o.html||esc(o.t))+'</button>').join('')+'</div><div id="qfb"></div>';
+      q.prompt+'<div class="'+(q.cls||'')+'">'+q.options.map((o,i)=>'<button class="opt" data-i="'+i+'">'+(o.html||esc(o.t))+'</button>').join('')+'</div><div id="qfb"></div>';
     $$('.opt',el).forEach(b=>b.onclick=()=>choose(+b.dataset.i));
+    if(q.after) q.after(el,q);
   }
   function choose(i){
     if(answered) return; answered=true; const o=q.options[i]; S.n++; if(o.ok){S.ok++;S.streak++;}else S.streak=0;
@@ -1563,6 +1621,198 @@ const Logic={
 };
 Views.logika=Logic;
 
+/* ===================== AUSIES LAVINIMAS ===================== */
+/* Garsas sintezuojamas naršyklėje (Web Audio), todėl veikia be interneto ir be YouTube. */
+const Aud={
+  ctx:null, live:[], tm:0,
+  init(){
+    if(!this.ctx){
+      const C=window.AudioContext||window.webkitAudioContext; if(!C) return null;
+      this.ctx=new C(); this.master=this.ctx.createGain(); this.master.gain.value=.55;
+      const comp=this.ctx.createDynamicsCompressor(); this.master.connect(comp); comp.connect(this.ctx.destination);
+    }
+    if(this.ctx.state==='suspended') this.ctx.resume();
+    return this.ctx;
+  },
+  stop(){
+    clearTimeout(this.tm);
+    const c=this.ctx; if(!c) return;
+    this.live.forEach(n=>{ try{ n.g.gain.cancelScheduledValues(c.currentTime); n.g.gain.setTargetAtTime(0,c.currentTime,.03); n.o.forEach(o=>o.stop(c.currentTime+.25)); }catch(e){} });
+    this.live=[];
+  },
+  tone(m,t,d,v){
+    const c=this.ctx, f=440*Math.pow(2,(m-69)/12), g=c.createGain();
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.02); g.gain.exponentialRampToValueAtTime(.0008,t+d);
+    g.connect(this.master);
+    const o=[[ 'triangle',1,1 ],[ 'sine',2,.28 ],[ 'sine',3,.1 ]].map(([ty,mul,amp])=>{
+      const os=c.createOscillator(), og=c.createGain(); os.type=ty; os.frequency.value=f*mul; og.gain.value=amp;
+      os.connect(og); og.connect(g); os.start(t); os.stop(t+d+.05); return os;
+    });
+    this.live.push({g,o});
+  },
+  /* events: [{m:[midi...], at:sekundės, d:trukmė}] */
+  play(events,onStart,onEnd){
+    const c=this.init(); if(!c) return 0;
+    this.stop();
+    const t0=c.currentTime+.06; let end=0;
+    events.forEach(e=>{ const v=.42/Math.sqrt(e.m.length); e.m.forEach(m=>this.tone(m,t0+e.at,e.d,v)); end=Math.max(end,e.at+e.d); });
+    if(onStart) onStart();
+    this.tm=setTimeout(()=>{ if(onEnd) onEnd(); },(end+.1)*1000);
+    return end;
+  }
+};
+
+const EAR_IV=[
+  [1,'Mažoji sekunda','„Ryklio“ (Jaws) tema'],
+  [2,'Didžioji sekunda','„Happy Birthday“ pirmi du garsai'],
+  [3,'Mažoji tercija','„Greensleeves“ pradžia'],
+  [4,'Didžioji tercija','„When the Saints Go Marching In“ pradžia'],
+  [5,'Grynoji kvarta','„Here Comes the Bride“ pradžia'],
+  [6,'Tritonas','„The Simpsons“ pradžia; skamba nestabiliai, viduramžiais vadintas „velnio intervalu“'],
+  [7,'Grynoji kvinta','„Žvaigždutė“ (Twinkle, Twinkle) pradžia'],
+  [8,'Mažoji seksta','„The Entertainer“ (Joplin) pradžia'],
+  [9,'Didžioji seksta','„My Bonnie Lies Over the Ocean“ pradžia'],
+  [10,'Mažoji septima','„Somewhere“ (West Side Story) pradžia'],
+  [11,'Didžioji septima','„Take On Me“ priedainis; labai įtempta, trokšta skiriamosios tonikos'],
+  [12,'Grynoji oktava','„Somewhere Over the Rainbow“ pradžia']
+];
+const EAR_IV_SETS={easy:[3,4,5,7,12],mid:[2,3,4,5,7,8,9,12],all:[1,2,3,4,5,6,7,8,9,10,11,12]};
+
+const EAR_CH=[
+  ['maj','Mažorinis trigarsis',[0,4,7],'didžioji tercija + mažoji tercija; šviesus, stabilus'],
+  ['min','Minorinis trigarsis',[0,3,7],'mažoji tercija + didžioji tercija; tamsesnis, švelnus'],
+  ['dim','Sumažintas trigarsis',[0,3,6],'dvi mažosios tercijos; įtempta, nestabilu'],
+  ['aug','Padidintas trigarsis',[0,4,8],'dvi didžiosios tercijos; „plaukiojantis“, be aiškios tonikos (mėgo impresionistai)'],
+  ['dom7','Dominantseptakordas',[0,4,7,10],'mažorinis trigarsis + mažoji septima; trokšta išsispręsti į toniką'],
+  ['maj7','Didysis septakordas',[0,4,7,11],'mažorinis trigarsis + didžioji septima; minkštas, „džiazinis“'],
+  ['min7','Minorinis septakordas',[0,3,7,10],'minorinis trigarsis + mažoji septima'],
+  ['hdim','Pusiau sumažintas septakordas',[0,3,6,10],'sumažintas trigarsis + mažoji septima; vadinamasis „Tristano“ tipo skambesys'],
+  ['sus4','Sus4 (kvartos užlaikymas)',[0,5,7],'tercija pakeista kvarta; atviras, neapibrėžtas']
+];
+const EAR_CH_SETS={easy:['maj','min','dim','aug'],mid:['maj','min','dim','aug','dom7','maj7','min7'],all:EAR_CH.map(x=>x[0])};
+
+const EAR_SC=[
+  ['major','Mažorinė gama (joninė)',[0,2,4,5,7,9,11,12],'šviesi, įprasta tonalumo sistema'],
+  ['minor','Natūralus minoras (eolinė)',[0,2,3,5,7,8,10,12],'mažoji tercija, seksta ir septima'],
+  ['harm','Harmoninis minoras',[0,2,3,5,7,8,11,12],'kilusi didžioji septima; tarp 6 ir 7 laipsnių yra padidinta sekunda'],
+  ['dor','Dorinis modusas',[0,2,3,5,7,9,10,12],'minoras su didžiąja seksta; džiazas, tautinė muzika'],
+  ['phr','Frigų modusas',[0,1,3,5,7,8,10,12],'mažoji sekunda virš tonikos; „ispaniškas“ skambesys'],
+  ['lyd','Lidų modusas',[0,2,4,6,7,9,11,12],'mažoras su padidinta kvarta; „sapnuojantis“ skambesys'],
+  ['mix','Miksolidų modusas',[0,2,4,5,7,9,10,12],'mažoras su mažąja septima'],
+  ['mel','Melodinis minoras (kylantis)',[0,2,3,5,7,9,11,12],'minoras su didžiąja seksta ir septima'],
+  ['wt','Visatonė gama',[0,2,4,6,8,10,12],'vien sveiki tonai, 6 garsai, nėra tonikos pojūčio; Debussy, impresionistai'],
+  ['oct','Oktatonika (pustonis–tonas)',[0,1,3,4,6,7,9,10,12],'8 garsai, kaitaliojasi pustonis ir tonas; Stravinskis, Rimskis-Korsakovas, Messiaenas (2-asis ribotos transpozicijos modusas)'],
+  ['pent','Pentatonika',[0,2,4,7,9,12],'5 garsai be pustonių; Debussy, tautinė muzika'],
+  ['chr','Chromatinė gama',[0,1,2,3,4,5,6,7,8,9,10,11,12],'visi 12 pustonių; Wagneris, vėliau dodekafonija']
+];
+const EAR_SC_SETS={easy:['major','minor','harm','wt','chr','pent'],mid:['major','minor','harm','dor','phr','lyd','mix','wt'],all:EAR_SC.map(x=>x[0])};
+
+const EAR_XX=[
+  ['maj','Mažorinis trigarsis (palyginimui)',[0,4,7],'tradicinis tonalus skambesys, nuo kurio XX a. kompozitoriai tolo'],
+  ['quart','Kvartų akordas',[0,5,10,15],'kvartinė harmonija: Hindemithas, Skriabinas, Šenbergo Kamerinė simfonija Nr. 1; tercinė struktūra pakeista kvartine'],
+  ['clust','Tonų klasteris',[0,1,2,3,4],'gretimų garsų „krūva“: Henry Cowellas, Ivesas, Pendereckis, Ligeti („Atmosphères“)'],
+  ['tris','Tristano akordas',[0,6,10,15],'F–H–Dis–Gis, pirmas Wagnerio „Tristano ir Izoldos“ preliudijos akordas; chromatizmas ir tonalumo irimas'],
+  ['petr','Petruškos akordas',[0,4,6,7,10,13],'C-dur + Fis-dur vienu metu: Stravinskio „Petruška“, politonalumas'],
+  ['myst','Mistinis akordas',[0,6,10,16,21,26],'Skriabino „Prometėjas“; kvartinis, ne tercinis darinys'],
+  ['wtc','Visatonis akordas',[0,2,4,6,8],'Debussy ir impresionistų „plaukiojantis“ skambesys']
+];
+
+/* garsų sekų kūrėjai */
+const earRoot=()=>48+Math.floor(Math.random()*15);
+const evInterval=(root,iv,dir)=>{
+  if(dir==='harm') return [{m:[root,root+iv],at:0,d:2}];
+  const a=dir==='down'?root+iv:root, b=dir==='down'?root:root+iv;
+  return [{m:[a],at:0,d:1},{m:[b],at:.8,d:1.3}];
+};
+const evChord=(root,arr,sty)=> sty==='arp'
+  ? arr.map((x,i)=>({m:[root+x],at:i*.42,d:2.1-i*.1})).concat([{m:arr.map(x=>root+x),at:arr.length*.42+.15,d:2}])
+  : [{m:arr.map(x=>root+x),at:0,d:2.4}];
+const evScale=(root,arr)=>arr.map((x,i)=>({m:[root+x],at:i*.36,d:.7}));
+const evBlock=(root,arr)=>[{m:arr.map(x=>root+x),at:0,d:2.8}];
+
+const EAR_CARD='<div class="earcard" id="earcard"><button class="playbtn" id="eplay" type="button" aria-label="Groti dar kartą">▶</button><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><div class="lbl">Klausykite</div><div class="muted" style="font-size:14px">Spauskite ▶, kad pakartotumėte</div></div></div>';
+function earAfter(getEvents,auto){
+  return el=>{
+    const card=$('#earcard',el), btn=$('#eplay',el);
+    const go=()=>{ Aud.play(getEvents(),()=>card.classList.add('playing'),()=>card.classList.remove('playing')); };
+    btn.onclick=go;
+    const act=navigator.userActivation?navigator.userActivation.hasBeenActive:true;
+    if(auto!==false&&act) setTimeout(go,120);
+  };
+}
+function earQuestion(items,correct,title,eventsFn,explainHtml){
+  const opts=items.map(x=>({t:x[1],ok:x[0]===correct[0]}));
+  return {prompt:EAR_CARD,options:opts,cls:'optgrid',explain:explainHtml,after:earAfter(eventsFn)};
+}
+
+const Ear={
+  area:'ear',
+  leave(){ Aud.stop(); },
+  render(el,sub){
+    const O=Object.assign({ivdir:'mix',ivlvl:'easy',chlvl:'easy',chsty:'block',scl:'easy'},Store.get('ear',{}));
+    const save=()=>Store.set('ear',O);
+    const tabs=[['','Intervalai'],['akordai','Akordai'],['gamos','Gamos ir modusai'],['xx','XX a. skambesiai'],['zinynas','Žinynas']];
+    const mode=['akordai','gamos','xx','zinynas'].includes(sub)?sub:'int';
+    el.innerHTML='<div><h2>Ausies lavinimas</h2><p class="sub">Techninis klausos lavinimas: intervalai, akordai, gamos, modusai ir XX a. skambesiai. Garsas sintezuojamas čia pat, interneto nereikia.</p></div>'+
+      subtabs('ausis',tabs,sub||'')+'<section class="card" id="ear"></section>';
+    const box=$('#ear',el);
+    const chips=(label,key,items)=>'<div class="fld"><span class="lbl">'+label+'</span><div class="seg" style="margin-top:6px" data-key="'+key+'">'+items.map(([k,l])=>'<button class="chip" type="button" data-k="'+k+'" aria-pressed="'+(O[key]===k)+'">'+l+'</button>').join('')+'</div></div>';
+    let mount=null;
+    const bindChips=()=>$$('.seg[data-key]',box).forEach(s=>$$('.chip',s).forEach(b=>b.onclick=()=>{ Aud.init(); O[s.dataset.key]=b.dataset.k; save(); $$('.chip',s).forEach(x=>x.setAttribute('aria-pressed',String(x===b))); mount(); }));
+    const shell=(settings)=>{ box.innerHTML='<div class="grid g2" style="margin-bottom:14px">'+settings+'</div><div id="eq"></div>'; bindChips(); };
+    const run=(gen,key,title)=>{ Aud.stop(); quizRun($('#eq',box),gen,key,title); };
+
+    if(mode==='int'){
+      shell(chips('Kryptis','ivdir',[['up','Kylantis'],['down','Krintantis'],['harm','Kartu'],['mix','Mišrus']])+chips('Sudėtingumas','ivlvl',[['easy','Lengvas (5)'],['mid','Vidutinis (8)'],['all','Visi 12']]));
+      mount=()=>run(()=>{
+        const set=EAR_IV.filter(x=>EAR_IV_SETS[O.ivlvl].includes(x[0]));
+        const q=pick(set), root=earRoot();
+        const dir=O.ivdir==='mix'?pick(['up','down','harm']):O.ivdir;
+        const dn={up:'kylantis',down:'krintantis',harm:'kartu (harmoninis)'}[dir];
+        const ex='<b>'+q[1]+'</b> ('+q[0]+' pustoniai, '+dn+'). Atminties kabliukas (kylantis): '+q[2]+'.';
+        return earQuestion(set,q,'int',()=>evInterval(root,q[0],dir),ex);
+      },'ear_int','Intervalai');
+    } else if(mode==='akordai'){
+      shell(chips('Sudėtingumas','chlvl',[['easy','Trigarsiai (4)'],['mid','+ septakordai (7)'],['all','Visi 9']])+chips('Skambesys','chsty',[['block','Akordas'],['arp','Arpedžio + akordas']]));
+      mount=()=>run(()=>{
+        const set=EAR_CH.filter(x=>EAR_CH_SETS[O.chlvl].includes(x[0]));
+        const q=pick(set), root=earRoot();
+        const ex='<b>'+q[1]+'</b>: '+q[3]+'. Struktūra nuo pagrindo (pustoniais): '+q[2].join('–')+'.';
+        return earQuestion(set.map(x=>[x[0],x[1]]),[q[0]],'ch',()=>evChord(root,q[2],O.chsty),ex);
+      },'ear_chord','Akordai');
+    } else if(mode==='gamos'){
+      shell(chips('Sudėtingumas','scl',[['easy','Pagrindinės (6)'],['mid','+ modusai (8)'],['all','Visos 12']]));
+      mount=()=>run(()=>{
+        const set=EAR_SC.filter(x=>EAR_SC_SETS[O.scl].includes(x[0]));
+        const q=pick(set), root=earRoot();
+        const ex='<b>'+q[1]+'</b>: '+q[3]+'. Žingsniai pustoniais: '+q[2].slice(1).map((x,i)=>x-q[2][i]).join('–')+'.';
+        return earQuestion(set.map(x=>[x[0],x[1]]),[q[0]],'sc',()=>evScale(root,q[2]),ex);
+      },'ear_scale','Gamos ir modusai');
+    } else if(mode==='xx'){
+      shell('<div class="fld"><span class="lbl">Skirta egzaminui</span><p class="muted" style="margin:6px 0 0;font-size:14px">Atpažinkite būdingus XX a. skambesius: kvartinę harmoniją, klasterį, Tristano, Petruškos ir mistinį akordus.</p></div>');
+      mount=()=>run(()=>{
+        const q=pick(EAR_XX), root=earRoot()-6;
+        const ex='<b>'+q[1]+'</b>: '+q[3]+'.';
+        return earQuestion(EAR_XX.map(x=>[x[0],x[1]]),[q[0]],'xx',()=>evBlock(root,q[2]),ex);
+      },'ear_xx','XX a. skambesiai');
+    }
+
+    if(mode==='zinynas'){
+      const items=[]; const reg=ev=>items.push(ev)-1;
+      const sect=(t,rows)=>'<h3 style="margin:18px 0 8px">'+t+'</h3><div class="earref">'+rows.join('')+'</div>';
+      const row=(name,note,evs)=>'<div class="erow"><button class="ibtn" type="button" data-p="'+reg(evs)+'" aria-label="Groti: '+esc(name)+'">▶</button><div><b>'+esc(name)+'</b><div class="muted" style="font-size:13px">'+esc(note)+'</div></div></div>';
+      const R=60;
+      box.innerHTML='<p class="muted" style="margin:0">Paspauskite ▶ ir išgirsite pavyzdį. Pirmiausia klausykite, tada eikite į užduotis.</p>'+
+        sect('Intervalai (kylantys)',EAR_IV.map(x=>row(x[1],x[2],evInterval(R,x[0],'up'))))+
+        sect('Akordai',EAR_CH.map(x=>row(x[1],x[3],evChord(R,x[2],'block'))))+
+        sect('Gamos ir modusai',EAR_SC.map(x=>row(x[1],x[3],evScale(R,x[2]))))+
+        sect('XX a. skambesiai',EAR_XX.map(x=>row(x[1],x[3],evBlock(R-6,x[2]))));
+      $$('[data-p]',box).forEach(b=>b.onclick=()=>Aud.play(items[+b.dataset.p]));
+    } else mount();
+  }
+};
+Views.ausis=Ear;
+
 /* ===================== PRADŽIA ===================== */
 let glyphRAF=null;
 function glyphs(cv){
@@ -1586,15 +1836,16 @@ const Home={
   render(el){
     const learned=Object.values(Store.get('learned',{})).filter(Boolean).length, qs=Store.get('qstats',{});
     const pct=k=>{const s=qs[k]; return s&&s.n?Math.round(s.ok/s.n*100)+'% ('+s.n+')':'dar nebandyta';};
-    const logicN=Object.keys(qs).filter(k=>k.startsWith('logic_')).reduce((a,k)=>({n:a.n+qs[k].n,ok:a.ok+qs[k].ok}),{n:0,ok:0});
+    const earN=Object.keys(qs).filter(k=>k.startsWith('ear_')).reduce((a,k)=>({n:a.n+qs[k].n,ok:a.ok+qs[k].ok}),{n:0,ok:0}), logicN=Object.keys(qs).filter(k=>k.startsWith('logic_')).reduce((a,k)=>({n:a.n+qs[k].n,ok:a.ok+qs[k].ok}),{n:0,ok:0});
     const dates=Store.get('dates',{});
     const left=k=>{ if(!dates[k]) return null; return Math.ceil((new Date(dates[k]+'T00:00:00')-new Date())/864e5); };
     const cd=(k,l)=>{const d=left(k); return '<div class="card"><div class="lbl">'+l+'</div>'+(d===null?'<div class="muted" style="margin-top:8px">Data nenustatyta. <a href="#/egzaminas">Nustatyti</a></div>':'<div class="count" style="margin-top:8px">'+(d>0?d:d===0?'Šiandien':'–')+'<span class="muted" style="font:500 15px var(--f-body)"> '+(d>0?'d. liko':d===0?'':'praėjo')+'</span></div>')+'</div>';};
-    el.innerHTML='<section class="hero"><canvas id="gl" aria-hidden="true"></canvas><span class="lbl">Sesijos centras</span><h1 style="margin:8px 0 10px"><span class="m">Muzika</span> ir <span class="l">logika</span>,<br>viena vieta.</h1><p style="max-width:520px">Klausymo testas, 20 muzikos istorijos klausimų, egzamino simuliatorius, logikos taisyklės, treniruoklis ir įrodymų tikrintuvas.</p>'+
-      '<div class="term"><div><span class="p">$</span> study --music --logic</div><div class="d">'+WORKS.length+' kūriniai · '+MQA.length+' klausimai · 19 taisyklių</div><div class="o">paruošta</div></div></section>'+
-      '<div class="grid g3">'+cd('music','Iki muzikos atsiskaitymo')+cd('logic','Iki logikos egzamino')+'<div class="card"><div class="lbl">Pažanga</div><div style="margin-top:8px;font-size:14px;line-height:1.8">Klausimai išmokti: <b>'+learned+' / 20</b><br>Klausymas: <b>'+pct('listen')+'</b><br>Logika: <b>'+(logicN.n?Math.round(logicN.ok/logicN.n*100)+'% ('+logicN.n+')':'dar nebandyta')+'</b></div></div></div>'+
+    el.innerHTML='<section class="hero"><canvas id="gl" aria-hidden="true"></canvas><span class="lbl">Modus Ponens</span><h1 style="margin:8px 0 10px"><span class="m">Muzika</span> ir <span class="l">logika</span>,<br>viena vieta.</h1><p style="max-width:540px">Klausymo testas, ausies lavinimas, 20 muzikos istorijos klausimų, egzamino simuliatorius, logikos taisyklės, treniruoklis ir įrodymų tikrintuvas.</p>'+
+      '<div class="term"><div><span class="p">$</span> modus --ponens</div><div class="d">A → B, A ∴ B · '+WORKS.length+' kūriniai · '+MQA.length+' klausimai · 19 taisyklių</div><div class="o">paruošta</div></div></section>'+
+      '<div class="grid g3">'+cd('music','Iki muzikos atsiskaitymo')+cd('logic','Iki logikos egzamino')+'<div class="card"><div class="lbl">Pažanga</div><div style="margin-top:8px;font-size:14px;line-height:1.8">Klausimai išmokti: <b>'+learned+' / 20</b><br>Klausymas: <b>'+pct('listen')+'</b><br>Ausis: <b>'+(earN.n?Math.round(earN.ok/earN.n*100)+'% ('+earN.n+')':'dar nebandyta')+'</b><br>Logika: <b>'+(logicN.n?Math.round(logicN.ok/logicN.n*100)+'% ('+logicN.n+')':'dar nebandyta')+'</b></div></div></div>'+
       '<div class="grid g2"><a class="navcard m" href="#/klausymas"><h3>Klausymas <span class="tag music">muzika</span></h3><p class="muted" style="margin:0">Spėkite stilių, kompozitorių ir kūrinį iš garso. 14 temų, '+WORKS.length+' kūriniai.</p></a>'+
       '<a class="navcard m" href="#/muzika"><h3>Muzikos istorija <span class="tag music">muzika</span></h3><p class="muted" style="margin:0">20 klausimų su atsakymų planais, sąvokomis ir pavyzdžiais.</p></a>'+
+      '<a class="navcard ea" href="#/ausis"><h3>Ausies lavinimas <span class="tag ear">ausis</span></h3><p class="muted" style="margin:0">Intervalai, akordai, gamos, modusai ir XX a. skambesiai iš garso.</p></a>'+
       '<a class="navcard l" href="#/logika"><h3>Logika <span class="tag logic">logika</span></h3><p class="muted" style="margin:0">Santraukos, 9 + 10 taisyklių, treniruoklis, teisingumo lentelės, įrodymų tikrintuvas.</p></a>'+
       '<a class="navcard e" href="#/egzaminas"><h3>Egzaminas <span class="tag">tvarka</span></h3><p class="muted" style="margin:0">Tvarka, rubrika, simuliatorius su laikmačiu, literatūra, datos.</p></a></div>'+
       '<div class="row"><a class="btn" style="text-decoration:none" href="#/muzika/'+(1+Math.floor(Math.random()*20))+'">Atsitiktinis muzikos klausimas</a><a class="btn alt" style="text-decoration:none" href="#/logika/treniruoklis">Greita logikos užduotis</a></div>';

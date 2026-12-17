@@ -62,8 +62,9 @@ function quizRun(el,gen,statKey,title){
   function next(){ q=gen(); answered=false; render(); }
   function render(){
     el.innerHTML='<div class="row" style="justify-content:space-between"><span class="lbl">'+esc(title||'')+'</span><span class="muted mono">'+S.ok+'/'+S.n+' · serija '+S.streak+'</span></div>'+
-      q.prompt+'<div>'+q.options.map((o,i)=>'<button class="opt" data-i="'+i+'">'+(o.html||esc(o.t))+'</button>').join('')+'</div><div id="qfb"></div>';
+      q.prompt+'<div class="'+(q.cls||'')+'">'+q.options.map((o,i)=>'<button class="opt" data-i="'+i+'">'+(o.html||esc(o.t))+'</button>').join('')+'</div><div id="qfb"></div>';
     $$('.opt',el).forEach(b=>b.onclick=()=>choose(+b.dataset.i));
+    if(q.after) q.after(el,q);
   }
   function choose(i){
     if(answered) return; answered=true; const o=q.options[i]; S.n++; if(o.ok){S.ok++;S.streak++;}else S.streak=0;
