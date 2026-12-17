@@ -2,161 +2,255 @@
 <html lang="lt">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Klausymo egzaminas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sesijos konsolė</title>
+<meta name="description" content="Muzikos istorijos ir logikos egzaminų pasiruošimas: klausymo testas, 20 klausimų, logikos treniruoklis ir įrodymų tikrintuvas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* Išdėstymas: viena kolona; viršuje grotuvas su uždengtu vaizdu, žemiau užduotis. */
+/* Išdėstymas: viršutinė juosta + viena kolona turinio; muzika = gintarinė, logika = žydra; apačioje išsiskleidžianti konsolė. */
 :root{
-  --bg:#f2f3f8; --surface:#ffffff; --surface2:#e9ebf4; --ink:#14172b; --muted:#5d6382;
-  --line:#d6d9e8; --accent:#4f3df0; --accent-ink:#ffffff; --good:#14875c; --good-bg:#dff3ea;
-  --bad:#c8334c; --bad-bg:#fbe3e7; --cover:#14172b; --cover-fg:#b9b6ff;
-  --f-head:"Space Grotesk",system-ui,sans-serif; --f-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:#f3f4f9; --surface:#ffffff; --surface2:#eceef8; --ink:#10142a; --muted:#566086; --line:#d8dcec;
+  --music:#b45f06; --music-bg:#fdeed8; --logic:#0a7898; --logic-bg:#d9f1f8;
+  --good:#14875c; --good-bg:#dff3ea; --bad:#c8334c; --bad-bg:#fbe3e7;
+  --on-acc:#ffffff; --term-bg:#0c1124; --term-fg:#d5dcf7; --term-dim:#7f8bbc; --term-ok:#6ee7b7; --term-err:#ff8fa3; --term-acc:#ffc46b;
+  --f-head:"Space Grotesk",system-ui,sans-serif; --f-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --acc:var(--logic); --acc-bg:var(--logic-bg);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0d0f1e; --surface:#161931; --surface2:#1f2342; --ink:#e8eaf8; --muted:#9aa0c4;
-    --line:#2b3060; --accent:#948aff; --accent-ink:#0d0f1e; --good:#4fd6a0; --good-bg:#12382d;
-    --bad:#ff8097; --bad-bg:#3d1822; --cover:#080a16; --cover-fg:#948aff; color-scheme:dark;
+    --bg:#080b17; --surface:#10162e; --surface2:#171f40; --ink:#e8ebfa; --muted:#94a0cc; --line:#252f5c;
+    --music:#ffb454; --music-bg:#33260f; --logic:#4fd0f0; --logic-bg:#0c2f3b;
+    --good:#4fd6a0; --good-bg:#12382d; --bad:#ff8097; --bad-bg:#3d1822; --on-acc:#0a0e1c; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0d0f1e; --surface:#161931; --surface2:#1f2342; --ink:#e8eaf8; --muted:#9aa0c4;
-  --line:#2b3060; --accent:#948aff; --accent-ink:#0d0f1e; --good:#4fd6a0; --good-bg:#12382d;
-  --bad:#ff8097; --bad-bg:#3d1822; --cover:#080a16; --cover-fg:#948aff; color-scheme:dark;
+  --bg:#080b17; --surface:#10162e; --surface2:#171f40; --ink:#e8ebfa; --muted:#94a0cc; --line:#252f5c;
+  --music:#ffb454; --music-bg:#33260f; --logic:#4fd0f0; --logic-bg:#0c2f3b;
+  --good:#4fd6a0; --good-bg:#12382d; --bad:#ff8097; --bad-bg:#3d1822; --on-acc:#0a0e1c; color-scheme:dark;
 }
+body[data-area="music"]{--acc:var(--music);--acc-bg:var(--music-bg)}
+body[data-area="logic"]{--acc:var(--logic);--acc-bg:var(--logic-bg)}
+body[data-area="exam"]{--acc:var(--ink);--acc-bg:var(--surface2)}
+body[data-area="home"]{--acc:var(--logic);--acc-bg:var(--logic-bg)}
+
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-body);
-  padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
-h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance;letter-spacing:-.01em}
-h1{font-size:28px;line-height:1.15}
-h2{font-size:19px}
-h3{font-size:15px}
-.sub{color:var(--muted);margin:4px 0 0}
-button,input,select{font:inherit;color:inherit}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);padding-bottom:84px}
+h1,h2,h3,h4{font-family:var(--f-head);margin:0;text-wrap:balance;letter-spacing:-.01em;line-height:1.2}
+h1{font-size:clamp(30px,5vw,46px)} h2{font-size:22px} h3{font-size:17px} h4{font-size:15px}
+p{margin:0 0 10px} a{color:var(--acc)}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
-.tabs{display:flex;gap:4px;background:var(--surface2);padding:4px;border-radius:10px}
-.tab{border:0;background:transparent;padding:7px 14px;border-radius:7px;font-weight:600;color:var(--muted)}
-.tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;left:-9999px}
+.mono{font-family:var(--f-mono)}
+.muted{color:var(--muted)}
+
+/* viršutinė juosta */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.brand{font:700 17px var(--f-head);text-decoration:none;color:var(--ink);white-space:nowrap;display:flex;gap:8px;align-items:center}
+.brand b{font:700 13px var(--f-mono);background:var(--ink);color:var(--bg);padding:3px 7px;border-radius:6px}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none;min-width:0}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:7px 12px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;white-space:nowrap}
+nav a:hover{background:var(--surface2);color:var(--ink)}
+nav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.cbtn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 10px;font:600 13px var(--f-mono)}
+
+.wrap{max-width:1000px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:16px}
 .banner{border-left:4px solid var(--bad);background:var(--bad-bg);padding:12px 14px;border-radius:8px;font-size:14px}
-.banner code{background:var(--surface);padding:1px 6px;border-radius:4px;word-break:break-all}
-.note{border-left:4px solid var(--accent);background:var(--surface2);padding:10px 14px;border-radius:8px;font-size:14px;color:var(--muted)}
+.banner code{background:var(--surface);padding:1px 6px;border-radius:4px;word-break:break-all;font-family:var(--f-mono)}
+
+/* bendri komponentai */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.card.flat{background:transparent}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sub{color:var(--muted);margin:4px 0 0}
+.lbl{font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.btn{border:1px solid var(--acc);background:var(--acc);color:var(--on-acc);border-radius:9px;padding:9px 18px;font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.sm{padding:5px 12px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 12px;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-block;font:600 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:5px;background:var(--surface2);color:var(--muted);white-space:nowrap}
+.tag.acc{background:var(--acc);color:var(--on-acc)}
+.tag.music{background:var(--music-bg);color:var(--music)} .tag.logic{background:var(--logic-bg);color:var(--logic)}
+.linkbtn{border:0;background:none;color:var(--acc);padding:0;font-size:13px;text-decoration:underline}
+.subtabs{display:flex;gap:4px;flex-wrap:wrap;background:var(--surface2);padding:4px;border-radius:10px;width:fit-content;max-width:100%}
+.subtabs a{padding:7px 14px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;white-space:nowrap}
+.subtabs a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.subtabs.scroll{overflow-x:auto}
+input[type=text],input[type=date],textarea,select{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 12px;width:100%}
+textarea{font-family:var(--f-mono);font-size:14px;line-height:1.6;resize:vertical}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.bar{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--acc)}
+.fx{font-family:var(--f-mono);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+details{border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+details+details{margin-top:8px}
+summary{cursor:pointer;padding:12px 14px;list-style:none;display:flex;gap:10px;align-items:center;justify-content:space-between;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:600 18px var(--f-mono);color:var(--acc);flex:none}
+details[open]>summary::after{content:"−"}
+details .in{padding:0 14px 14px}
+
+/* pradžia */
+.hero{position:relative;overflow:hidden;border-radius:16px;padding:32px 26px;background:linear-gradient(135deg,var(--music-bg),var(--surface) 45%,var(--logic-bg));border:1px solid var(--line)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.hero>*:not(canvas){position:relative}
+.hero h1 span.m{color:var(--music)} .hero h1 span.l{color:var(--logic)}
+.term{background:var(--term-bg);color:var(--term-fg);border-radius:10px;padding:12px 14px;font:13px/1.7 var(--f-mono);margin-top:18px;max-width:520px}
+.term .p{color:var(--term-acc)} .term .d{color:var(--term-dim)} .term .o{color:var(--term-ok)}
+.count{font:700 34px var(--f-head);line-height:1}
+.navcard{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface);transition:transform .15s,border-color .15s}
+.navcard:hover{transform:translateY(-2px);border-color:var(--acc)}
+.navcard h3{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.navcard.m{--acc:var(--music)} .navcard.l{--acc:var(--logic)} .navcard.e{--acc:var(--ink)}
+@media (prefers-reduced-motion:reduce){.navcard{transition:none}html{scroll-behavior:auto}}
 
 /* grotuvas */
-.player{display:flex;flex-direction:column;gap:12px}
+.player{display:flex;flex-direction:column;gap:12px;position:sticky;top:58px;z-index:20}
 .stage{position:relative;aspect-ratio:16/9;max-height:230px;width:100%;margin:0 auto;background:#000;border-radius:10px;overflow:hidden}
 .stage.hid{aspect-ratio:auto;height:92px;max-height:none}
-.stage.hid .bars{height:34px}.stage.hid .cover{flex-direction:row;gap:18px}
-@keyframes eqs{from{height:6px}to{height:32px}}
-.stage.hid.playing .bars i{animation-name:eqs}
-.stage #yt, .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.cover{position:absolute;inset:0;background:var(--cover);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--cover-fg);z-index:2}
-.cover[hidden]{display:none}
-.bars{display:flex;align-items:flex-end;gap:5px;height:56px}
-.bars i{display:block;width:7px;height:12px;background:currentColor;border-radius:2px}
+.stage #yt,.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cover{position:absolute;inset:0;background:#0b1022;display:flex;align-items:center;justify-content:center;gap:18px;color:var(--music);z-index:2}
+.cover p{margin:0;font:600 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+.bars{display:flex;align-items:flex-end;gap:5px;height:34px}
+.bars i{display:block;width:7px;height:8px;background:currentColor;border-radius:2px}
 .playing .bars i{animation:eq 900ms ease-in-out infinite alternate}
-.bars i:nth-child(2){animation-delay:-.2s}.bars i:nth-child(3){animation-delay:-.5s}
-.bars i:nth-child(4){animation-delay:-.1s}.bars i:nth-child(5){animation-delay:-.7s}
-.bars i:nth-child(6){animation-delay:-.35s}.bars i:nth-child(7){animation-delay:-.6s}
-@keyframes eq{from{height:8px}to{height:54px}}
-@media (prefers-reduced-motion:reduce){.playing .bars i{animation:none;height:30px}}
-.cover p{margin:0;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.bars i:nth-child(2){animation-delay:-.2s}.bars i:nth-child(3){animation-delay:-.5s}.bars i:nth-child(4){animation-delay:-.1s}.bars i:nth-child(5){animation-delay:-.7s}.bars i:nth-child(6){animation-delay:-.35s}.bars i:nth-child(7){animation-delay:-.6s}
+@keyframes eq{from{height:6px}to{height:32px}}
+@media (prefers-reduced-motion:reduce){.playing .bars i{animation:none;height:20px}}
 .ctrls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ibtn{border:1px solid var(--line);background:var(--surface);border-radius:8px;height:38px;min-width:38px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600}
-.ibtn.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding:0 16px}
+.ibtn.main{background:var(--acc);color:var(--on-acc);border-color:var(--acc);padding:0 16px}
 .ibtn svg{width:16px;height:16px;fill:currentColor}
-.seek{flex:1 1 180px;min-width:120px;accent-color:var(--accent)}
-.time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;min-width:84px;text-align:right}
+.seek{flex:1 1 180px;min-width:120px;accent-color:var(--acc)}
+.time{font:13px var(--f-mono);color:var(--muted);min-width:90px;text-align:right}
 .perr{color:var(--bad);font-size:14px}
 .nowp{font-size:14px;color:var(--muted)}
-.nowp a,.fb a{color:var(--accent)}
 
-/* nustatymai */
-.grp{display:flex;flex-direction:column;gap:8px;margin-top:16px}
-.grp>label,.grp>.lbl{font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button,.chip{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;font-size:14px}
-.seg button[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+/* testai */
 .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
 .topics .chip{text-align:left;display:flex;justify-content:space-between;gap:8px}
 .topics .chip small{opacity:.75}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.btn{border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:9px;padding:10px 20px;font-weight:600}
-.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn:disabled{opacity:.5;cursor:default}
-.linkbtn{border:0;background:none;color:var(--accent);padding:0;font-size:13px;text-decoration:underline}
-.cnt{color:var(--muted);font-size:14px}
-
-/* klausimas */
+.grp{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 .qhead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:14px}
-.bar{height:5px;background:var(--surface2);border-radius:3px;overflow:hidden;flex:1 1 100%}
-.bar>i{display:block;height:100%;background:var(--accent)}
+.qhead .bar{flex:1 1 100%}
 .styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
 .styles .chip{text-align:left}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .fld{display:flex;flex-direction:column;gap:5px}
-.fld input[type=text]{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 12px;width:100%}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:560px){.fields{grid-template-columns:1fr}.styles{grid-template-columns:1fr 1fr}h1{font-size:24px}}
-.fb{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.fb{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .fbrow{display:grid;grid-template-columns:128px 1fr auto;gap:10px;align-items:start;padding:10px 12px;border-radius:8px;background:var(--surface2)}
-.fbrow.ok{background:var(--good-bg)}.fbrow.no{background:var(--bad-bg)}
-.fbrow .k{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.fbrow.ok{background:var(--good-bg)} .fbrow.no{background:var(--bad-bg)}
+.fbrow .k{font:600 12px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:2px}
 .fbrow .v{min-width:0;overflow-wrap:anywhere}
 .fbrow .v em{font-style:normal;color:var(--muted);font-size:13px;display:block}
-.mark{font-weight:700}
-.ok .mark{color:var(--good)}.no .mark{color:var(--bad)}
+.mark{font-weight:700}.ok .mark{color:var(--good)}.no .mark{color:var(--bad)}
 .hint{font-size:14px;color:var(--muted);background:var(--surface2);padding:10px 12px;border-radius:8px}
-@media (max-width:480px){.fbrow{grid-template-columns:1fr auto}.fbrow .k{grid-column:1/-1}}
-
-/* rezultatai */
-.score{font:700 44px/1 var(--f-head)}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
-.scroll{overflow-x:auto}
+.score{font:700 46px/1 var(--f-head)}
 .mini{height:6px;background:var(--surface2);border-radius:3px;min-width:80px}
 .mini i{display:block;height:100%;border-radius:3px;background:var(--good)}
-
-/* sąrašas */
-.tgroup{display:flex;flex-direction:column;gap:6px}
 .work{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .work .t{min-width:0;overflow-wrap:anywhere}
-.badge{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:5px;background:var(--surface2);color:var(--muted);margin-left:6px;white-space:nowrap}
-.badge.k{background:var(--accent);color:var(--accent-ink)}
-.stick{position:sticky;top:8px;z-index:5}
-[hidden]{display:none!important}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:10px 14px;margin-top:8px}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.ok{background:var(--good-bg);border-color:var(--good)} .opt.no{background:var(--bad-bg);border-color:var(--bad)}
+.qbox{font:600 20px/1.5 var(--f-mono);padding:14px;background:var(--surface2);border-radius:10px;overflow-wrap:anywhere;margin:10px 0}
+
+/* muzikos klausimai */
+.qgrid{display:grid;gap:8px}
+.qrow summary .n{font:700 13px var(--f-mono);background:var(--acc-bg);color:var(--acc);padding:2px 8px;border-radius:6px;flex:none}
+.qrow summary .t{flex:1;min-width:0}
+.qrow summary .x{display:flex;gap:6px;align-items:center;flex:none}
+.qrow.done summary .t{opacity:.65}
+.qrow .ess{font-size:15px;padding:10px 12px;border-left:3px solid var(--acc);background:var(--acc-bg);border-radius:0 8px 8px 0;margin:4px 0 12px}
+.qrow ul{margin:6px 0 12px;padding-left:20px} .qrow li{margin:5px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.exl{display:grid;gap:4px;margin:6px 0 12px;padding:0;list-style:none}
+.exl li{padding:6px 10px;background:var(--surface2);border-radius:6px;font-size:14px}
+.timer{font:700 40px var(--f-mono);letter-spacing:.02em}
+.timer.warn{color:var(--bad)}
+.rub{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.rub select{width:auto}
+
+/* logika */
+.rtab{width:100%}
+.rcard{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.rcard .k{font:700 14px var(--f-mono);color:var(--acc)}
+.rcard .s{font:14px/1.7 var(--f-mono)}
+.rcard .s div:last-child.concl{border-top:1px solid var(--ink);display:inline-block}
+.kbd{display:flex;flex-wrap:wrap;gap:6px}
+.kbd button{min-width:38px;height:38px;border:1px solid var(--line);background:var(--surface);border-radius:8px;font:600 16px var(--f-mono)}
+.tt{font:14px var(--f-mono);border-collapse:collapse}
+.tt th,.tt td{padding:5px 12px;text-align:center;border:1px solid var(--line);font-family:var(--f-mono)}
+.tt th{text-transform:none;letter-spacing:0;color:var(--ink);background:var(--surface2);font-size:13px}
+.tt td.t{color:var(--good)} .tt td.f{color:var(--bad)}
+.tt td.out{font-weight:700;background:var(--surface2)}
+.pf{display:grid;gap:6px;margin-top:12px}
+.pfrow{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:start;padding:8px 10px;border-radius:8px;background:var(--surface2);font:14px var(--f-mono)}
+.pfrow.ok{background:var(--good-bg)} .pfrow.no{background:var(--bad-bg)}
+.pfrow .m{font:13px var(--f-body);color:var(--muted)}
+.pfrow.no .m{color:var(--bad)}
+.verdict{padding:12px 14px;border-radius:10px;font-weight:600;margin-top:12px}
+.verdict.ok{background:var(--good-bg);color:var(--good)} .verdict.no{background:var(--bad-bg);color:var(--bad)}
+
+/* konsolė */
+#console{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--term-bg);color:var(--term-fg);font:13px/1.6 var(--f-mono);border-top:2px solid var(--term-acc);height:min(46vh,420px);display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.4);padding-bottom:env(safe-area-inset-bottom,0px)}
+#console .bar2{display:flex;justify-content:space-between;align-items:center;padding:6px 14px;color:var(--term-dim);font-size:12px;border-bottom:1px solid #1e2748}
+#console .bar2 button{background:none;border:0;color:var(--term-dim);font:inherit}
+#cout{flex:1;overflow:auto;padding:8px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#cout .c{color:var(--term-acc)} #cout .e{color:var(--term-err)} #cout .o{color:var(--term-ok)} #cout .d{color:var(--term-dim)}
+#cout a{color:var(--term-acc)}
+#cin{display:flex;gap:8px;align-items:center;padding:8px 14px;border-top:1px solid #1e2748}
+#cin span{color:var(--term-acc)}
+#cin input{flex:1;background:transparent;border:0;color:var(--term-fg);font:inherit;padding:0;outline:none;min-width:0}
+#fab{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--term-bg);color:var(--term-acc);border:1px solid #28325e;border-radius:12px;padding:10px 14px;font:700 14px var(--f-mono);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+footer{max-width:1000px;margin:24px auto 0;padding:0 max(16px,env(safe-area-inset-left,0px));color:var(--muted);font-size:13px}
+
+@media (max-width:620px){
+  .fields{grid-template-columns:1fr}.styles{grid-template-columns:1fr 1fr}
+  .fbrow{grid-template-columns:1fr auto}.fbrow .k{grid-column:1/-1}
+  .brand span.full{display:none}
+  .hero{padding:24px 18px}
+  .qrow summary .x{display:none}
+}
+
 </style>
 </head>
-<body>
+<body data-area="home">
+<header class="top"><div class="top-in">
+  <a class="brand" href="#/"><b>›_</b><span class="full">Sesijos konsolė</span></a>
+  <nav id="nav" aria-label="Pagrindinė navigacija">
+    <a href="#/" data-v="home">Pradžia</a>
+    <a href="#/klausymas" data-v="klausymas">Klausymas</a>
+    <a href="#/muzika" data-v="muzika">Muzikos istorija</a>
+    <a href="#/logika" data-v="logika">Logika</a>
+    <a href="#/egzaminas" data-v="egzaminas">Egzaminas</a>
+  </nav>
+  <button class="cbtn" id="themeBtn" type="button" title="Tema" aria-label="Keisti temą">◐</button>
+  <button class="cbtn" id="cbtn" type="button" title="Konsolė ( ` arba Ctrl+K )" aria-label="Atidaryti konsolę">›_</button>
+</div></header>
+
 <div class="wrap">
-  <header class="top">
-    <div>
-      <h1>Klausymo egzaminas</h1>
-      <p class="sub" id="subline"></p>
-    </div>
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" id="tab-test" aria-selected="true">Testas</button>
-      <button class="tab" role="tab" id="tab-list" aria-selected="false">Kūrinių sąrašas</button>
-    </div>
-  </header>
-
   <div class="banner" id="fileBanner" hidden>
-    <strong>Failas atidarytas tiesiogiai iš disko.</strong> Tokiame puslapyje „YouTube“ dažniausiai rodo klaidą 153 ir negroja.
-    Aplanke su šiuo failu atidarykite terminalą ir paleiskite
-    <code>python3 -m http.server 8000</code> (Windows: <code>py -m http.server 8000</code>),
-    tada naršyklėje atidarykite <code>http://localhost:8000/klausymo-egzaminas.html</code>.
+    <strong>Failas atidarytas tiesiogiai iš disko.</strong> „YouTube“ tokiame puslapyje dažniausiai rodo klaidą 153. Paleiskite per vietinį serverį: <code>python3 -m http.server 8000</code> (Windows: <code>py -m http.server 8000</code>) ir atidarykite <code>http://localhost:8000</code>, arba įkelkite į GitHub Pages. Visos kitos skiltys veikia ir be to.
   </div>
-
-  <!-- grotuvas (bendras testui ir sąrašui) -->
-  <section class="card player stick" id="playerCard" hidden>
-    <div class="stage" id="stage">
+  <section class="card player" id="playerCard" hidden>
+    <div class="stage hid" id="stage">
       <div id="yt"></div>
       <div class="cover" id="cover"><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Pavadinimas paslėptas</p></div>
     </div>
@@ -164,19 +258,25 @@ th{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.05em;text-t
       <button class="ibtn main" id="bPlay" type="button"></button>
       <button class="ibtn" id="bBack" type="button" title="Atgal 10 s">−10 s</button>
       <button class="ibtn" id="bFwd" type="button" title="Pirmyn 10 s">+10 s</button>
-      <input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="Perjungti į kitą vietą">
+      <input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="Perjungti į kitą vietą" style="border:0;padding:0;background:none">
       <span class="time" id="time">0:00 / 0:00</span>
     </div>
     <div class="perr" id="perr" hidden></div>
     <div class="nowp" id="nowp" hidden></div>
   </section>
-
   <main id="view"></main>
 </div>
+<footer><p>Medžiaga paruošta pagal įkeltus egzaminų failus. Duomenys saugomi tik šioje naršyklėje.</p></footer>
+
+<button id="fab" type="button" aria-label="Atidaryti konsolę">›_ konsolė</button>
+<aside id="console" hidden aria-label="Konsolė">
+  <div class="bar2"><span>sesijos-konsolė · Tab papildo · ↑↓ istorija · Esc uždaro</span><button id="cclose" type="button" aria-label="Uždaryti">✕</button></div>
+  <div id="cout" role="log"></div>
+  <div id="cin"><span>›</span><input id="cinput" type="text" autocomplete="off" spellcheck="false" aria-label="Komanda" placeholder="help"></div>
+</aside>
 
 <script>
-"use strict";
-/* ================= DUOMENYS ================= */
+/* ===================== MUZIKA: temos, kūriniai, 20 klausimų ===================== */
 const TOPICS = [
  {n:"Modernizmo pradžia", al:"modernizmas|modernizmo pradzia|velyvasis romantizmas|postromantizmas|late romanticism",
   h:"Vėlyvasis romantizmas ties riba: išplėsta tonalumas, chromatika, milžiniški sudėtys, labai intensyvus jausmas. Skriabinas: „mistinis akordas“, ekstazė; Mahleris: adagietas, simfoninė pompastika."},
@@ -294,10 +394,679 @@ const RAW = [
 ];
 const WORKS = RAW.map(r=>({t:r[0],kind:r[1],c:r[2],ca:r[3],ti:r[4],ta:r[5],id:r[6],note:r[7]||'',fs:!!r[8],sub:r[9]||''}));
 
-/* ================= PAGALBINĖS ================= */
+/* ===================== 20 KLAUSIMŲ ATSAKYMŲ PLANAI ===================== */
+/* ex: [kompozitorius, kūrinys, pastaba]; topic: klausymo temos indeksas arba -1 */
+const MQA = [
+{n:1,g:"Modernizmas",topic:0,
+ q:"Kas yra modernizmas muzikoje ir kuo jis skiriasi nuo ankstesnių epochų?",
+ essence:"Modernizmas – XIX a. pabaigos ir XX a. pradžios lūžis: sąmoningas tradicinės muzikos kalbos (tonalumo, formų, melodijos kaip pagrindo) atsisakymas ir naujos kalbos paieška. Vietoj vienos bendros kalbos atsiranda daug skirtingų „izmų“.",
+ pts:[
+  "Kontekstas: industrializacija ir urbanizacija, I pasaulinis karas, Freudo psichoanalizė (pasąmonė), nauji dailės judėjimai (kubizmas, abstrakcija); menas tampa autonomiškas, vertinamas naujumas ir originalumas.",
+  "Šaknys vėlyvajame romantizme: Wagnerio chromatika („Tristano akordas“) išardo aiškią dur–moll funkcinę harmoniją; orkestrai didėja, išraiška ekstremali.",
+  "Bruožai: išplėsta tonalumas, vėliau atonalumas; disonanso „išlaisvinimas“; nauja ritmika ir tembrų paieška; formų eksperimentai; individualus, dažnai sunkiai suprantamas stilius.",
+  "Skirtumas nuo ankstesnių epochų: klasicizmas ir romantizmas turėjo bendrą kalbą (tonalumas, sonatos forma, melodija). Modernizme jos nebėra, kiekvienas kompozitorius kuria savo sistemą, o klausytojas ir kūrėjas vis labiau nutolsta.",
+  "Pastaba: jūsų sąraše „Modernizmo pradžia“ – vėlyvasis romantizmas ties riba (Mahleris, Skriabinas, R. Straussas)."],
+ terms:["tonalumas","chromatika","atonalumas","disonansas","išplėstas orkestras","avangardas"],
+ ex:[["Gustav Mahler","Simfonija Nr. 8","milžiniška sudėtis"],["Aleksandras Skriabinas","Etiudas Op. 8 Nr. 12",""],["Richard Strauss","Štai taip kalbėjo Zaratustra",""]],
+ cmp:"Romantizmas: tonalumas, bendra kalba, emocijos tradicinėmis priemonėmis. Modernizmas: tonalumo irimas, daug „izmų“, naujumo kultas."},
+{n:2,g:"Modernizmas",topic:0,
+ q:"Kaip modernizmo idėjos atsiskleidžia Mahlerio, Skriabino ir Richardo Strausso kūryboje?",
+ essence:"Visi trys stovi ant vėlyvojo romantizmo ir modernizmo ribos: išplečia tonalumą, didina orkestrą ir ekspresiją, bet dar nepalieka tonalumo visiškai.",
+ pts:[
+  "Mahleris (1860–1911): simfonija kaip „visas pasaulis“. Simfonija Nr. 8 („Tūkstančio dalyvių“, Veni creator spiritus ir Goethe's Faustas) – du chorai, solistai, vargonai. Simfonija Nr. 5 Adagietto – lėta styginių ir arfos dalis. Kontrastai: sublimacija ir banalybė, ironija, išplėsta tonalumas.",
+  "Skriabinas (1872–1915): nuo Chopino stiliaus iki mistikos. „Mistinis akordas“ (kvartiniai akordai) naikina dur–moll centrą; teosofija, sinestezija („Prometėjas“ – su šviesos partija). Sonata Nr. 5 – vienos dalies, ekstatiška, ties tonalumo riba; etiudai Op. 8 ir Op. 42 – virtuoziški ir aistringi.",
+  "R. Straussas (1864–1949): simfoninės poemos (Also sprach Zarathustra, 1896 – Nietzsche's idėjos, pradžia su vargonais ir timpanais „saulėtekis“), virtuoziška orkestruotė; operos „Salome“ ir „Elektra“ (1909) – disonansai iki ekspresionizmo ribos. Vėliau grįžo į tonalumą.",
+  "Bendra: milžiniška orkestruotė, chromatika, asmeninė filosofija ar mistika kaip kūrinio turinys, ekstremali emocija."],
+ terms:["išplėsta tonalumas","mistinis akordas","simfoninė poema","programinė muzika","sinestezija","orkestruotė"],
+ ex:[["Mahler","Simfonija Nr. 8 / Nr. 5 Adagietto",""],["Skriabinas","Sonata Nr. 5, Etiudai Op. 8 / Op. 42","Prometėjas"],["R. Strauss","Also sprach Zarathustra, Elektra",""]],
+ cmp:"Mahleris – simfoninė platybė ir ironija; Skriabinas – mistika ir naujas akordas; Straussas – programinė iliustracija ir orkestro spalva."},
+{n:3,g:"Impresionizmas",topic:1,
+ q:"Kada ir kokiomis sąlygomis atsirado impresionizmas muzikoje?",
+ essence:"Impresionizmas susiformavo Prancūzijoje XIX a. pabaigoje (apie 1880–1920) kaip prancūziška alternatyva vokiškajam romantizmui ir Wagneriui; pavadinimas atėjo iš tapybos.",
+ pts:[
+  "Pavadinimas: Monet paveikslas „Impresija. Saulėtekis“ (1872, paroda 1874). Terminas muzikoje iš pradžių buvo kritikų pajuoka; Debussy jo nemėgo.",
+  "Sąlygos: po Prancūzijos ir Prūsijos karo (1870–71) stiprėja nacionalinis savitumas (Nacionalinė muzikos draugija); noras atsiriboti nuo Wagnerio ir vokiškos dramos.",
+  "Meninis ratas: simbolistų poetai (Mallarmé, Verlaine) ir dailininkai; Debussy „Fauno popietė“ (1894) pagal Mallarmé eklogą laikoma pradžia.",
+  "Įtakos: 1889 m. Paryžiaus pasaulinė paroda (Debussy išgirdo Javos gamelaną), Rytų menas (japonų estampos), rusų muzika (Musorgskis), Chopino ir Liszto fortepijono stilius.",
+  "Lietuvoje panašius bruožus galima rasti M. K. Čiurlionio kūryboje (simfoninė poema „Jūra“)."],
+ terms:["simbolizmas","gamelanas","modalumas","viso tono skalė","spalva (tembras)"],
+ ex:[["Debussy","Fauno popietė (1894)",""],["Debussy","Mėnulio šviesa (Bergamo siuita)",""],["Ravel","Undinė",""]],
+ cmp:"Wagneris: dramatiška raida, leitmotyvai, didelė įtampa. Impresionizmas: statiškas „vaizdas“, spalva, švelnumas."},
+{n:4,g:"Impresionizmas",topic:1,
+ q:"Kokie pagrindiniai impresionistinės muzikos bruožai ir kuo skiriasi Debussy bei Ravelio stiliai?",
+ essence:"Impresionizmas muzikoje perteikia nuotaiką, atmosferą ir spalvą, o ne dramatinę raidą. Debussy – laisvesnis, „tirpstantis“; Ravelis – tikslesnis, aiškių formų ir kontūrų.",
+ pts:[
+  "Bruožai: nuotaika ir įspūdis, gamtos vaizdai (vanduo, šviesa, debesys); nefunkcinė harmonija – paraleliniai akordai, nonakordai, undecimakordai; viso tono ir pentatoninė skalės, senieji dūrai (modalumas); neišspręsti disonansai; neaiški forma, rubato; subtilūs tembrai (arfa, fleita, styginiai su sordino), tyli dinamika.",
+  "Debussy: laisva forma, harmonijos spalva svarbiausia, vengia klasikinės raidos. „Fauno popietė“, „Jūra“ (La mer, 1905), „Mėnulio šviesa“, Preliudai.",
+  "Ravelis: klasikinės formos (sonata, koncertas, siuita), šokių ritmai (valsas, bolero, pavana), preciziškumas ir virtuoziškumas, ispanų ir džiazo įtakos, orkestruotės meistras. „Undinė“ (Gaspard de la nuit, 1908), Koncertas fortepijonui G-dur (1931, Adagio assai), Bolero (1928).",
+  "Apibendrinimas: Debussy – atmosfera ir improvizacinis sklandumas; Ravelis – forma, kontūras ir technikos blizgesys."],
+ terms:["paraleliniai akordai","viso tono skalė","pentatonika","modalumas","nonakordas","spalva","rubato"],
+ ex:[["Debussy","Fauno popietė, Jūra, Mėnulio šviesa",""],["Ravel","Undinė, Koncertas G-dur, Bolero",""]],
+ cmp:"Debussy: neapibrėžta forma, harmonija kaip spalva. Ravelis: aiškesnė forma, šokio ritmai, tikslesnė technika."},
+{n:5,g:"Ekspresionizmas",topic:2,
+ q:"Kokie pagrindiniai ekspresionizmo bruožai muzikoje ir kuo jis skiriasi nuo impresionizmo?",
+ essence:"Ekspresionizmas (Vokietija ir Austrija, apie 1905–1920) išreiškia vidinį žmogaus pasaulį: baimę, ekstazę, neviltį. Impresionizmas vaizduoja išorinį įspūdį, ekspresionizmas – psichologinę tiesą.",
+ pts:[
+  "Kontekstas: Vienos fin de siècle, Freudo psichoanalizė; dailėje Die Brücke, Der Blaue Reiter (Kandinskis), Munch „Šauksmas“. Schoenbergas pats tapė.",
+  "Bruožai: atonalumas ar išplėsta tonalumo riba, aštrūs disonansai, ekstremalūs registrai, staigūs dinamikos kontrastai, dideli melodijos šuoliai, fragmentiška forma, nauji balso būdai (Sprechstimme).",
+  "Pavyzdžiai: Schoenbergas „Pierrot lunaire“ (1912, melodramos su Sprechstimme), Erwartung (1909); R. Straussas „Elektra“ (1909); Skriabinas Sonata Nr. 5; Webernas 5 pjesės orkestrui Op. 10 (aforistinės, tembrinė melodija); Bergas „Wozzeck“.",
+  "Skirtumas: impresionizmas – švelnumas, grožis, spalva, subtilūs disonansai kaip kolorito dalis; ekspresionizmas – aštrumas, kankinanti įtampa, disonansas kaip išraiškos priemonė. Abu plečia tonalumą, bet skirtingai: impresionizmas per modalumą ir spalvą, ekspresionizmas link atonalumo."],
+ terms:["atonalumas","Sprechstimme","melodrama","fragmentiškumas","Klangfarbenmelodie","aforistiškumas"],
+ ex:[["Schoenberg","Mėnulio Pjero",""],["R. Strauss","Elektra",""],["Webern","5 pjesės orkestrui Op. 10",""],["Skriabinas","Sonata Nr. 5",""]],
+ cmp:"Impresionizmas: išorinis įspūdis, spalva, tyla. Ekspresionizmas: vidinis konfliktas, aštrumas, ekstremali raiška."},
+{n:6,g:"Ekspresionizmas",topic:2,
+ q:"Kas yra atonalumas, dodekafonija ir Naujoji Vienos mokykla?",
+ essence:"Atonalumas – muzika be tonikos, kur 12 pustonių lygiaverčiai. Dodekafonija – metodas, kaip organizuoti atonalumą 12 tonų eilute. Naujoji Vienos mokykla – Schoenbergas ir jo mokiniai Bergas bei Webernas.",
+ pts:[
+  "Atonalumas (apie 1908–09, Schoenbergas): nėra tonalinio centro, „disonanso emancipacija“ (disonansas nebereikalauja išsprendimo). Schoenbergas pats vengė žodžio „atonalumas“. Pvz., Erwartung, Trys fortepijono kūriniai Op. 11.",
+  "Dodekafonija (12 tonų technika, apie 1921–23): kūrinio pagrindas – 12 pustonių eilė (serija), kurioje kiekvienas tonas pasirodo vieną kartą. Eilė naudojama 4 pavidalais (originalas, inversija, retrogradas, retrogrado inversija) ir bet kuriame aukštyje. Pirmas pilnas kūrinys – Fortepijono siuita Op. 25.",
+  "Naujoji Vienos mokykla: Schoenbergas (pradininkas), Alban Bergas (Wozzeck, Lulu; dodekafoniją derino su lyrizmu ir tonalumo užuominomis), Anton Webernas (ypač glaustas, taškinė faktūra, Variacijos Op. 27).",
+  "Reikšmė: Webernas tapo serializmo pirmtaku (Boulez, Stockhausen)."],
+ terms:["serija (eilė)","inversija","retrogradas","disonanso emancipacija","taškinė faktūra","transpozicija"],
+ ex:[["Schoenberg","Pierrot lunaire, Erwartung, Fortepijono siuita Op. 25",""],["Berg","Wozzeck",""],["Webern","Variacijos Op. 27",""]],
+ cmp:"Atonalumas yra rezultatas (nėra tonikos), dodekafonija – sistema, kuri jį organizuoja."},
+{n:7,g:"Futurizmas",topic:3,
+ q:"Kokiomis istorinėmis ir kultūrinėmis sąlygomis atsirado futurizmas ir su kuo jis kovojo?",
+ essence:"Futurizmas – Italijos avangardo judėjimas (1909), šlovinęs mašinas, greitį, miestą ir technologijas bei atmetęs praeitį.",
+ pts:[
+  "Pradžia: 1909 m. Filippo Tommaso Marinetti „Futurizmo manifestas“ (Le Figaro). Muzikoje – Pratellos „Futuristų muzikų manifestas“ (1910) ir Russolo „Triukšmų menas“ (1913).",
+  "Sąlygos: spartus Italijos industrializavimas, automobiliai, traukiniai, elektra, miestų gyvenimas; nacionalizmas ir karo kultas („karas – pasaulio higiena“); technologijos suvokiamos kaip grožis.",
+  "Su kuo kovojo: su praeities kultu, muziejais ir akademizmu, konservatorijomis, romantizmo sentimentalumu, operos tradicija; reikalavo sunaikinti „senąjį“ meną.",
+  "Muzikoje: mašinų ritmai, ostinato, dinaminiai ir tembrų šokai, triukšmo įtraukimas. Netiesiogiai artimi: Honegger „Pacific 231“ (1923, garvežys) ir Mosolovas „Gamykla“ (1927, Rusija)."],
+ terms:["manifestas","avangardas","mašinų estetika","ostinato","intonarumori"],
+ ex:[["Honegger","Pacific 231",""],["Mosolov","Gamykla",""],["Russolo","Risveglio di una città",""],["Balla","Macchina tipografica",""]],
+ cmp:"Romantizmas gamtą ir jausmą, futurizmas – mašiną ir miestą."},
+{n:8,g:"Futurizmas",topic:3,
+ q:"Kas yra „triukšmų menas“ ir kaip futurizmo idėjos veikia šiandienos muziką?",
+ essence:"„Triukšmų menas“ (L'arte dei rumori, Russolo, 1913) siūlė praplėsti muzikos garsų paletę triukšmais ir naudoti jį kaip lygiavertę muzikos medžiagą.",
+ pts:[
+  "Russolo teigė, kad modernaus miesto žmogus girdi daugiau triukšmo nei muzikos; 12 tonų ir klasikinė orkestro paletė nebepakanka.",
+  "Išskyrė šešias triukšmų šeimas (griaustiniai, šnypštimai, šnabždesiai, girgždesiai, mušamųjų garsai, balsai). Sukūrė mechaninius triukšmų instrumentus – intonarumori (Risveglio di una città).",
+  "Tolesnė įtaka: Varèse („Ionisation“, 1931 – tik mušamieji, „organizuoti garsai“), Cage (1937 „The Future of Music: Credo“, 4′33″), Schaefferio konkrečioji muzika, elektroninė muzika, industrial, noise, hip-hopo ir elektroninės muzikos semplavimas.",
+  "Šiandien: triukšmas ir realūs garsai – įprasta muzikos medžiaga; riba tarp muzikos ir garso peizažo nusitrynė."],
+ terms:["triukšmas","intonarumori","organizuotas garsas","semplavimas","garso peizažas"],
+ ex:[["Russolo","Risveglio di una città",""],["Varèse","Ionisation",""],["Cage","Imaginary Landscape",""]],
+ cmp:"Tradicinė muzika: tonas ir harmonija. Futurizmas: triukšmas kaip lygiavertė medžiaga."},
+{n:9,g:"Mikrotoninė muzika",topic:4,
+ q:"Kas yra mikrotoninė muzika ir kuo ji skiriasi nuo vakarietiškos muzikos sistemos?",
+ essence:"Mikrotoninė muzika naudoja intervalus, mažesnius už pustonį (ketvirtatonius, šeštatonius ir kt.). Vakarų sistema grindžiama 12 lygių pustonių.",
+ pts:[
+  "Vakarų sistema: 12 pustonių lygioji temperacija (nuo XVIII a.); visa tonalinė harmonija ant jos pastatyta. Mikrotonai skamba „tarp klavišų“.",
+  "Kitose kultūrose įprasta: arabų makamai, Indijos šrutis (22), gamelanas, bizantiškoji muzika. Vakaruose ir senovėje: graikų enharmonika, Vicentino archicembalo.",
+  "XX a. pradininkai: Alois Hába (Čekija, ketvirtatonė opera „Motina“), Julián Carrillo (Meksika), Ivan Višnegradskis, Charles Ives („Three Quarter-Tone Pieces“, du fortepijonai, išderinti ketvirtatoniu), Harry Partch (43 tonų skalė ir savi instrumentai). Vėliau Penderecki, Ligeti, spektralistai, elektronika.",
+  "Praktika: reikia išderintų instrumentų, dviejų fortepijonų ar specialios notacijos; natūraliai tinka balsas ir styginiai; kompiuteris.",
+  "Skambesys: „paslydęs“, išderintas, nauja harmonijos spalva."],
+ terms:["ketvirtatonis","lygioji temperacija","enharmonika","mikrointervalas","skalė"],
+ ex:[["Ives","Three Quarter-Tone Pieces",""],["Hába","Motina",""],["Partch","43 tonų skalė",""],["Scott Crothers","Quarter-tone Piano Preludes",""]],
+ cmp:"12 tonų pustoninė sistema prieš skalės su mažesniais intervalais."},
+{n:10,g:"Neoklasicizmas",topic:5,
+ q:"Kada atsirado neoklasicizmas ir kokie pagrindiniai jo bruožai?",
+ essence:"Neoklasicizmas (apie 1920–1950) – grįžimas prie klasicizmo ir baroko formų, aiškumo ir santūrumo, bet šiuolaikine kalba. Reakcija į romantizmo pompastiką ir impresionizmo neapibrėžtumą.",
+ pts:[
+  "Pradžia: po I pasaulinio karo, apie 1920 (Stravinskio „Pulcinella“); devizas „Atgal į Bachą!“; centras Paryžius (Stravinskis, Prokofjevas, grupė Les Six).",
+  "Bruožai: klasikinės ir baroko formos (sonata, siuita, concerto grosso, fuga, variacijos), aiški struktūra, skaidri faktūra, mažesnė sudėtis, ritminis aštrumas ir motorika, tonalumas su „klaidingomis“ natomis, objektyvumas, ironija, humoras, stilizacija.",
+  "Skirtumas nuo klasicizmo: tai ne kartojimas, o žaidimas senomis formomis nauja kalba."],
+ terms:["stilizacija","concerto grosso","Les Six","motorika","politonalumas","objektyvumas"],
+ ex:[["Stravinskij","Pulcinella, Psalmių simfonija",""],["Prokofjevas","Klasikinė simfonija",""],["Ravelis","Kuperino kapas",""],["Poulenc","Sonata klarnetui ir fortepijonui",""]],
+ cmp:"Romantizmas: išraiška ir jausmas. Neoklasicizmas: forma, aiškumas, ironija."},
+{n:11,g:"Neoklasicizmas",topic:5,
+ q:"Kaip neoklasicizmas pasireiškia Prokofjevo, Stravinskio, Ravelio ir Šostakovičiaus kūryboje?",
+ essence:"Visi keturi naudoja klasikines formas ir šokio ritmus, bet prideda savo ironiją, ritminį aštrumą ir išplėstą harmoniją.",
+ pts:[
+  "Prokofjevas: Klasikinė simfonija Nr. 1 (1917) – Haydno stiliumi; Skitų siuita (1915) – primityvus galingumas; „Romeo ir Džiulieta“ (1935) – „Montekiai ir Kapulečiai“; Koncertas fortepijonui Nr. 3 (1921) – motorika ir sarkazmas.",
+  "Stravinskis: „Šventasis pavasaris“ (1913) – ritminė revoliucija (nuolatinė metrų kaita, ostinato, politonalumas; pradžios fagoto tema paremta lietuviška liaudies melodija); neoklasikinis laikotarpis – Pulcinella (1920), Oidipas karalius (1927), Psalmių simfonija (1930).",
+  "Ravelis: Kuperino kapas (1917), „La valse“ (1920), Bolero (1928) – vienas ostinato ritmas ir temos pasikartojimas su krescendu, orkestruotės meistriškumas; Koncertas G-dur (1931) – Mozarto aiškumas ir džiazas.",
+  "Šostakovičius: Simfonija Nr. 7 „Leningradinė“ (1941), I dalies „invazijos“ epizodas primena Bolero principą (ostinato su krescendu); klasikinė forma, ironija, tonalumas su išplėsta harmonija; sovietinis kontekstas.",
+  "Taip pat: Poulenc, Milhaud („Jautis ant stogo“ – polistilistika, brazilų ritmai)."],
+ terms:["ostinato","politonalumas","metrų kaita","polistilistika","motorika","ironija"],
+ ex:[["Prokofjevas","Skitų siuita, Romeo ir Džiulieta, Koncertas Nr. 3",""],["Stravinskis","Šventasis pavasaris",""],["Ravelis","Bolero, La valse",""],["Šostakovičius","Simfonija Nr. 7",""]],
+ cmp:"Bolero ir Šostakovičiaus Nr. 7 abu remiasi ostinato ir krescendu, tik jų prasmė skirtinga (šokis ir invazija)."},
+{n:12,g:"Nacionalinės kryptys",topic:8,
+ q:"Kas yra „tautos dvasia“ muzikoje ir kaip tautiškumas reiškiasi Debussy, Stravinskio, Bartóko ir Gruodžio kūryboje?",
+ essence:"„Tautos dvasia“ (Volksgeist, romantizmo idėja iš Herderio) – tautos savitumas, išreiškiamas per kalbą, folklorą ir istoriją. XX a. kompozitoriai ją perteikia per liaudies muziką, tyrinėjamą moksliškai.",
+ pts:[
+  "Debussy: tautiškumas kaip prancūziškas skonis – aiškumas, subtilumas, atsiribojimas nuo vokiškos muzikos (Couperin, Rameau tradicija); kartu atviras Rytų ir egzotikai (gamelanas).",
+  "Stravinskis: rusiškas laikotarpis – „Ugnies paukštis“, „Petruška“, „Šventasis pavasaris“ (liaudies motyvai, primityvizmas, pagoniškos apeigos); pradžios fagoto melodija kilusi iš lietuviškos dainos (A. Juškevičiaus (Juszkiewicz) rinkinys).",
+  "Bartókas: kartu su Kodály rinko ir tyrinėjo vengrų, rumunų, slovakų, arabų liaudies dainas; liaudies melodikos ir ritmų integravimas (modalumas, nelyginiai metrai, šokio ritmai), ne tik citavimas, o prigimtinio stiliaus perėmimas. „Allegro barbaro“ (1911) – perkusinis fortepijonas; „Rumunų šokiai“ (1915).",
+  "Gruodis (1884–1948): lietuvių tautinės muzikos mokyklos pagrindėjas, Kauno konservatorijos kūrėjas, liaudies dainų harmonizacijos; baletas „Jūratė ir Kastytis“ (1933) – pirmasis lietuvių baletas.",
+  "Sąvokos: folkloras, etnomuzikologija, modalumas, tautinė mokykla."],
+ terms:["tautos dvasia","folkloras","etnomuzikologija","modalumas","nelyginiai metrai","tautinė mokykla"],
+ ex:[["Bartók","Allegro barbaro, Rumunų šokiai",""],["Stravinskis","Šventasis pavasaris",""],["Debussy","Fauno popietė",""],["Gruodis","Jūratė ir Kastytis",""]],
+ cmp:"Citavimas (liaudies tema cituojama) prieš liaudies dvasios perėmimas (Bartókas)."},
+{n:13,g:"Totalitariniai stiliai",topic:7,
+ q:"Kas yra totalitariniai stiliai muzikoje ir kaip jie pasireiškė nacizmo bei socrealizmo kontekste?",
+ essence:"Totalitarinėje valstybėje muzika tampa ideologijos ir propagandos įrankiu: valdžia diktuoja, kas leidžiama, o stilius turi būti paprastas, galingas ir suprantamas masėms.",
+ pts:[
+  "Nacistinė Vokietija: Reichsmusikkammer (1933), Goebbelsas; „išsigimusi muzika“ (Entartete Musik, paroda 1938) – draudžiami žydų kompozitoriai, atonalumas, džiazas (Schoenbergas, Mendelssohnas, Mahleris, Weillas); propaguojami Wagneris, Bruckneris, Beethovenas. Orffo „Carmina Burana“ (1937): paprasta, ritmiška, modali ir masiškai suprantama (autoriaus santykis su režimu diskutuojamas).",
+  "SSRS socrealizmas: nuo 1932 m. nutarimai dėl meno; 1936 m. „Pravdos“ straipsnis „Chaosas vietoj muzikos“ prieš Šostakovičiaus „Ledi Makbet“; 1948 m. Ždanovo nutarimas prieš „formalizmą“ (Prokofjevas, Šostakovičius, Chačaturianas). Reikalavimai: tonalumas, optimizmas, liaudiška kalba, herojika, vadų garbinimas (kantatos, masinės dainos).",
+  "Bruožai: paprasta ir monumentali kalba, chorai, ritmo spaudimas, tradicinis tonalumas, valstybinė cenzūra, represijos ir savicenzūra; menininkas priverstas prisitaikyti (Šostakovičiaus „dviguba kalba“).",
+  "Lietuvoje: sovietinė okupacija ir socrealizmas (kantatos, dainų šventės, ideologiniai reikalavimai)."],
+ terms:["propaganda","cenzūra","formalizmas","socrealizmas","Entartete Musik","monumentalumas"],
+ ex:[["Orff","Carmina Burana („O Fortuna“)",""],["Šostakovičius","Simfonija Nr. 5 ir kt.","reakcija į kritiką"],["Kantata apie Staliną","(iš klausymo sąrašo)",""]],
+ cmp:"Nacizmas: rasinis ir „kultūrinis“ valymas, draudimai. Socrealizmas: privaloma tema ir stilius, nubaudimai už „formalizmą“."},
+{n:14,g:"Konkrečioji ir elektroninė muzika",topic:9,
+ q:"Kas yra konkrečioji ir elektroninė muzika ir kaip technologijos pakeitė muzikos kūrimą?",
+ essence:"Konkrečioji muzika kuriama iš įrašytų realių garsų; elektroninė – iš elektroniniu būdu sintezuotų garsų. Technologijos leido kurti be atlikėjo ir tradicinio instrumento.",
+ pts:[
+  "Konkrečioji muzika (musique concrète): Pierre Schaeffer, 1948 Paryžiaus radijas; „Cinq études de bruits“; medžiaga – įrašyti garsai (traukiniai, puodai, balsai), kuriuos pjausto, klijuoja (montažas), groja atbulai, keičia greitį, kartoja kilpomis. „Konkreti“, nes dirbama nuo realaus garso, o ne nuo abstrakčios partitūros.",
+  "Schaeffer ir Pierre Henry: „Symphonie pour un homme seul“ (1950), „Orphée 53“ (1953, skandalas Donaueschingene); GRM (1951).",
+  "Elektroninė muzika: Kolonijos WDR studija (1951, Eimertas, Stockhausenas) – garsai iš generatorių, tikslus serijinis valdymas; Stockhausen „Gesang der Jünglinge“ (1956); Milanas, Niujorko Columbia-Princeton studija; vėliau sintezatoriai (Moog, 1964).",
+  "Technologijų poveikis: magnetofonas, sintezatoriai, kompiuteris, MIDI (1983), semplavimas, DAW. Kompozitorius dirba kaip garso inžinierius, klausoma per garsiakalbius, atlikėjo vaidmuo mažėja; nauji žanrai (ambient, techno, hip-hopas)."],
+ terms:["magnetofono juosta","montažas","kilpa (loop)","sintezatorius","semplavimas","garsiakalbių koncertas"],
+ ex:[["Schaeffer","Triukšmų etiudai",""],["Schaeffer ir Henry","Orfėjas 53",""],["Stockhausen","Gesang der Jünglinge",""]],
+ cmp:"Konkrečioji: realūs garsai, intuityvus montažas. Elektroninė (Kolonija): sintezuoti garsai, griežtas serijinis planavimas."},
+{n:15,g:"Serializmas",topic:6,
+ q:"Kas yra serializmas ir kuo jis skiriasi nuo klasikinės dodekafonijos?",
+ essence:"Serializmas (po II pasaulinio karo) – serijos principo išplėtimas iš aukščių į visus muzikos parametrus: trukmes, dinamiką, artikuliaciją, tembrą.",
+ pts:[
+  "Klasikinė dodekafonija (Schoenbergas, apie 1923): serija tik aukščiams (12 tonų), kūrinys paprastai turi tradicines formas ir tematiką, galimas romantinis išraiškingumas.",
+  "Serializmas (integralusis, apie 1949–1955): serijos taikomos ritmui, dinamikai, tembrui ir t. t.; kontrolė beveik absoliuti. Pradžia – Messiaen „Mode de valeurs et d'intensités“ (1949); Boulez „Structures Ia“ (1951–52), Stockhausen, Babbitt (JAV), Nono; Darmštato vasaros kursai.",
+  "Pirmtakas – Webernas (taškinė faktūra, simetrija). Boulez „Le marteau sans maître“ (1955) – serializmas su poezija (René Char) ir egzotiškais tembrais.",
+  "Skirtumai: dodekafonija – tema ir forma; serializmas – abstrakti struktūra ir pointilizmas. Klausytojui serijos beveik negirdimos; ironiškai per didelis planavimas duoda beveik atsitiktinį rezultatą, todėl vėliau atsirado aleatorika."],
+ terms:["serija","parametras","pointilizmas","integralusis serializmas","Darmštatas","taškinė faktūra"],
+ ex:[["Webern","Variacijos Op. 27",""],["Boulez","Struktūros, Plaktukas be šeimininko",""],["Stockhausen","Kreuzspiel",""]],
+ cmp:"Dodekafonija: serija aukščiams. Serializmas: serija visiems parametrams."},
+{n:16,g:"Aleatorinė muzika",topic:10,
+ q:"Kas yra aleatorinė muzika, atviroji forma ir kokie iššūkiai kyla atlikėjams?",
+ essence:"Aleatorika (lot. alea – kauliukas) – muzika, kurioje yra atsitiktinumo elementas, kuriant arba atliekant.",
+ pts:[
+  "Atsitiktinumas kūrime: Cage'as naudoja monetas, I Ching („Music of Changes“, 1951); rezultatas nenuspėjamas ir nepriklauso nuo kompozitoriaus valios.",
+  "Atsitiktinumas atlikime (kontroliuojama aleatorika): kompozitorius duoda medžiagą, o atlikėjas renkasi eiliškumą, trukmę ar variantą (Stockhausen Klavierstück XI, Lutosławski, Boulez III sonata). Cage „Imaginary Landscape No. 4“ (1951) – 12 radijo imtuvų, rezultatas priklauso nuo eterio; Stockhausen „Spiral“ (1968); Ives „Neatsakytas klausimas“ (1906) kaip ankstyvas pavyzdys.",
+  "Atviroji forma (Eco „Opera aperta“, 1962): kūrinys neturi vienos galutinės formos – kiekvienas atlikimas unikalus, klausytojas ir atlikėjas tampa bendraautoriais.",
+  "Iššūkiai atlikėjams: didesnė atsakomybė (atlikėjas – bendraautoris), nauja notacija ir instrukcijos, nenuspėjamumas ir koordinacija (nesutampantys laikai), sunku repetuoti, riba su improvizacija, kūrinio tapatybės klausimas, publikos reakcija."],
+ terms:["alea","atsitiktinumo operacijos","atvira forma","neapibrėžtumas","kontroliuojama aleatorika","I Ching"],
+ ex:[["Cage","Imaginary Landscape No. 4, Music of Changes",""],["Stockhausen","Zeitmasse, Spiral",""],["Ives","Neatsakytas klausimas",""]],
+ cmp:"Serializmas: viskas iš anksto nustatyta. Aleatorika: sąmoningai paliekamas atsitiktinumas."},
+{n:17,g:"Naujos muzikos formos",topic:-1,
+ q:"Kas yra grafinė, veiksmo ir konceptualioji muzika?",
+ essence:"Tai eksperimentinės XX a. antros pusės kryptys, kuriose muzika išeina už įprastos natų ir garso ribų: kompozicija – vaizdas, veiksmas ar idėja.",
+ pts:[
+  "Grafinė notacija: vietoj natų – linijos, simboliai, paveikslai; atlikėjas interpretuoja. Cage „Concert for Piano and Orchestra“, Earle Brown „December 1952“, Feldman „Projections“, Cardew „Treatise“ (1963–67, 193 puslapiai). Penderecki Threnody taip pat turi grafinių elementų.",
+  "Veiksmo (action) muzika, performansas: svarbus vaizdinis veiksmas ir teatrališkumas. Fluxus (įkūrėjas Jurgis Mačiūnas, kilęs iš Kauno), happeningai; Nam June Paik „One for Violin Solo“ (1962, smuikas lėtai keliamas ir sudaužomas); Kagel.",
+  "Konceptualioji muzika: svarbiausia idėja, o ne skambesys; kūrinys gali būti tik tekstas ar instrukcija („event score“). Cage „4′33″“ (1952, tyla ir aplinkos garsai), La Monte Young „Composition 1960 #5“ (paleisti drugelį).",
+  "Bendra: klausimas „kas yra muzika?“, dailės įtaka (dada, Duchamp), atlikėjo ir klausytojo vaidmenų keitimasis, ryšys su aleatorika."],
+ terms:["grafinė notacija","performansas","happeningas","Fluxus","event score","konceptualizmas"],
+ ex:[["Cage","4′33″",""],["Cardew","Treatise",""],["Paik","One for Violin Solo",""],["La Monte Young","Composition 1960 #5",""]],
+ cmp:"Tradicinė muzika: partitūra nustato garsą. Čia – idėja ar veiksmas nustato kūrinį."},
+{n:18,g:"Klasteriai ir spektrinė muzika",topic:11,
+ q:"Kas yra klasteriai, mikropolifonija ir spektrinė muzika?",
+ essence:"Visos trys kryptys priklauso sonorizmui: svarbiausia garso tembras, tankis ir masė, o ne melodija ir harmonija.",
+ pts:[
+  "Klasteriai: gretimų tonų (pustonių ar tonų) akordai, skambantys kartu kaip garso masė. Pradininkas Henry Cowell (JAV, plaštaka ir dilbiu); Penderecki „Rauda Hirosimos aukoms atminti“ (1960, 52 styginiai – klasteriai, ketvirtatoniai, glissando, naujos grojimo technikos).",
+  "Mikropolifonija (Ligeti): daugybė balsų kanono principu siaurais intervalais, tokiu tankiu, kad pavieniai balsai nebeišgirstami – virpantis garso „debesis“. „Atmosphères“ (1961, naudota filme „2001: kosminė odisėja“), „Lux aeterna“, Requiem. Taip pat „Continuum“ klavesinui (1968), „Aventures / Nouvelles aventures“ (balsų teatras).",
+  "Spektrinė muzika (Prancūzija, 1970-ieji, Grisey ir Murail): kompozicija grindžiama garso spektru ir obertonais, akustine analize; garso gimimas, kitimas ir mirtis; instrumentinė sintezė. Grisey „Partiels“ (1975) ir „Modulations“; Rădulescu „Vidinis laikas II“.",
+  "Nauji grojimo būdai ir tembrai: preparuotas fortepijonas (Cage „Sonatas and Interludes“, 1946–48), styginių mušimas, vokalinės technikos."],
+ terms:["sonorizmas","klasteris","mikropolifonija","obertonai","spektras","preparuotas fortepijonas"],
+ ex:[["Penderecki","Rauda Hirosimos aukoms atminti",""],["Ligeti","Atmosphères, Continuum, Nouvelles aventures",""],["Grisey","Modulation",""],["Rădulescu","Vidinis laikas II",""],["Cage","Sonata Nr. 5 preparuotam fortepijonui",""]],
+ cmp:"Tradicinė muzika: melodija ir akordas. Sonorizmas: garso masė, tankis ir tembras."},
+{n:19,g:"Minimalizmas",topic:12,
+ q:"Kas yra minimalizmas ir kokie pagrindiniai jo bruožai (Riley, Reichas, Glassas)?",
+ essence:"Minimalizmas (JAV, apie 1960-uosius) – muzika iš labai ribotų priemonių: trumpų pasikartojančių modelių, pastovaus pulso ir lėtai kintančio proceso.",
+ pts:[
+  "Kontekstas: reakcija į serializmo sudėtingumą ir aleatorikos chaosą; įtakos – Indijos raga, Afrikos ir Bali muzika (gamelanas), džiazas, La Monte Young ilgi tonai.",
+  "Bruožai: kartojimas, pastovus pulsas, diatonika ir statiška harmonija, laipsniškas procesas (fazių poslinkis, aditiviniai procesai), hipnotinis efektas.",
+  "Terry Riley: „In C“ (1964) – 53 trumpi modeliai, atlikėjai laisvai pereina prie kito, nuolatinis pulsas (C); „A Rainbow in Curved Air“ (1969).",
+  "Steve Reich: fazių poslinkis – „Piano Phase“ (1967) ir „Violin Phase“: du atlikėjai groja tą patį modelį, vienas šiek tiek greičiau; „Music for 18 Musicians“ (1976) – pulsas ir harmonijų ciklas.",
+  "Philip Glass: aditiviniai ir ciklinės struktūros; „Einstein on the Beach“ (1976), „Mad Rush“ (1979); vėliau kino muzika. Tolesnė įtaka: Adams, Pärtas, pop ir elektroninė muzika (Eno, techno)."],
+ terms:["fazių poslinkis","aditiviniai procesai","pulsas","diatonika","procesinė muzika","hipnotiškumas"],
+ ex:[["Riley","In C, A Rainbow in Curved Air",""],["Reich","Piano Phase, Violin Phase, Music for 18 Musicians",""],["Glass","Mad Rush",""]],
+ cmp:"Serializmas: sudėtinga struktūra, nuolatinis kitimas. Minimalizmas: paprasta medžiaga, lėtas procesas, girdimas visiems."},
+{n:20,g:"Postmodernizmas",topic:13,
+ q:"Kas yra postmodernizmas ir kaip jis pasireiškia XX a. pabaigos muzikoje?",
+ essence:"Postmodernizmas – reakcija į modernizmo naujumo ir pažangos kultą: mišrūs stiliai, citatos, kolažas, ironija ir aukštosios bei populiariosios kultūros ribų nykimas.",
+ pts:[
+  "Idėjos: „viskas galima“ (plurizmas), atsisakoma vienos tiesos ir linijinės pažangos; senoji muzika ir populiarioji kultūra tampa medžiaga; atviresnis kontaktas su klausytoju.",
+  "Priemonės: citata, kolažas, polistilistika, pastišas, intertekstualumas, ironija, multimedija ir teatras.",
+  "Pavyzdžiai: Berio „Sinfonia“ (1968), III dalis – Mahlerio II simfonijos scherzo kaip pagrindas su daugybe citatų (Debussy, Ravel, Stravinskis...) ir Becketto tekstu; Schnittke „Concerto grosso Nr. 1“ (1977) – baroko, tango ir atonalumo mišinys; Cage „HPSCHD“ (1969) – keli klavesinai ir daug juostų su Mozarto citatomis ir kompiuterio operacijomis; Pärtas „Johannes-Passion“ (1982) – naujasis paprastumas, tintinnabuli; Meredith Monk, Laurie Anderson (O Superman), Peter Gabriel, Frank Zappa – eksperimento ir populiariosios muzikos jungtis.",
+  "Lietuvoje: Bronius Kutavičius („Paskutinės pagonių apeigos“, 1978) – archajinė, sutartinių ir minimalistinė kalba."],
+ terms:["kolažas","citata","polistilistika","pastišas","naujasis paprastumas","intertekstualumas","eklektika"],
+ ex:[["Berio","Sinfonia (III d.)",""],["Schnittke","Concerto grosso Nr. 1",""],["Cage","HPSCHD",""],["Pärt","Šv. Jono pasija",""],["Zappa","Inca Roads",""]],
+ cmp:"Modernizmas: originalumas, naujumas, elitiškumas. Postmodernizmas: citavimas, ironija, pliuralizmas."}
+];
+
+const MUSIC_LIT = [
+ "Nakas, Š. (2000). XX amžiaus muzika. Vilnius: Lietuvos muzikos akademija. (Jei naudojate kitą leidimą, metus galima koreguoti.)",
+ "Hanning, B. R., & Burkholder, J. P. (2018). Concise history of Western music (6th ed.). New York, NY: W. W. Norton & Company.",
+ "Griffiths, P. (2010). Modern music and after (3rd ed.). Oxford, UK: Oxford University Press.",
+ "Taruskin, R. (2005). The Oxford history of Western music (Vols. 4–5). Oxford, UK: Oxford University Press.",
+ "Ross, A. (2007). The rest is noise: Listening to the twentieth century. New York, NY: Farrar, Straus and Giroux."
+];
+
+/* ===================== LOGIKA: santraukos pagal skaidres ===================== */
+const LOGIC_NOTES = [
+{id:'t6',title:'6 tema. Teiginių logika',sub:'Paprasti ir sudėtiniai teiginiai, operatoriai',
+ secs:[
+ {h:'Kategorinė ir teiginių logika',p:[
+  'Kategorinė logika nagrinėja ryšius tarp klasių (terminų): Visi S yra P (A), Nė vienas S nėra P (E), Kai kurie S yra P (I), Kai kurie S nėra P (O). Ryšiai: I ≡ ∼E, A ≡ ∼O, E ≡ ∼I, O ≡ ∼A.',
+  'Teiginių logika nagrinėja ryšius tarp teiginių, ne terminų. Teiginiai yra teisingi arba klaidingi; elementarus neanalizuojamas vienetas – paprastasis teiginys (propozicija), žymimas didžiąja raide.']},
+ {h:'Paprastieji ir sudėtiniai teiginiai',p:[
+  'Paprastasis teiginys – kurio nesudaro joks kitas teiginys. Sudėtinis – sudarytas bent iš vieno paprastojo teiginio ir operatoriaus.',
+  'Paprastieji teiginiai neturi neigimo. Teiginys su neigimu yra sudėtinis (R: „tulpės yra juodos“; „tulpės nėra juodos“ = ∼R). Raidines reikšmes priskiriame teigiamiems teiginiams.']},
+ {h:'Operatoriai',table:[
+  ['∼','Neigimas','ne; netiesa, kad; klaidinga, kad'],
+  ['·','Konjunkcija','ir; taip pat; be to; o; bet; nors'],
+  ['∨','Disjunkcija','arba; nebent'],
+  ['→','Implikacija','jei..., tai...; tik jei; su sąlyga, kad; reiškia, kad; iš to seka, kad'],
+  ['≡','Ekvivalencija','jei ir tik jei; tuo ir tik tuo atveju, kai']],
+  p:['Operatoriai neturi būti natūralios kalbos sinonimai; jais siekiama išversti mintį jos nepakeičiant.']},
+ {h:'Pagrindinis operatorius',p:[
+  '1) Jei skliaustų nėra: pagrindinis operatorius yra vienintelis operatorius, o jei jų keli, tas, kuris nėra tildė.',
+  '2) Jei skliaustai yra: pagrindinis operatorius yra tas, kuris už visų skliaustų; jei tokių keli, tas, kuris nėra tildė.',
+  'Pavyzdžiai: H · (J ∨ K) – konjunkcija; (∼A · D) ∨ ∼F – disjunkcija; ∼(A · ∼D) → (B ≡ F) – implikacija; ∼(A · B) – neigimas.']},
+ {h:'Konjunkcija ir disjunkcija',p:[
+  '„Žiemą šalta, o vasarą karšta“, „bet“, „nors“ – visa tai Š · K. „Žiema ir vasara yra trumpos“ = Ž · V (reiškia „Žiema trumpa ir vasara trumpa“).',
+  'Disjunkcija logikoje – silpnoji (arba viena, arba kita, arba abi). Griežtoji (arba, bet ne abi) rašoma atskirai. Išvada „L ∨ S, L, tad ∼S“ nepagrįsta, nes ji pagrįsta prielaida, kad disjunkcija griežtoji.',
+  '„Nebent“ = ∨ arba „jei ne“: „Į kiną eisim, nebent stipriai lis“ = ∼L → K arba K ∨ L.']},
+ {h:'Implikacija: pakankama ir būtina sąlyga (PIB)',p:[
+  'Antecedentas (jei dalis) – pakankama sąlyga; konsekventas (tai dalis) – būtina sąlyga. Mnemonika PIB: Pakankama Ir Būtina → P → B.',
+  '„Jei Tobis yra šuo, tai Tobis yra gyvūnas“: pakanka būti šunimi, kad būtum gyvūnu; būtina būti gyvūnu, kad būtum šunimi.',
+  'Verčiant: „A tik jei B“ = A → B; „A, jei B“ = B → A; „Be A, B neįvyks“ = B → A; „A yra būtina B sąlyga“ = B → A.',
+  '„Laimėsi loterijoje tik jei nusipirksi bilietą“ yra L → B, o ne B → L. Ekvivalentu ∼B → ∼L.']},
+ {h:'Ekvivalencija',p:[
+  '„Tik jei“ rodo tik būtiną sąlygą, o „jei ir tik jei“ – ir būtiną, ir pakankamą: J ≡ O logiškai ekvivalentu (J → O) · (O → J).']}
+ ]},
+{id:'t7',title:'7 tema. Formalizavimas',sub:'Natūralios kalbos išraiškų vertimas į teiginių logiką',
+ secs:[
+ {h:'Dviprasmybės',p:[
+  'Kai sudėtinis teiginys turi daugiau nei du paprastuosius, dažnos dviprasmybės. Skliaustų vietą rodo kableliai, kabliataškiai, brūkšniai ir žodžiai „arba“, „abu“, „ir“.',
+  'Pvz., „Jei bus geras oras, atostogų važiuosiu į Latviją arba Estiją“: O → (L ∨ E). Vienas predikatas su dviem subjektais: „Tomas ir Saulė turėtų pasitempti, kitaip jų komanda nelaimės“ turi atsargiai skaidyti.',
+  'Sąlyginiai: „Jei P, tai jei Q, tai R“ = P → (Q → R), kitaip nei (P → Q) → R.']},
+ {h:'Neigimas ir De Morgano taisyklė',p:[
+  'Tildė veikia tik tai, kas eina iš karto po jos: ∼A · B ≠ ∼(A · B).',
+  'De Morgano: ∼(A · B) ≡ ∼A ∨ ∼B; ∼(A ∨ B) ≡ ∼A · ∼B.']},
+ {h:'Implikacijos ir ekvivalencijos neigimas',p:[
+  'Implikacija ekvivalenti paneigtai antecedento ir paneigto konsekvento konjunkcijai: (A → D) ≡ ∼(A · ∼D). „Jei šiandien ketvirtadienis, tai rytoj penktadienis“ ≡ „netiesa, kad šiandien ketvirtadienis ir rytoj ne penktadienis“.',
+  'Implikacijos neigimas: ∼(A → D) ≡ A · ∼D. „Netiesa, kad jei atvyksi, tai džiaugsimės“ = „atvyksi ir nesidžiaugsime“.',
+  'Ekvivalencijos neigimas (standartinė taisyklė): ∼(A ≡ D) ≡ (A · ∼D) ∨ (∼A · D).']}
+ ]},
+{id:'t9',title:'9 tema. Forma ir substitucijos atvejis',sub:'Formos, kintamieji, konstantos',
+ secs:[
+ {h:'Forma ir atvejis',p:[
+  'Forma – bendra teiginio ar samprotavimo schema be apibrėžtos prasmės ir teisingumo reikšmės (propoziciniai kintamieji p, q, r…). Substitucijos atvejis – konkretus teiginys ar samprotavimas su prasme ir teisingumo reikšme (propozicinės konstantos A, B, N…).',
+  'Penkios formos operatoriams: ∼p, p · q, p ∨ q, p → q, p ≡ q.']},
+ {h:'Pakeitimo taisyklės',p:[
+  'Vieną formą turi begalė atvejų: [(p ∨ q) → r] gali būti [(A ∨ B) → ∼C] arba [(A · C) ∨ (C → ∼D)] → ∼[A ∨ (B · ∼C)].',
+  'GALIMA skirtingus kintamuosius pakeisti vienodais teiginiais: (A ∨ A) yra (p ∨ q) atvejis.',
+  'NEGALIMA to paties kintamojo pakeisti skirtingais teiginiais: [(A ∨ B) → C] nėra [(p ∨ q) → q] atvejis; jo atvejai galėtų būti [(A ∨ B) → B] arba [(A ∨ C) → C].',
+  'Pakeitimas turi duoti taisyklingą formulę: [(A → B) ∨ C] nėra (p → q) atvejis, nes „B) ∨ C“ nėra formulė.']}
+ ]},
+{id:'t14',title:'14 tema. Išvedimo ir ekvivalencijos taisyklės',sub:'Natūralioji dedukcija (ND)',
+ secs:[
+ {h:'Natūralioji dedukcija',p:[
+  'ND – įrodinėjimo sistema, kur samprotavimo taisyklėmis įrodoma, kad išvada seka iš prielaidų. Argumento pagrįstumas nustatomas naudojant 9 samprotavimo formas, kurios pačios yra pagrįstos.',
+  'Pagrįstumo neturintis žingsnis neleidžiamas. Samprotavimo forma išreiškiama konstantomis, o teiginiai formalizuojami kintamaisiais.']},
+ {h:'Svarbiausios taikymo taisyklės',p:[
+  'VISOS IŠVEDIMO TAISYKLĖS TAIKOMOS TIK VISAI ĮRODYMO EILUTEI.',
+  'EKVIVALENCIJOS TAISYKLĖS TAIKOMOS IR VISAI EILUTEI, IR TIK EILUTĖS DALIAI.',
+  'Nepagrįsti taikymai: (A → B) → C, A ∴ B (netinkamas MP); A → (B → C), ∼C ∴ ∼B (netinkamas MT); (A ∨ B) → C, ∼A ∴ B (netinkamas DS); (A → C) ∨ D, C → E ∴ A → E (netinkamas HS); [(A → D) · (C → B)] → E, A ∨ C ∴ D ∨ B (netinkamas CD).']},
+ {h:'Tiesioginio išvedimo (FD) reikalavimai',p:[
+  'Pradedama nuo prielaidų, dedukuojama tarpinių eilučių seka, baigiama išvada. Kiekvienas „ėjimas“ užrašomas, kiekvienos eilutės pateisinimas nurodo, iš kokių eilučių ji gauta.',
+  'Formalizuojant būtina nurodyti konstantų reikšmes. Pvz., „Jis apsinuodijo tik jei valgė cepelinus“ = A → V (ne V → A ir ne A ≡ V).']}
+ ]},
+{id:'t15',title:'15 tema. Įrodymas FD metodu',sub:'Kaip ieškoti įrodymo',
+ secs:[
+ {h:'Dešimt patarimų',p:[
+  '1. Žiūrėkite į išvadą, ieškokite jos prielaidose, žiūrėkite, kaip jos susijusios, ir spręskite, kaip jas išlaisvinti.',
+  '2. Jei išvada paprastas teiginys X, klauskite: kas duota apie X? Jei sudėtinis – kokia taisyklė leidžia prie jo prieiti?',
+  '3. Spręskite, ko trūksta, ir ar tai galima gauti iš turimos informacijos.',
+  '4. Ieškokite žinomų pagrįstų formų. Atsikratykite nereikalingų kintamųjų (Simp, Dist ir Simp, HS).',
+  '5. Neužmirškite Add: jei išvadoje yra išraiška, kurios nebuvo prielaidose, ji galėjo atsirasti tik taikant Add.',
+  '6. Nesupainiokite neigimo srities.',
+  '7. Eilutės daliai taikomos tik ekvivalencijos taisyklės, jokiu būdu ne išvedimo.',
+  '8–10. Nėra vienintelio formalaus būdo; galvokite apie išvados struktūrą ir tada spręskite, kaip ją įrodyti.']},
+ {h:'Pavyzdys: A → B, A · C ∴ B',p:[
+  'B yra (1) prielaidos konsekvente. Konsekventą išveda MP, jei turime antecedentą A. A yra (2) konjunkcijos narys, jį išveda Simp.',
+  '3. A   Simp 2 · 4. B   MP 1, 3']}
+ ]}
+];
+
+const LOGIC_EXAMPLES = [
+ {n:'A → B, A · C ∴ B',t:'1. A → B\n2. A · C   /∴ B\n3. A   Simp 2\n4. B   MP 1, 3'},
+ {n:'∼(D ∨ E), F → D ∴ ∼F',t:'1. ∼(D ∨ E)\n2. F → D   /∴ ∼F\n3. ∼D · ∼E   DeM 1\n4. ∼D   Simp 3\n5. ∼F   MT 2, 4'},
+ {n:'Jonas ir Covid-19 (14 tema)',t:'1. J · S\n2. [(J · S) · (I ∨ P)] → (A ∨ C)\n3. A → V\n4. ∼V\n5. ∼I · P   /∴ C\n6. P   Simp 5\n7. I ∨ P   Add 6\n8. (J · S) · (I ∨ P)   Conj 1, 7\n9. A ∨ C   MP 2, 8\n10. ∼A   MT 3, 4\n11. C   DS 9, 10'},
+ {n:'Savarankiškas: A → B, B → C, A ∴ C',t:'1. A → B\n2. B → C\n3. A   /∴ C\n4. A → C   HS 1, 2\n5. C   MP 4, 3'},
+ {n:'Su ekvivalencija: A → B ∴ ∼A ∨ B',t:'1. A → B   /∴ ∼A ∨ B\n2. ∼A ∨ B   MI 1'}
+];
+
+const RULE_INFO = {
+ inf:[
+  {k:'MP',n:'Modus ponens',s:['p → q','p','∴ q']},
+  {k:'MT',n:'Modus tollens',s:['p → q','∼q','∴ ∼p']},
+  {k:'HS',n:'Hipotetinis silogizmas',s:['p → q','q → r','∴ p → r']},
+  {k:'DS',n:'Disjunktyvusis silogizmas',s:['p ∨ q','∼p','∴ q']},
+  {k:'CD',n:'Konstruktyvioji dilema',s:['(p → r) · (q → s)','p ∨ q','∴ r ∨ s']},
+  {k:'Simp',n:'Simplifikacija',s:['p · q','∴ p']},
+  {k:'Conj',n:'Konjunkcija',s:['p','q','∴ p · q']},
+  {k:'Add',n:'Adicija',s:['p','∴ p ∨ q']},
+  {k:'Abs',n:'Absorbcija',s:['p → q','∴ p → (p · q)']}],
+ eqv:[
+  {k:'DeM',n:'De Morgano taisyklė',s:['∼(p · q) ≡ (∼p ∨ ∼q)','∼(p ∨ q) ≡ (∼p · ∼q)']},
+  {k:'Com',n:'Komutacija',s:['(p ∨ q) ≡ (q ∨ p)','(p · q) ≡ (q · p)']},
+  {k:'Ass',n:'Asociacija',s:['(p ∨ (q ∨ r)) ≡ ((p ∨ q) ∨ r)','(p · (q · r)) ≡ ((p · q) · r)']},
+  {k:'Dist',n:'Distribucija',s:['(p · (q ∨ r)) ≡ ((p · q) ∨ (p · r))','(p ∨ (q · r)) ≡ ((p ∨ q) · (p ∨ r))']},
+  {k:'DN',n:'Dvigubas neigimas',s:['p ≡ ∼∼p']},
+  {k:'Dup',n:'Duplikacija',s:['p · p ≡ p','p ∨ p ≡ p']},
+  {k:'MI',n:'Materiali implikacija',s:['(p → q) ≡ (∼p ∨ q)']},
+  {k:'Cont',n:'Kontrapozicija',s:['(p → q) ≡ (∼q → ∼p)']},
+  {k:'ME',n:'Materiali ekvivalencija',s:['(p ≡ q) ≡ ((p → q) · (q → p))','(p ≡ q) ≡ ((p · q) ∨ (∼p · ∼q))']},
+  {k:'Exp',n:'Eksportacija',s:['((p · q) → r) ≡ (p → (q → r))']}]
+};
+
+/* ===================== LOGIKA: analizatorius, taisyklės, generatoriai ===================== */
+const Lg = (()=>{
+  const isBin = f=>f.t==='and'||f.t==='or'||f.t==='imp'||f.t==='eqv';
+  const SYM={and:' · ',or:' ∨ ',imp:' → ',eqv:' ≡ '};
+  const NAMES={not:'Neigimas',and:'Konjunkcija',or:'Disjunkcija',imp:'Implikacija',eqv:'Ekvivalencija'};
+
+  /* ---------- analizė ---------- */
+  function tokenize(s){
+    const t=[]; let i=0;
+    while(i<s.length){
+      const c=s[i];
+      if(/\s/.test(c)){i++;continue;}
+      if('([{'.includes(c)){t.push({k:'('});i++;continue;}
+      if(')]}'.includes(c)){t.push({k:')'});i++;continue;}
+      if(s.startsWith('<->',i)||s.startsWith('<=>',i)){t.push({k:'eqv'});i+=3;continue;}
+      if(s.startsWith('->',i)||s.startsWith('=>',i)){t.push({k:'imp'});i+=2;continue;}
+      if('≡↔='.includes(c)){t.push({k:'eqv'});i++;continue;}
+      if('→⊃>'.includes(c)){t.push({k:'imp'});i++;continue;}
+      if('∼~!¬-'.includes(c)){t.push({k:'not'});i++;continue;}
+      if('·•∙*&^∧.'.includes(c)){t.push({k:'and'});i++;continue;}
+      if('∨|+'.includes(c)||c==='v'){t.push({k:'or'});i++;continue;}
+      if(/[A-Za-z]/.test(c)){t.push({k:'var',n:c});i++;continue;}
+      throw new Error('Netinkamas simbolis „'+c+'“');
+    }
+    return t;
+  }
+  function parse(str){
+    const toks=tokenize(str); let p=0;
+    const peek=()=>toks[p];
+    function eqv(){let l=imp(); while(peek()&&peek().k==='eqv'){p++;l={t:'eqv',l,r:imp()};} return l;}
+    function imp(){const l=or(); if(peek()&&peek().k==='imp'){p++;return {t:'imp',l,r:imp()};} return l;}
+    function or(){let l=and(); while(peek()&&peek().k==='or'){p++;l={t:'or',l,r:and()};} return l;}
+    function and(){let l=un(); while(peek()&&peek().k==='and'){p++;l={t:'and',l,r:un()};} return l;}
+    function un(){
+      const x=peek(); if(!x) throw new Error('Netikėta išraiškos pabaiga');
+      if(x.k==='not'){p++;return {t:'not',a:un()};}
+      if(x.k==='var'){p++;return {t:'var',n:x.n};}
+      if(x.k==='('){p++;const e=eqv(); if(!peek()||peek().k!==')') throw new Error('Trūksta uždaromojo skliausto'); p++; return e;}
+      throw new Error('Netikėtas simbolis (tikėtasi teiginio)');
+    }
+    if(!toks.length) throw new Error('Tuščia išraiška');
+    const e=eqv(); if(p<toks.length) throw new Error('Netikėtas simbolis išraiškos pabaigoje'); return e;
+  }
+  const BR=[['(',')'],['[',']'],['{','}']];
+  function dep(f){ if(f.t==='var')return 0; if(f.t==='not') return dep2(f.a); return Math.max(dep2(f.l),dep2(f.r)); }
+  function dep2(x){ return isBin(x)? dep(x)+1 : dep(x); }
+  function s(f){ if(f.t==='var')return f.n; if(f.t==='not')return '∼'+w(f.a); return w(f.l)+SYM[f.t]+w(f.r); }
+  function w(x){ if(isBin(x)){const b=BR[dep(x)%3];return b[0]+s(x)+b[1];} return s(x); }
+  const str=f=>s(f);
+  const equal=(a,b)=>{ if(a.t!==b.t) return false; if(a.t==='var') return a.n===b.n; if(a.t==='not') return equal(a.a,b.a); return equal(a.l,b.l)&&equal(a.r,b.r); };
+  function vars(f,set=new Set()){ if(f.t==='var')set.add(f.n); else if(f.t==='not')vars(f.a,set); else {vars(f.l,set);vars(f.r,set);} return set; }
+  function evalF(f,env){
+    switch(f.t){
+      case 'var': return !!env[f.n];
+      case 'not': return !evalF(f.a,env);
+      case 'and': return evalF(f.l,env)&&evalF(f.r,env);
+      case 'or': return evalF(f.l,env)||evalF(f.r,env);
+      case 'imp': return !evalF(f.l,env)||evalF(f.r,env);
+      case 'eqv': return evalF(f.l,env)===evalF(f.r,env);
+    }
+  }
+  function sortVars(set){return [...set].sort((a,b)=>a.localeCompare(b));}
+  function rows(vs){ const n=vs.length, out=[]; for(let i=0;i<(1<<n);i++){ const env={}; vs.forEach((v,j)=>env[v]=!((i>>(n-1-j))&1)); out.push(env);} return out; }
+  /* argumento pagrįstumas */
+  function validity(prems,conc){
+    const vs=new Set(); prems.concat([conc]).forEach(f=>vars(f,vs)); const V=sortVars(vs);
+    for(const env of rows(V)){ if(prems.every(p=>evalF(p,env)) && !evalF(conc,env)) return {valid:false,counter:env,vars:V}; }
+    return {valid:true,vars:V};
+  }
+
+  /* ---------- šablonų sutapdinimas ---------- */
+  const isPV=n=>/^[p-s]$/.test(n);
+  function match(pat,f,b){
+    if(pat.t==='var'&&isPV(pat.n)){ if(b[pat.n]) return equal(b[pat.n],f)?b:null; return Object.assign({},b,{[pat.n]:f}); }
+    if(pat.t!==f.t) return null;
+    if(pat.t==='var') return pat.n===f.n?b:null;
+    if(pat.t==='not') return match(pat.a,f.a,b);
+    const b2=match(pat.l,f.l,b); if(!b2) return null; return match(pat.r,f.r,b2);
+  }
+  function inst(pat,b){
+    if(pat.t==='var'){ if(isPV(pat.n)) return b[pat.n]||null; return pat; }
+    if(pat.t==='not'){const a=inst(pat.a,b); return a&&{t:'not',a};}
+    const l=inst(pat.l,b), r=inst(pat.r,b); return l&&r&&{t:pat.t,l,r};
+  }
+  const P=x=>parse(x);
+
+  /* ---------- 9 išvedimo taisyklių ---------- */
+  const INF={
+    MP:{name:'Modus ponens',v:[{p:['p→q','p'],c:'q'}]},
+    MT:{name:'Modus tollens',v:[{p:['p→q','∼q'],c:'∼p'}]},
+    HS:{name:'Hipotetinis silogizmas',v:[{p:['p→q','q→r'],c:'p→r'}]},
+    DS:{name:'Disjunktyvusis silogizmas',v:[{p:['p∨q','∼p'],c:'q'},{p:['p∨q','∼q'],c:'p'}]},
+    CD:{name:'Konstruktyvioji dilema',v:[{p:['(p→r)·(q→s)','p∨q'],c:'r∨s'}]},
+    Simp:{name:'Simplifikacija',v:[{p:['p·q'],c:'p'},{p:['p·q'],c:'q'}]},
+    Conj:{name:'Konjunkcija',v:[{p:['p','q'],c:'p·q'}]},
+    Add:{name:'Adicija',v:[{p:['p'],c:'p∨q'},{p:['p'],c:'q∨p'}]},
+    Abs:{name:'Absorbcija',v:[{p:['p→q'],c:'p→(p·q)'}]}
+  };
+  Object.values(INF).forEach(r=>r.v.forEach(v=>{v.pp=v.p.map(P);v.cp=P(v.c);}));
+  function perms(a){ if(a.length<=1) return [a]; const o=[]; a.forEach((x,i)=>perms(a.slice(0,i).concat(a.slice(i+1))).forEach(p=>o.push([x].concat(p)))); return o; }
+  function checkInf(rule,prem,conc){
+    const R=INF[rule]; if(!R) return false;
+    for(const v of R.v){
+      if(v.pp.length!==prem.length) continue;
+      for(const pm of perms(prem)){
+        let b={}; let ok=true;
+        for(let i=0;i<pm.length&&ok;i++){ b=match(v.pp[i],pm[i],b); if(!b) ok=false; }
+        if(ok && match(v.cp,conc,b)) return true;
+      }
+    }
+    return false;
+  }
+
+  /* ---------- ekvivalencijos taisyklės ---------- */
+  const EQV={
+    DeM:{name:'De Morgano taisyklė',v:[['∼(p·q)','∼p∨∼q'],['∼(p∨q)','∼p·∼q']]},
+    Com:{name:'Komutacija',v:[['p∨q','q∨p'],['p·q','q·p']]},
+    Ass:{name:'Asociacija',v:[['p∨(q∨r)','(p∨q)∨r'],['p·(q·r)','(p·q)·r']]},
+    Dist:{name:'Distribucija',v:[['p·(q∨r)','(p·q)∨(p·r)'],['p∨(q·r)','(p∨q)·(p∨r)']]},
+    DN:{name:'Dvigubas neigimas',v:[['p','∼∼p']]},
+    Dup:{name:'Duplikacija',v:[['p·p','p'],['p∨p','p']]},
+    MI:{name:'Materiali implikacija',v:[['p→q','∼p∨q']]},
+    Cont:{name:'Kontrapozicija',v:[['p→q','∼q→∼p']]},
+    ME:{name:'Materiali ekvivalencija',v:[['p≡q','(p→q)·(q→p)'],['p≡q','(p·q)∨(∼p·∼q)']]},
+    Exp:{name:'Eksportacija',v:[['(p·q)→r','p→(q→r)']]}
+  };
+  Object.values(EQV).forEach(r=>r.pp=r.v.map(([a,b])=>[P(a),P(b)]));
+  function* rewrites(f,wrap){
+    wrap=wrap||(x=>x);
+    for(const [name,R] of Object.entries(EQV)) for(const [L,Rr] of R.pp) for(const [a,b] of [[L,Rr],[Rr,L]]){
+      const m=match(a,f,{}); if(m){ const o=inst(b,m); if(o) yield {rule:name,res:wrap(o),from:a,to:b}; }
+    }
+    if(f.t==='not') yield* rewrites(f.a,x=>wrap({t:'not',a:x}));
+    else if(isBin(f)){ yield* rewrites(f.l,x=>wrap({t:f.t,l:x,r:f.r})); yield* rewrites(f.r,x=>wrap({t:f.t,l:f.l,r:x})); }
+  }
+  function equivRules(src,tgt){ const s=new Set(); for(const r of rewrites(src)) if(equal(r.res,tgt)) s.add(r.rule); return [...s]; }
+  function checkEqv(rule,src,tgt){ for(const r of rewrites(src)) if(r.rule===rule && equal(r.res,tgt)) return true; return false; }
+
+  /* ---------- įrodymo tikrintuvas ---------- */
+  const RULE_ALIAS={contr:'Cont',contrapozicija:'Cont'};
+  const ALLR=[...Object.keys(INF),...Object.keys(EQV),'Contr'];
+  function parseProof(text){
+    const lines=text.split(/\n/).map(x=>x.trim()).filter(Boolean);
+    const out=[]; let conclusion=null;
+    const jr=new RegExp('\\s+('+ALLR.join('|')+')\\b[\\s\\d,;\\-–]*?(?:\\s*(?:QED|q\\.e\\.d\\.?))?\\s*$','i');
+    for(const raw of lines){
+      const m=raw.match(/^(\d+)\s*[.)]\s*(.*)$/); if(!m) throw new Error('Eilutė turi prasidėti numeriu, pvz. „3. A · B   Simp 2“: '+raw);
+      let n=+m[1], body=m[2], just=null, c=null;
+      const ci=body.search(/\/\s*∴|\/\s*:\.|∴/);
+      if(ci>=0){ c=body.slice(ci).replace(/^[\s\/]*(∴|:\.)\s*/,'').trim(); body=body.slice(0,ci).trim(); }
+      const j=body.match(jr);
+      if(j){ const rule=(RULE_ALIAY(j[1])); const nums=(j[0].match(/\d+/g)||[]).map(Number); just={rule,nums}; body=body.slice(0,j.index).trim(); }
+      if(c) conclusion=c;
+      out.push({n,body,just});
+    }
+    return {lines:out,conclusion};
+  }
+  function RULE_ALIAY(x){ const k=Object.keys(INF).concat(Object.keys(EQV)).find(r=>r.toLowerCase()===x.toLowerCase()); return k||RULE_ALIAS[x.toLowerCase()]||x; }
+  function checkProof(text){
+    const P0=parseProof(text); const res=[]; const known={}; let ok=true;
+    let last=null;
+    for(const L of P0.lines){
+      let f=null,err=null;
+      try{ f=parse(L.body); }catch(e){ err='Formulės klaida: '+e.message; }
+      let row={n:L.n,text:L.body,just:L.just,ok:true,msg:''};
+      if(err){ row.ok=false; row.msg=err; }
+      else if(known[L.n]){ row.ok=false; row.msg='Numeris jau panaudotas'; }
+      else if(!L.just){ row.msg='Prielaida'; }
+      else{
+        const {rule,nums}=L.just;
+        if(nums.some(x=>!known[x]||x>=L.n)){ row.ok=false; row.msg='Cituojama eilutė neegzistuoja arba yra vėlesnė'; }
+        else if(INF[rule]){
+          const need=INF[rule].v[0].pp.length;
+          if(nums.length!==need){ row.ok=false; row.msg=INF[rule].name+' reikalauja '+need+' cituojamų eilučių'; }
+          else if(checkInf(rule,nums.map(x=>known[x]),f)) row.msg=INF[rule].name+' (teisingai)';
+          else { row.ok=false; row.msg='Eilutė neišplaukia pagal '+rule+' iš cituojamų eilučių'; }
+        } else if(EQV[rule]){
+          if(nums.length!==1){ row.ok=false; row.msg='Ekvivalencijos taisyklei reikia vienos eilutės'; }
+          else if(checkEqv(rule,known[nums[0]],f)) row.msg=EQV[rule].name+' (teisingai)';
+          else { row.ok=false; row.msg='Nepavyko gauti pagal '+rule+' iš '+nums[0]+' eilutės'; }
+        } else { row.ok=false; row.msg='Nežinoma taisyklė '+rule; }
+      }
+      if(f&&!err) known[L.n]=f;
+      if(!row.ok) ok=false;
+      res.push(row); last=f;
+    }
+    let concl=null, concMsg='';
+    if(P0.conclusion){ try{ concl=parse(P0.conclusion); }catch(e){ concMsg='Išvados formulės klaida: '+e.message; ok=false; } }
+    if(concl && last){
+      const hasDerived=P0.lines.some(l=>l.just);
+      if(!equal(last,concl)){ ok=false; concMsg='Paskutinė eilutė nėra nurodyta išvada ('+str(concl)+')'; }
+      else if(!hasDerived){ concMsg='Išvada yra pati prielaida'; }
+      else concMsg=ok?'Išvada gauta: QED':'';
+    } else if(!P0.conclusion && !concMsg) concMsg='Neįrašyta išvada (pridėkite /∴ išvada prie paskutinės prielaidos)';
+    return {rows:res,ok:ok&&!!concl,conclusion:P0.conclusion,concMsg};
+  }
+
+  /* ---------- generatoriai ---------- */
+  const rnd=n=>Math.floor(Math.random()*n), pick=a=>a[rnd(a.length)];
+  const V=n=>({t:'var',n}); const N=a=>a.t==='not'?a:{t:'not',a};
+  const B=(t,l,r)=>({t,l,r});
+  function randFormula(vs,d){
+    if(d<=0||Math.random()<0.22){ const v=V(pick(vs)); return Math.random()<0.2?N(v):v; }
+    if(Math.random()<0.15) return N(randFormula(vs,d-1));
+    const op=pick(['and','or','imp','imp','eqv','and','or']);
+    return B(op,randFormula(vs,d-1),randFormula(vs,d-1));
+  }
+  function randSub(avoid){ // atomas, neigtas atomas arba paprastas junginys
+    const letters='ABCDEFG'.split('').filter(x=>!(avoid||[]).includes(x));
+    const r=Math.random();
+    const a=()=>V(pick(letters));
+    if(r<0.55) return a();
+    if(r<0.75) return N(a());
+    return B(pick(['and','or','imp']),a(),Math.random()<.3?N(a()):a());
+  }
+  function distinctSubs(pvs){
+    const used=[]; const m={};
+    pvs.forEach(pv=>{ let f; let guard=0; do{ f=randSub(); guard++; }while(guard<12 && used.some(u=>equal(u,f))); used.push(f); m[pv]=f; });
+    return m;
+  }
+  function genMainOp(){
+    let f; do{ f=randFormula('ABCDEF'.split(''),3); }while(dep(f)>2 || (f.t==='var') || (f.t==='not'&&f.a.t==='var') || str(f).length>38);
+    return {f,ans:f.t};
+  }
+  const SUB_FORMS=['p → ∼q','∼p ∨ q','∼(p · q)','(p ∨ q) → r','p → ∼(q · r)','(p → q) · (q → r)','p → p','(p · q) → p','(p ∨ q) → q','∼p → (q ∨ r)','p ≡ ∼q','(p → q) ∨ r'];
+  function mutate(f,vs){
+    const c=JSON.parse(JSON.stringify(f));
+    const ns=[]; (function walk(x,par,key){ ns.push({x,par,key}); if(x.t==='not')walk(x.a,x,'a'); else if(isBin(x)){walk(x.l,x,'l');walk(x.r,x,'r');} })(c,null,null);
+    const t=pick(ns); const kind=rnd(3);
+    if(kind===0&&isBin(t.x)){ t.x.t=pick(['and','or','imp','eqv'].filter(o=>o!==t.x.t)); }
+    else if(kind===1&&t.x.t==='var'){ t.x.n=pick(vs.filter(v=>v!==t.x.n)); }
+    else { const rep={t:'not',a:JSON.parse(JSON.stringify(t.x))}; if(t.par) t.par[t.key]=rep; else return rep; }
+    return c;
+  }
+  function genSubst(wantInst){
+    for(let g=0;g<60;g++){
+      const form=pick(SUB_FORMS); const fp=parse(form);
+      const pvs=[...vars(fp)]; const m=distinctSubs(pvs);
+      if(Math.random()<.2&&pvs.length>1){ m[pvs[1]]=m[pvs[0]]; }
+      let cand=inst(fp,m);
+      if(!wantInst) cand=mutate(cand,'ABCDEF'.split(''));
+      if(str(cand).length>40) continue;
+      const mm=match(fp,cand,{});
+      if(!!mm===wantInst) return {form,fp,cand,b:mm};
+    }
+    const fp=parse('p → ∼q'); return {form:'p → ∼q',fp,cand:parse('A → ∼B'),b:match(fp,parse('A → ∼B'),{})};
+  }
+  function genInf(){
+    const rule=pick(Object.keys(INF)); const R=INF[rule]; const v=pick(R.v);
+    const pvs=[...new Set(v.p.concat([v.c]).join('').match(/[p-s]/g))];
+    const m=distinctSubs(pvs);
+    const prem=v.pp.map(x=>inst(x,m)), conc=inst(v.cp,m);
+    return {rule,prem,conc};
+  }
+  const FALL={
+    MP:[['p→q','q','p'],['p→q','∼p','∼q']],
+    MT:[['p→q','∼p','∼q'],['p→q','q','p']],
+    HS:[['p→q','p→r','q→r'],['p→q','q→r','r→p']],
+    DS:[['p∨q','p','∼q'],['p∨q','q','∼p']],
+    CD:[['(p→r)·(q→s)','r∨s','p∨q']],
+    Simp:[['p∨q','','p']],
+    Conj:[],
+    Add:[['p','','p·q']],
+    Abs:[['p→q','','q→(q·p)']]
+  };
+  function genApply(){
+    const good=Math.random()<.5;
+    if(good){ const g=genInf(); return {rule:g.rule,prem:g.prem,conc:g.conc,valid:true}; }
+    const rules=Object.keys(FALL).filter(k=>FALL[k].length); const rule=pick(rules); const fb=pick(FALL[rule]);
+    const pats=[fb[0],fb[1]].filter(Boolean).map(P), cp=P(fb[2]);
+    const pvs=[...new Set((fb[0]+fb[1]+fb[2]).match(/[p-s]/g))]; const m=distinctSubs(pvs);
+    const prem=pats.map(x=>inst(x,m)), conc=inst(cp,m);
+    return {rule,prem,conc,valid:checkInf(rule,prem,conc)};
+  }
+  function genEqv(){
+    for(let g=0;g<40;g++){
+      const rule=pick(Object.keys(EQV)); const R=EQV[rule]; const pr=pick(R.pp); const dir=Math.random()<.5;
+      const [a,b]=dir?pr:[pr[1],pr[0]];
+      const pvs=[...vars(a)].filter(isPV);
+      const m=distinctSubs(pvs);
+      const src=inst(a,m), tgt=inst(b,m);
+      const ctx=rnd(5); const X=V(pick('GH'.split('')));
+      const wrapF=[x=>x,x=>x,x=>B('or',x,X),x=>B('imp',X,x),x=>({t:'not',a:x})][ctx];
+      const S=wrapF(src), T=wrapF(tgt);
+      const rules=equivRules(S,T);
+      if(rules.length && !equal(S,T) && str(S).length<42 && str(T).length<42) return {rule,src:S,tgt:T,rules};
+    }
+    const S=parse('∼(A · B)'),T=parse('∼A ∨ ∼B'); return {rule:'DeM',src:S,tgt:T,rules:equivRules(S,T)};
+  }
+  return {parse,str,equal,vars,sortVars,rows,evalF,validity,match,inst,INF,EQV,checkInf,checkEqv,equivRules,rewrites,checkProof,genMainOp,genSubst,genInf,genApply,genEqv,NAMES,isBin,rnd,pick,P};
+})();
+
+/* ---------- Pakankamos ir būtinos sąlygos (PIB) ---------- */
+const PIB_TEMPLATES=[
+ {s:'Jei A, tai B.',a:'A → B',x:'Antecedentas A – pakankama sąlyga.'},
+ {s:'A tik jei B.',a:'A → B',x:'„Tik jei“ rodo būtiną sąlygą: B yra būtina A sąlyga.'},
+ {s:'A, jei B.',a:'B → A',x:'„A, jei B“ = „jei B, tai A“.'},
+ {s:'Tik jei A, B.',a:'B → A',x:'Po „tik jei“ eina būtina sąlyga: A būtina B sąlyga.'},
+ {s:'A yra pakankama B sąlyga.',a:'A → B',x:'Pakankama sąlyga eina antecedente (P → B).'},
+ {s:'A yra būtina B sąlyga.',a:'B → A',x:'Būtina sąlyga eina konsekvente (P → B).'},
+ {s:'Be A, B neįvyks.',a:'B → A',x:'Jei nėra A, nėra ir B; t. y. B → A.'},
+ {s:'Tam, kad įvyktų A, reikia B.',a:'A → B',x:'B būtina A sąlyga.'},
+ {s:'B yra būtina A sąlyga.',a:'A → B',x:'Būtina sąlyga eina konsekvente.'},
+ {s:'A yra būtina tam, kad įvyktų B.',a:'B → A',x:'A būtina, todėl A yra konsekvente.'},
+ {s:'Be B, nebus A.',a:'A → B',x:'Jei nėra B, nėra ir A; t. y. A → B.'},
+ {s:'A jei ir tik jei B.',a:'A ≡ B',x:'Pakankama ir būtina sąlyga: ekvivalencija.'},
+ {s:'A, nebent B.',a:'∼B → A',x:'„Nebent“ = „jei ne“: jei ne B, tai A (taip pat B ∨ A).'}
+];
+const PIB_OPTS=['A → B','B → A','A ≡ B','∼B → A'];
+
+/* ===================== BRANDUOLYS: pagalbinės, saugykla, maršrutai ===================== */
 const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
 const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l').replace(/ø/g,'o').replace(/[^a-z0-9]+/g,' ').trim();}
+function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/ø/g,'o').replace(/[^a-z0-9]+/g,' ').trim();}
 function lev(a,b){
   if(a===b) return 0; const m=a.length,n=b.length; if(!m) return n; if(!n) return m;
   let prev=Array.from({length:n+1},(_,j)=>j);
@@ -317,24 +1086,72 @@ function matches(answer, aliases){
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 const fmt = s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
 const ytUrl = id=>'https://www.youtube.com/watch?v='+id;
+const pick = a=>a[Math.floor(Math.random()*a.length)];
 
-/* ================= SAUGYKLA ================= */
-const LS='klausymo_egzaminas_v1';
-let store={stats:{},opts:null};
-try{const r=localStorage.getItem(LS); if(r) store=Object.assign(store,JSON.parse(r));}catch(e){}
-function save(){try{localStorage.setItem(LS,JSON.stringify(store));}catch(e){}}
+/* ---------- saugykla (localStorage, saugiai) ---------- */
+const Store={
+  key:'sesijos_konsole_v1', d:{},
+  load(){try{const r=localStorage.getItem(this.key); if(r) this.d=JSON.parse(r)||{};}catch(e){}},
+  save(){try{localStorage.setItem(this.key,JSON.stringify(this.d));}catch(e){}},
+  get(k,def){return (k in this.d)?this.d[k]:def;},
+  set(k,v){this.d[k]=v;this.save();},
+  bump(key,ok){const s=this.get('qstats',{}); const x=s[key]||(s[key]={n:0,ok:0}); x.n++; if(ok) x.ok++; this.set('qstats',s);}
+};
+Store.load();
+function applyTheme(t){ if(t==='dark'||t==='light') document.documentElement.setAttribute('data-theme',t); else document.documentElement.removeAttribute('data-theme'); }
+applyTheme(Store.get('theme','auto'));
 
-const opts = Object.assign({mode:'exam',kind:'all',topics:TOPICS.map((_,i)=>i),count:20,start:'begin',typeStyle:false}, store.opts||{});
-opts.topics = (opts.topics||[]).filter(i=>i>=0&&i<TOPICS.length);
+/* ---------- maršrutai ---------- */
+const Views={}; let curView=null;
+function subtabs(base,items,cur){
+  return '<div class="subtabs scroll">'+items.map(([k,l])=>'<a href="#/'+base+(k?'/'+k:'')+'"'+((cur||'')===k?' aria-current="page"':'')+'>'+l+'</a>').join('')+'</div>';
+}
+function navigate(){
+  const parts=(location.hash||'#/').replace(/^#\/?/,'').split('/').filter(Boolean).map(decodeURIComponent);
+  const name=Views[parts[0]]?parts[0]:'home';
+  const view=Views[name];
+  if(curView&&curView.leave){try{curView.leave();}catch(e){}}
+  curView=view;
+  document.body.dataset.area=view.area||'home';
+  $$('#nav a').forEach(a=>{ if(a.dataset.v===name) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  const el=$('#view'); el.innerHTML='';
+  view.render(el,parts[1],parts[2]);
+  if(!view.keepScroll) window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',navigate);
 
-/* ================= GROTUVAS ================= */
-const P = {player:null, ready:null, cover:true, pendingRandom:false, timer:null, state:-1};
+/* ---------- bendras testų variklis ---------- */
+function quizRun(el,gen,statKey,title){
+  let q=null, answered=false; const S={n:0,ok:0,streak:0};
+  function next(){ q=gen(); answered=false; render(); }
+  function render(){
+    el.innerHTML='<div class="row" style="justify-content:space-between"><span class="lbl">'+esc(title||'')+'</span><span class="muted mono">'+S.ok+'/'+S.n+' · serija '+S.streak+'</span></div>'+
+      q.prompt+'<div>'+q.options.map((o,i)=>'<button class="opt" data-i="'+i+'">'+(o.html||esc(o.t))+'</button>').join('')+'</div><div id="qfb"></div>';
+    $$('.opt',el).forEach(b=>b.onclick=()=>choose(+b.dataset.i));
+  }
+  function choose(i){
+    if(answered) return; answered=true; const o=q.options[i]; S.n++; if(o.ok){S.ok++;S.streak++;}else S.streak=0;
+    Store.bump(statKey,o.ok);
+    $$('.opt',el).forEach((b,j)=>{b.disabled=true; if(q.options[j].ok) b.classList.add('ok'); else if(j===i) b.classList.add('no');});
+    $('#qfb',el).innerHTML='<div class="verdict '+(o.ok?'ok':'no')+'">'+(o.ok?'Teisingai!':'Neteisingai.')+'</div><div class="hint" style="margin-top:8px">'+q.explain+'</div><div class="row" style="margin-top:12px"><button class="btn" id="qnext" type="button">Kitas klausimas</button></div>';
+    $('#qnext',el).onclick=next; $('#qnext',el).focus({preventScroll:true});
+  }
+  next();
+}
+function copyText(t){ try{ navigator.clipboard.writeText(t); }catch(e){} }
+
+/* ===================== KLAUSYMAS ===================== */
+const LOPT = Object.assign({mode:'exam',kind:'all',topics:TOPICS.map((_,i)=>i),count:20,start:'begin',typeStyle:false}, Store.get('listen_opts',{}));
+LOPT.topics=(LOPT.topics||[]).filter(i=>i>=0&&i<TOPICS.length);
+const LSTAT = Store.get('listen_stats',{});
+const saveL=()=>{Store.set('listen_opts',LOPT);Store.set('listen_stats',LSTAT);};
+
+const PL={player:null,ready:null,cover:true,pendingRandom:false,timer:null,state:-1,cur:null,seeking:false};
 const ICON_PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>';
 const ICON_PAUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h4v13H3zM9 1.5h4v13H9z"/></svg>';
-
 function loadApi(){
   return new Promise((res,rej)=>{
-    if(window.YT && window.YT.Player) return res();
+    if(window.YT&&window.YT.Player) return res();
     const prev=window.onYouTubeIframeAPIReady;
     window.onYouTubeIframeAPIReady=()=>{ if(prev) try{prev();}catch(e){} res(); };
     const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; s.onerror=()=>rej(new Error('api'));
@@ -342,267 +1159,534 @@ function loadApi(){
     setTimeout(()=>rej(new Error('timeout')),12000);
   });
 }
-function perr(msg){const e=$('#perr'); if(msg){e.textContent=msg;e.hidden=false;}else{e.hidden=true;}}
+function perr(msg){const e=$('#perr'); if(msg){e.textContent=msg;e.hidden=false;}else e.hidden=true;}
 function ensurePlayer(){
-  if(P.ready) return P.ready;
-  P.ready = loadApi().then(()=>new Promise(res=>{
+  if(PL.ready) return PL.ready;
+  PL.ready=loadApi().then(()=>new Promise(res=>{
     const vars={controls:0,disablekb:1,fs:0,modestbranding:1,rel:0,playsinline:1,iv_load_policy:3};
     if(location.protocol.startsWith('http')) vars.origin=location.origin;
-    P.player=new YT.Player('yt',{width:'100%',height:'100%',playerVars:vars,events:{
+    PL.player=new YT.Player('yt',{width:'100%',height:'100%',playerVars:vars,events:{
       onReady:()=>{startPoll();res();},
-      onStateChange:onState,
+      onStateChange:onPState,
       onError:e=>{
-        const m={2:'Neteisingas vaizdo identifikatorius.',5:'Grotuvo klaida.',100:'Vaizdo įrašas nerastas arba pašalintas.',101:'Autorius neleidžia įterpti šio įrašo.',150:'Autorius neleidžia įterpti šio įrašo.',153:'„YouTube“ nepriėmė puslapio šaltinio (klaida 153). Paleiskite per vietinį serverį, žr. pranešimą viršuje.'};
+        const m={2:'Neteisingas vaizdo identifikatorius.',5:'Grotuvo klaida.',100:'Vaizdo įrašas nerastas arba pašalintas.',101:'Autorius neleidžia įterpti šio įrašo.',150:'Autorius neleidžia įterpti šio įrašo.',153:'„YouTube“ nepriėmė puslapio šaltinio (klaida 153). Paleiskite per vietinį serverį arba GitHub Pages.'};
         perr((m[e.data]||('Klaida '+e.data))+' Galite atidaryti įrašą „YouTube“ svetainėje.');
-        const l=$('#nowp'); if(P.cur){l.hidden=false;l.innerHTML='<a href="'+ytUrl(P.cur.id)+'" target="_blank" rel="noopener">Atidaryti „YouTube“</a>';}
-      }
-    }});
-  })).catch(err=>{
-    P.ready=null;
-    perr('Nepavyko pasiekti „YouTube“ grotuvo. Patikrinkite interneto ryšį ir perkraukite puslapį.');
-    throw err;
-  });
-  return P.ready;
+        const l=$('#nowp'); if(PL.cur){l.hidden=false;l.innerHTML='<a href="'+ytUrl(PL.cur.id)+'" target="_blank" rel="noopener">Atidaryti „YouTube“</a>';}
+      }}});
+  })).catch(err=>{ PL.ready=null; perr('Nepavyko pasiekti „YouTube“ grotuvo. Patikrinkite interneto ryšį, blokatorių ir perkraukite puslapį.'); throw err; });
+  return PL.ready;
 }
-function onState(e){
-  P.state=e.data;
-  const playing = e.data===1;
-  $('#stage').classList.toggle('playing',playing);
-  $('#cover').classList.toggle('playing',playing);
-  $('#playerCard').classList.toggle('playing',playing);
+function onPState(e){
+  PL.state=e.data; const playing=e.data===1;
+  ['#stage','#playerCard'].forEach(s=>$(s).classList.toggle('playing',playing));
   $('#bPlay').innerHTML=(playing?ICON_PAUSE+'Pauzė':ICON_PLAY+'Groti');
-  if(playing){ perr(''); }
-  if(playing && P.pendingRandom){
-    P.pendingRandom=false;
-    const d=P.player.getDuration();
-    if(d>90){ P.player.seekTo(d*(0.08+Math.random()*0.6),true); }
-  }
+  if(playing) perr('');
+  if(playing&&PL.pendingRandom){ PL.pendingRandom=false; const d=PL.player.getDuration(); if(d>90) PL.player.seekTo(d*(0.08+Math.random()*0.6),true); }
 }
 function startPoll(){
-  clearInterval(P.timer);
-  P.timer=setInterval(()=>{
-    if(!P.player||!P.player.getCurrentTime) return;
-    const t=P.player.getCurrentTime(), d=P.player.getDuration();
-    if(!seeking){ $('#seek').value = d? Math.round(t/d*1000):0; }
+  clearInterval(PL.timer);
+  PL.timer=setInterval(()=>{
+    if(!PL.player||!PL.player.getCurrentTime) return;
+    const t=PL.player.getCurrentTime(), d=PL.player.getDuration();
+    if(!PL.seeking) $('#seek').value=d?Math.round(t/d*1000):0;
     $('#time').textContent=fmt(t)+' / '+fmt(d);
   },300);
 }
-let seeking=false;
-function setCover(on){P.cover=on;$('#cover').hidden=!on;$('#stage').classList.toggle('hid',!!on);}
-function showPlayer(v){ $('#playerCard').hidden=!v; }
+function setCover(on){PL.cover=on;$('#cover').hidden=!on;$('#stage').classList.toggle('hid',!!on);}
+function showPlayer(v){$('#playerCard').hidden=!v;}
 async function playWork(w,o){
-  o=o||{};
-  P.cur=w; perr(''); showPlayer(true); setCover(!!o.cover);
-  const n=$('#nowp'); n.hidden=true;
+  o=o||{}; PL.cur=w; perr(''); showPlayer(true); setCover(!!o.cover); $('#nowp').hidden=true; $('#bPlay').innerHTML=ICON_PLAY+'Groti';
+  try{ await ensurePlayer(); PL.pendingRandom=!!o.random&&!w.fs; PL.player.loadVideoById({videoId:w.id,startSeconds:0}); }catch(e){}
+}
+function stopPlayer(){ try{ if(PL.player&&PL.player.pauseVideo) PL.player.pauseVideo(); }catch(e){} }
+function nowPlaying(w){ const n=$('#nowp'); n.hidden=false; n.innerHTML='Groja: <strong>'+esc(w.c)+' – '+esc(w.ti)+'</strong> · <a href="'+ytUrl(w.id)+'" target="_blank" rel="noopener">Atidaryti „YouTube“</a>'; }
+(function bindPlayer(){
   $('#bPlay').innerHTML=ICON_PLAY+'Groti';
-  try{
-    await ensurePlayer();
-    P.pendingRandom = !!o.random && !w.fs;
-    P.player.loadVideoById({videoId:w.id,startSeconds:0});
-  }catch(e){}
-}
-function stopPlayer(){ try{ if(P.player&&P.player.pauseVideo) P.player.pauseVideo(); }catch(e){} }
-function nowPlaying(w){
-  const n=$('#nowp'); n.hidden=false;
-  n.innerHTML='Groja: <strong>'+esc(w.c)+' – '+esc(w.ti)+'</strong> · <a href="'+ytUrl(w.id)+'" target="_blank" rel="noopener">Atidaryti „YouTube“</a>';
-}
-$('#bPlay').addEventListener('click',()=>{ if(!P.player) return; P.state===1?P.player.pauseVideo():P.player.playVideo(); });
-$('#bBack').addEventListener('click',()=>{ if(P.player) P.player.seekTo(Math.max(0,P.player.getCurrentTime()-10),true); });
-$('#bFwd').addEventListener('click',()=>{ if(P.player) P.player.seekTo(P.player.getCurrentTime()+10,true); });
-const seekEl=$('#seek');
-seekEl.addEventListener('input',()=>{seeking=true;});
-seekEl.addEventListener('change',()=>{ if(P.player){const d=P.player.getDuration(); P.player.seekTo(d*seekEl.value/1000,true);} seeking=false; });
-$('#bPlay').innerHTML=ICON_PLAY+'Groti';
+  $('#bPlay').addEventListener('click',()=>{ if(PL.player) PL.state===1?PL.player.pauseVideo():PL.player.playVideo(); });
+  $('#bBack').addEventListener('click',()=>{ if(PL.player) PL.player.seekTo(Math.max(0,PL.player.getCurrentTime()-10),true); });
+  $('#bFwd').addEventListener('click',()=>{ if(PL.player) PL.player.seekTo(PL.player.getCurrentTime()+10,true); });
+  const sk=$('#seek'); sk.addEventListener('input',()=>{PL.seeking=true;});
+  sk.addEventListener('change',()=>{ if(PL.player){const d=PL.player.getDuration(); PL.player.seekTo(d*sk.value/1000,true);} PL.seeking=false; });
+})();
 
-/* ================= SKIRTUKAI ================= */
-let tab='test';
-function setTab(t){
-  tab=t;
-  $('#tab-test').setAttribute('aria-selected',t==='test');
-  $('#tab-list').setAttribute('aria-selected',t==='list');
-  stopPlayer();
-  if(t==='test'){ showPlayer(S.phase==='ask'||S.phase==='shown'); setCover(S.phase==='ask'); renderTest(); }
-  else { showPlayer(false); renderList(); }
+/* ---------- testas ---------- */
+const LS_={phase:'setup',queue:[],i:0,results:[],msg:''};
+function lpool(){
+  return WORKS.filter(w=>LOPT.topics.includes(w.t)&&(LOPT.kind==='all'||w.kind===LOPT.kind||(LOPT.kind==='miss'&&LSTAT[w.id]&&LSTAT[w.id].lastOk===false)));
 }
-$('#tab-test').onclick=()=>setTab('test');
-$('#tab-list').onclick=()=>setTab('list');
+function lseg(name,items,cur){
+  return '<div class="seg" data-seg="'+name+'">'+items.map(([v,l])=>'<button type="button" class="chip" data-v="'+v+'" aria-pressed="'+(String(cur)===String(v))+'">'+l+'</button>').join('')+'</div>';
+}
+const Listen={
+  area:'music', keepScroll:false, el:null,
+  render(el,sub,arg){
+    this.el=el;
+    el.innerHTML='<div class="row" style="justify-content:space-between"><div><h2>Klausymas</h2><p class="sub">Atpažinkite stilių, kompozitorių ir kūrinį iš garso.</p></div>'+subtabs('klausymas',[['','Testas'],['sarasas','Kūrinių sąrašas']],sub==='sarasas'?'sarasas':'')+'</div><div id="lbody"></div>';
+    this.body=$('#lbody',el);
+    if(location.protocol==='file:'){ $('#fileBanner').hidden=false; }
+    if(sub==='sarasas'){ stopPlayer(); showPlayer(false); this.list(arg); }
+    else { if(LS_.phase==='ask'||LS_.phase==='shown'){showPlayer(true);} else showPlayer(false); this.test(); }
+  },
+  leave(){ stopPlayer(); showPlayer(false); },
+  test(){
+    if(LS_.phase==='setup') return this.setup();
+    if(LS_.phase==='done') return this.summary();
+    this.question();
+  },
+  setup(){
+    const B=this.body; const kc={k:0,s:0}; WORKS.forEach(w=>kc[w.kind]++);
+    const missN=WORKS.filter(w=>LSTAT[w.id]&&LSTAT[w.id].lastOk===false).length;
+    B.innerHTML='<section class="card"><h3>Pradėti testą</h3>'+
+    '<p class="sub">Klausote įrašo be pavadinimo ir spėjate. Žinotinam kūriniui reikia kompozitoriaus, pavadinimo ir stiliaus, stiliui skirtam kūriniui reikia tik stiliaus.</p>'+
+    '<div class="grp"><span class="lbl">Ką spėti</span>'+lseg('mode',[['exam','Kaip egzamine'],['style','Visada tik stilių']],LOPT.mode)+'</div>'+
+    '<div class="grp"><span class="lbl">Kurie kūriniai</span>'+lseg('kind',[['all','Visi ('+WORKS.length+')'],['k','Žinotini ('+kc.k+')'],['s','Stiliaus įvardinimui ('+kc.s+')'],['miss','Mano klaidos ('+missN+')']],LOPT.kind)+'</div>'+
+    '<div class="grp"><span class="lbl">Temos</span><div class="topics">'+TOPICS.map((t,i)=>'<button type="button" class="chip" data-t="'+i+'" aria-pressed="'+LOPT.topics.includes(i)+'"><span>'+esc(t.n)+'</span><small>'+WORKS.filter(w=>w.t===i).length+'</small></button>').join('')+'</div>'+
+    '<div class="row"><button class="linkbtn" id="tAll" type="button">Pažymėti visas</button><button class="linkbtn" id="tNone" type="button">Nuimti visas</button></div></div>'+
+    '<div class="grp"><span class="lbl">Klausimų skaičius</span>'+lseg('count',[[10,'10'],[20,'20'],[40,'40'],[999,'Visi']],LOPT.count)+'</div>'+
+    '<div class="grp"><span class="lbl">Nuo kur groti</span>'+lseg('start',[['begin','Nuo pradžios'],['rand','Atsitiktinė vieta']],LOPT.start)+'<span class="muted" style="font-size:13px">Atsitiktinė vieta praleidžia kūrinius, kurių egzamine skamba tik pradžia (Zaratustra, Undinė, Mahleris, Pjero).</span></div>'+
+    '<div class="grp"><span class="lbl">Stiliaus atsakymas</span>'+lseg('typeStyle',[['0','Pasirinkti iš sąrašo'],['1','Rašyti pačiam']],LOPT.typeStyle?1:0)+'</div>'+
+    '<div class="row" style="margin-top:20px"><button class="btn" id="go" type="button">Pradėti</button><span class="muted" id="cnt"></span></div>'+(LS_.msg?'<p class="perr">'+esc(LS_.msg)+'</p>':'')+'</section>';
+    const upd=()=>{const n=lpool().length;$('#cnt').textContent='Atitinka '+n+' kūrinių';$('#go').disabled=!n;}; upd();
+    $$('[data-seg]',B).forEach(g=>g.addEventListener('click',e=>{
+      const b=e.target.closest('button'); if(!b) return; const k=g.dataset.seg,v=b.dataset.v;
+      if(k==='count') LOPT.count=+v; else if(k==='typeStyle') LOPT.typeStyle=v==='1'; else LOPT[k]=v; saveL(); this.setup();
+    }));
+    $$('[data-t]',B).forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.t,x=LOPT.topics.indexOf(i); if(x>=0)LOPT.topics.splice(x,1);else LOPT.topics.push(i); b.setAttribute('aria-pressed',LOPT.topics.includes(i)); saveL(); upd();}));
+    $('#tAll').onclick=()=>{LOPT.topics=TOPICS.map((_,i)=>i);saveL();this.setup();};
+    $('#tNone').onclick=()=>{LOPT.topics=[];saveL();this.setup();};
+    $('#go').onclick=()=>this.start();
+  },
+  start(){
+    const p=shuffle(lpool()); if(!p.length){LS_.msg='Pagal šiuos nustatymus kūrinių nėra.';return this.setup();}
+    LS_.msg=''; LS_.queue=p.slice(0,Math.min(LOPT.count,p.length)).map(w=>({w,pick:null,parts:null})); LS_.i=0; LS_.results=[]; this.load();
+  },
+  load(){ const q=LS_.queue[LS_.i]; LS_.phase='ask'; this.question(); playWork(q.w,{cover:true,random:LOPT.start==='rand'}); },
+  partsFor(w){return (LOPT.mode==='exam'&&w.kind==='k')?['style','composer','title']:['style'];},
+  question(){
+    const B=this.body, q=LS_.queue[LS_.i], w=q.w, parts=this.partsFor(w), shown=LS_.phase==='shown', total=LS_.queue.length;
+    showPlayer(true); setCover(!shown);
+    let h='<section class="card"><div class="qhead"><span>Klausimas <strong>'+(LS_.i+1)+'</strong> / '+total+'</span><span>'+(parts.length>1?'Žinotinas kūrinys: kompozitorius, pavadinimas, stilius':'Tik stilius')+'</span><div class="bar"><i style="width:'+((LS_.i+(shown?1:0))/total*100)+'%"></i></div></div>';
+    if(!shown){
+      h+='<div class="grp"><span class="lbl">Stilius</span>';
+      if(LOPT.typeStyle) h+='<input type="text" id="styleText" autocomplete="off" placeholder="pvz. Impresionizmas">';
+      else h+='<div class="styles">'+TOPICS.map((t,i)=>'<button type="button" class="chip" data-s="'+i+'" aria-pressed="'+(q.pick===i)+'">'+esc(t.n)+'</button>').join('')+'</div>';
+      h+='</div>';
+      if(parts.length>1) h+='<div class="fields"><div class="fld"><label class="lbl" for="fc">Kompozitorius</label><input type="text" id="fc" autocomplete="off"></div><div class="fld"><label class="lbl" for="ft">Kūrinio pavadinimas</label><input type="text" id="ft" autocomplete="off"></div></div>';
+      h+='<div class="row" style="margin-top:18px"><button class="btn" id="chk" type="button">Patikrinti</button><button class="btn alt" id="dk" type="button">Nežinau</button><button class="btn alt" id="rep" type="button">Groti iš pradžių</button></div>';
+    } else {
+      h+=this.feedback(q)+'<div class="row" style="margin-top:14px"><button class="btn" id="nx" type="button">'+(LS_.i+1<total?'Toliau':'Rezultatai')+'</button><button class="btn alt" id="end" type="button">Baigti testą</button></div>';
+    }
+    B.innerHTML=h+'</section>';
+    if(!shown){
+      $$('[data-s]',B).forEach(b=>b.addEventListener('click',()=>{q.pick=+b.dataset.s;$$('[data-s]',B).forEach(x=>x.setAttribute('aria-pressed',+x.dataset.s===q.pick));}));
+      $('#chk').onclick=()=>this.check(false); $('#dk').onclick=()=>this.check(true);
+      $('#rep').onclick=()=>{ if(PL.player){PL.pendingRandom=false;PL.player.seekTo(0,true);PL.player.playVideo();} };
+      ['fc','ft','styleText'].forEach(id=>{const e=document.getElementById(id); if(e) e.addEventListener('keydown',ev=>{if(ev.key==='Enter')this.check(false);});});
+    } else {
+      $('#nx').onclick=()=>this.next(); $('#end').onclick=()=>this.finish();
+      $$('[data-flip]',B).forEach(b=>b.addEventListener('click',()=>{const p=q.parts[b.dataset.flip];p.ok=!p.ok;this.record(q);this.question();}));
+    }
+  },
+  check(gu){
+    const q=LS_.queue[LS_.i], w=q.w, parts=this.partsFor(w); q.parts={};
+    const given=LOPT.typeStyle?(($('#styleText')||{}).value||''):(q.pick==null?'':TOPICS[q.pick].n);
+    const sOk=!gu&&(LOPT.typeStyle?matches(given,TOPICS[w.t].al):q.pick===w.t);
+    q.parts.style={given:gu?'':given,ok:sOk};
+    if(parts.includes('composer')){
+      const gc=gu?'':($('#fc').value||''), gt=gu?'':($('#ft').value||'');
+      q.parts.composer={given:gc,ok:matches(gc,w.ca)}; q.parts.title={given:gt,ok:matches(gt,w.ta)};
+    }
+    LS_.phase='shown'; nowPlaying(w);
+    const st=LSTAT[w.id]=LSTAT[w.id]||{n:0,lastOk:true}; st.n++; this.record(q); this.question();
+  },
+  record(q){ LSTAT[q.w.id].lastOk=Object.values(q.parts).every(p=>p.ok); saveL(); },
+  feedback(q){
+    const w=q.w, names={style:'Stilius',composer:'Kompozitorius',title:'Pavadinimas'};
+    const correct={style:TOPICS[w.t].n+(w.sub?' ('+w.sub+')':''),composer:w.c,title:w.ti};
+    let h='<div class="fb">';
+    Object.keys(q.parts).forEach(k=>{const p=q.parts[k];
+      h+='<div class="fbrow '+(p.ok?'ok':'no')+'"><div class="k">'+names[k]+'</div><div class="v"><strong>'+esc(correct[k])+'</strong><em>Jūsų atsakymas: '+(p.given?esc(p.given):'nieko')+'</em></div><div><span class="mark">'+(p.ok?'Teisingai':'Neteisingai')+'</span><br><button class="linkbtn" type="button" data-flip="'+k+'">Pakeisti vertinimą</button></div></div>';});
+    if(!('composer' in q.parts)) h+='<div class="fbrow"><div class="k">Kūrinys</div><div class="v"><strong>'+esc(w.c)+' – '+esc(w.ti)+'</strong></div><div></div></div>';
+    if(w.note) h+='<div class="hint">Egzamine: '+esc(w.note)+'.</div>';
+    h+='<div class="hint"><strong>Kaip atpažinti:</strong> '+esc(TOPICS[w.t].h)+'</div></div>'; return h;
+  },
+  next(){ LS_.results.push({w:LS_.queue[LS_.i].w,parts:LS_.queue[LS_.i].parts}); if(LS_.i+1<LS_.queue.length){LS_.i++;this.load();} else this.finish(true); },
+  finish(done){
+    if(done!==true&&LS_.phase==='shown') LS_.results.push({w:LS_.queue[LS_.i].w,parts:LS_.queue[LS_.i].parts});
+    LS_.phase='done'; stopPlayer(); showPlayer(false); this.summary();
+  },
+  summary(){
+    const R=LS_.results; let pts=0,max=0; const byT={};
+    R.forEach(r=>{const b=byT[r.w.t]=byT[r.w.t]||{p:0,m:0}; Object.values(r.parts).forEach(p=>{max++;b.m++;if(p.ok){pts++;b.p++;}});});
+    const wrong=R.filter(r=>Object.values(r.parts).some(p=>!p.ok)); const pct=max?Math.round(pts/max*100):0;
+    let h='<section class="card"><h3>Rezultatai</h3>';
+    if(!R.length) h+='<p class="sub">Atsakytų klausimų nėra.</p>';
+    else{
+      h+='<div class="row" style="margin-top:10px;gap:20px;align-items:flex-end"><div class="score">'+pct+'%</div><div class="sub">'+pts+' iš '+max+' dalių teisingai, '+R.length+' kūrinių</div></div>';
+      h+='<div class="grp"><span class="lbl">Pagal temas</span><div class="scroll"><table><thead><tr><th>Tema</th><th>Taškai</th><th></th></tr></thead><tbody>'+Object.keys(byT).sort((a,b)=>a-b).map(t=>{const b=byT[t];return '<tr><td>'+esc(TOPICS[t].n)+'</td><td>'+b.p+' / '+b.m+'</td><td><div class="mini"><i style="width:'+(b.p/b.m*100)+'%"></i></div></td></tr>';}).join('')+'</tbody></table></div></div>';
+      if(wrong.length) h+='<div class="grp"><span class="lbl">Ką kartoti</span><div class="scroll"><table><thead><tr><th>Kūrinys</th><th>Stilius</th><th>Klaidos</th></tr></thead><tbody>'+wrong.map(r=>'<tr><td><a href="'+ytUrl(r.w.id)+'" target="_blank" rel="noopener">'+esc(r.w.c)+' – '+esc(r.w.ti)+'</a></td><td>'+esc(TOPICS[r.w.t].n)+'</td><td>'+Object.keys(r.parts).filter(k=>!r.parts[k].ok).map(k=>({style:'stilius',composer:'kompozitorius',title:'pavadinimas'})[k]).join(', ')+'</td></tr>').join('')+'</tbody></table></div></div>';
+      else h+='<p class="sub">Klaidų nebuvo.</p>';
+      Store.bump('listen',pct>=70);
+    }
+    h+='<div class="row" style="margin-top:18px">'+(wrong.length?'<button class="btn" id="redo" type="button">Kartoti klaidas</button>':'')+'<button class="btn alt" id="again" type="button">Naujas testas</button></div></section>';
+    this.body.innerHTML=h;
+    if($('#redo')) $('#redo').onclick=()=>{LS_.queue=shuffle(wrong.map(r=>({w:r.w,pick:null,parts:null})));LS_.i=0;LS_.results=[];this.load();};
+    $('#again').onclick=()=>{LS_.phase='setup';LS_.msg='';this.setup();};
+  },
+  list(arg){
+    const only=(arg!==undefined&&arg!==''&&!isNaN(+arg))?+arg:null;
+    let h='<p class="sub" style="margin-bottom:12px">Čia pavadinimai matomi. Spauskite „Klausyti“, kad išgirstumėte kūrinį.</p>';
+    if(only!==null) h+='<div class="row" style="margin-bottom:12px"><span class="tag acc">Tema: '+esc(TOPICS[only]?TOPICS[only].n:'')+'</span><a href="#/klausymas/sarasas">rodyti visas</a></div>';
+    TOPICS.forEach((t,i)=>{
+      if(only!==null&&only!==i) return; const ws=WORKS.filter(w=>w.t===i); if(!ws.length) return;
+      h+='<section class="card" id="top'+i+'" style="margin-bottom:12px"><h3>'+esc(t.n)+'</h3><p class="muted" style="margin:4px 0 8px;font-size:14px">'+esc(t.h)+'</p>'+
+        ws.map(w=>'<div class="work"><div class="t"><strong>'+esc(w.c)+'</strong> – '+esc(w.ti)+' <span class="tag '+(w.kind==='k'?'acc':'')+'">'+(w.kind==='k'?'žinotinas':'stiliui')+'</span>'+(w.sub?' <span class="tag">'+esc(w.sub)+'</span>':'')+(w.note?'<div class="muted" style="font-size:13px">'+esc(w.note)+'</div>':'')+'</div><button class="ibtn" type="button" data-id="'+w.id+'">'+ICON_PLAY+'Klausyti</button></div>').join('')+'</section>';
+    });
+    this.body.innerHTML=h;
+    $$('[data-id]',this.body).forEach(b=>b.addEventListener('click',()=>{const w=WORKS.find(x=>x.id===b.dataset.id); playWork(w,{cover:false}); nowPlaying(w);}));
+  }
+};
+Views.klausymas=Listen;
 
-/* ================= TESTAS ================= */
-let S={phase:'setup',queue:[],i:0,results:[],msg:''};
+/* ===================== MUZIKOS ISTORIJA: 20 KLAUSIMŲ ===================== */
+const Music={
+  area:'music',
+  render(el,arg){
+    const learned=Store.get('learned',{}); const open=arg&&!isNaN(+arg)?+arg:null;
+    const groups=[...new Set(MQA.map(q=>q.g))];
+    const cnt=Object.keys(learned).filter(k=>learned[k]).length;
+    el.innerHTML='<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h2>Muzikos istorija: 20 klausimų</h2><p class="sub">Atsakymų planai pagal egzamino rubriką: esmė, sąvokos, pavyzdžiai, palyginimas.</p></div><div style="min-width:200px"><div class="muted mono" style="font-size:13px" id="prog">Išmokta '+cnt+' / 20</div><div class="bar" style="margin-top:6px"><i id="progb" style="width:'+cnt/20*100+'%"></i></div></div></div>'+
+    '<div class="note card" style="padding:12px 14px;font-size:14px"><strong>Pastaba.</strong> Tai mokymosi planai, sudaryti pagal klausimų sąrašą ir XX a. muzikos istoriją (šaltiniai: Nakas, Griffiths, Taruskin, Ross, Hanning ir Burkholder). Datas ir faktus palyginkite su paskaitų užrašais ir savo literatūra.</div>'+
+    '<div class="row"><input type="text" id="qs" placeholder="Ieškoti: kompozitorius, sąvoka, kūrinys..." style="max-width:380px"><div class="seg" id="qf"><button class="chip" type="button" data-f="all" aria-pressed="true">Visi</button><button class="chip" type="button" data-f="todo" aria-pressed="false">Neišmokti</button><button class="chip" type="button" data-f="done" aria-pressed="false">Išmokti</button></div></div>'+
+    '<div class="qgrid" id="ql"></div>';
+    let flt='all', term='';
+    const draw=()=>{
+      const L=Store.get('learned',{});
+      const list=MQA.filter(q=>{
+        if(flt==='todo'&&L[q.n]) return false; if(flt==='done'&&!L[q.n]) return false;
+        if(term){const hay=norm([q.q,q.g,q.essence,q.pts.join(' '),q.terms.join(' '),q.ex.map(e=>e.join(' ')).join(' ')].join(' ')); return norm(term).split(' ').every(w=>hay.includes(w));}
+        return true;});
+      $('#ql',el).innerHTML=list.length?list.map(q=>this.row(q,L[q.n],open===q.n)).join(''):'<p class="muted">Nieko nerasta.</p>';
+      $$('[data-learn]',el).forEach(b=>b.onclick=()=>{const L2=Store.get('learned',{}); L2[b.dataset.learn]=!L2[b.dataset.learn]; Store.set('learned',L2); const c=Object.keys(L2).filter(k=>L2[k]).length; $('#prog',el).textContent='Išmokta '+c+' / 20'; $('#progb',el).style.width=c/20*100+'%'; draw();});
+      if(open!==null){const t=$('#q'+open,el); if(t){t.open=true; setTimeout(()=>t.scrollIntoView({block:'start'}),50);}}
+    };
+    draw();
+    $('#qs',el).addEventListener('input',e=>{term=e.target.value;this._keep=true;draw();});
+    $$('#qf button',el).forEach(b=>b.onclick=()=>{flt=b.dataset.f;$$('#qf button',el).forEach(x=>x.setAttribute('aria-pressed',x===b));draw();});
+  },
+  row(q,done,open){
+    return '<details class="qrow'+(done?' done':'')+'" id="q'+q.n+'"'+(open?' open':'')+'><summary><span class="n">'+q.n+'</span><span class="t">'+esc(q.q)+'</span><span class="x"><span class="tag">'+esc(q.g)+'</span>'+(done?'<span class="tag acc">išmokta</span>':'')+'</span></summary><div class="in">'+
+    '<div class="ess"><strong>Esmė.</strong> '+esc(q.essence)+'</div>'+
+    '<h4>Atsakymo planas</h4><ul>'+q.pts.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>'+
+    '<h4>Sąvokos</h4><div class="chips" style="margin:6px 0 12px">'+q.terms.map(t=>'<span class="tag acc">'+esc(t)+'</span>').join('')+'</div>'+
+    '<h4>Pavyzdžiai (kompozitorius, kūrinys)</h4><ul class="exl">'+q.ex.map(e=>'<li><strong>'+esc(e[0])+'</strong> – '+esc(e[1])+(e[2]?' <span class="muted">('+esc(e[2])+')</span>':'')+'</li>').join('')+'</ul>'+
+    '<h4>Palyginimas</h4><p>'+esc(q.cmp)+'</p>'+
+    '<div class="row" style="margin-top:10px"><button class="btn sm" data-learn="'+q.n+'" type="button">'+(done?'Atžymėti':'Pažymėti kaip išmokta')+'</button>'+(q.topic>=0?'<a class="btn sm alt" style="text-decoration:none" href="#/klausymas/sarasas/'+q.topic+'">Klausyti temos kūrinių</a>':'')+'<a class="btn sm alt" style="text-decoration:none" href="#/egzaminas/'+q.n+'">Treniruotis atsakyti</a></div></div></details>';
+  }
+};
+Views.muzika=Music;
 
-function pool(){
-  return WORKS.filter(w=>opts.topics.includes(w.t) &&
-    (opts.kind==='all' || w.kind===opts.kind || (opts.kind==='miss' && store.stats[w.id] && store.stats[w.id].lastOk===false)));
-}
-function renderTest(){
-  if(S.phase==='setup') return renderSetup();
-  if(S.phase==='done') return renderSummary();
-  renderQuestion();
-}
-function seg(name,items,cur){
-  return '<div class="seg" data-seg="'+name+'">'+items.map(([v,l])=>'<button type="button" data-v="'+v+'" aria-pressed="'+(String(cur)===String(v))+'">'+l+'</button>').join('')+'</div>';
-}
-function renderSetup(){
-  const kc={k:0,s:0}; WORKS.forEach(w=>kc[w.kind]++);
-  const missN = WORKS.filter(w=>store.stats[w.id]&&store.stats[w.id].lastOk===false).length;
-  $('#view').innerHTML=
-  '<section class="card"><h2>Pradėti testą</h2>'+
-  '<p class="sub">Klausote įrašo be pavadinimo ir spėjate. Žinotinam kūriniui reikia kompozitoriaus, pavadinimo ir stiliaus, stiliui skirtam kūriniui reikia tik stiliaus.</p>'+
-  '<div class="grp"><span class="lbl">Ką spėti</span>'+seg('mode',[['exam','Kaip egzamine'],['style','Visada tik stilių']],opts.mode)+'</div>'+
-  '<div class="grp"><span class="lbl">Kurie kūriniai</span>'+seg('kind',[['all','Visi ('+WORKS.length+')'],['k','Žinotini ('+kc.k+')'],['s','Stiliaus įvardinimui ('+kc.s+')'],['miss','Mano klaidos ('+missN+')']],opts.kind)+'</div>'+
-  '<div class="grp"><span class="lbl">Temos</span><div class="topics">'+TOPICS.map((t,i)=>'<button type="button" class="chip" data-t="'+i+'" aria-pressed="'+opts.topics.includes(i)+'"><span>'+esc(t.n)+'</span><small>'+WORKS.filter(w=>w.t===i).length+'</small></button>').join('')+'</div>'+
-  '<div class="row"><button class="linkbtn" id="tAll" type="button">Pažymėti visas</button><button class="linkbtn" id="tNone" type="button">Nuimti visas</button></div></div>'+
-  '<div class="grp"><span class="lbl">Klausimų skaičius</span>'+seg('count',[[10,'10'],[20,'20'],[40,'40'],[999,'Visi']],opts.count)+'</div>'+
-  '<div class="grp"><span class="lbl">Nuo kur groti</span>'+seg('start',[['begin','Nuo pradžios'],['rand','Atsitiktinė vieta']],opts.start)+
-  '<span class="cnt">Atsitiktinė vieta praleidžia kūrinius, kurių egzamine skamba tik pradžia (pvz. Zaratustra, Undinė).</span></div>'+
-  '<div class="grp"><span class="lbl">Stiliaus atsakymas</span>'+seg('typeStyle',[['0','Pasirinkti iš sąrašo'],['1','Rašyti pačiam']],opts.typeStyle?1:0)+'</div>'+
-  '<div class="row" style="margin-top:20px"><button class="btn" id="go" type="button">Pradėti</button><span class="cnt" id="cnt"></span></div>'+
-  (S.msg?'<p class="perr">'+esc(S.msg)+'</p>':'')+
-  '</section>';
-  const upd=()=>{const n=pool().length;$('#cnt').textContent='Atitinka '+n+' kūrinių';$('#go').disabled=!n;};
-  upd();
-  $('#view').querySelectorAll('[data-seg]').forEach(g=>g.addEventListener('click',e=>{
-    const b=e.target.closest('button'); if(!b) return; const k=g.dataset.seg, v=b.dataset.v;
-    if(k==='count') opts.count=+v; else if(k==='typeStyle') opts.typeStyle=v==='1'; else opts[k]=v;
-    persist(); renderSetup();
-  }));
-  $('#view').querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{
-    const i=+b.dataset.t; const x=opts.topics.indexOf(i); if(x>=0) opts.topics.splice(x,1); else opts.topics.push(i);
-    b.setAttribute('aria-pressed',opts.topics.includes(i)); persist(); upd();
-  }));
-  $('#tAll').onclick=()=>{opts.topics=TOPICS.map((_,i)=>i);persist();renderSetup();};
-  $('#tNone').onclick=()=>{opts.topics=[];persist();renderSetup();};
-  $('#go').onclick=startTest;
-}
-function persist(){store.opts=opts;save();}
-function startTest(){
-  const p=shuffle(pool());
-  if(!p.length){S.msg='Pagal šiuos nustatymus kūrinių nėra.';return renderSetup();}
-  S.msg='';
-  S.queue=p.slice(0,Math.min(opts.count,p.length)).map(w=>({w,pick:null,done:false,parts:null}));
-  S.i=0;S.results=[];S.phase='ask';
-  nextLoad();
-}
-function nextLoad(){
-  const q=S.queue[S.i];
-  S.phase='ask';
-  renderQuestion();
-  playWork(q.w,{cover:true,random:opts.start==='rand'});
-}
-function partsFor(w){ return (opts.mode==='exam' && w.kind==='k') ? ['style','composer','title'] : ['style']; }
-function renderQuestion(){
-  const q=S.queue[S.i], w=q.w, parts=partsFor(w), shown=S.phase==='shown';
-  const total=S.queue.length;
-  let h='<section class="card"><div class="qhead"><span>Klausimas <strong>'+(S.i+1)+'</strong> / '+total+'</span><span class="cnt">'+(parts.length>1?'Žinotinas kūrinys: kompozitorius, pavadinimas, stilius':'Tik stilius')+'</span><div class="bar"><i style="width:'+((S.i+(shown?1:0))/total*100)+'%"></i></div></div>';
-  if(!shown){
-    h+='<div class="grp"><span class="lbl">Stilius</span>';
-    if(opts.typeStyle) h+='<input type="text" id="styleText" autocomplete="off" placeholder="pvz. Impresionizmas" style="border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 12px;width:100%">';
-    else h+='<div class="styles">'+TOPICS.map((t,i)=>'<button type="button" class="chip" data-s="'+i+'" aria-pressed="'+(q.pick===i)+'">'+esc(t.n)+'</button>').join('')+'</div>';
-    h+='</div>';
-    if(parts.length>1) h+='<div class="fields" style="margin-top:16px"><div class="fld"><label class="lbl" for="fc" style="font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)">Kompozitorius</label><input type="text" id="fc" autocomplete="off"></div><div class="fld"><label class="lbl" for="ft" style="font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)">Kūrinio pavadinimas</label><input type="text" id="ft" autocomplete="off"></div></div>';
-    h+='<div class="row" style="margin-top:18px"><button class="btn" id="chk" type="button">Patikrinti</button><button class="btn alt" id="dk" type="button">Nežinau</button><button class="btn alt" id="rep" type="button">Groti iš pradžių</button></div>';
-  }else{
-    h+=feedbackHtml(q);
-    h+='<div class="row" style="margin-top:14px"><button class="btn" id="nx" type="button">'+(S.i+1<total?'Toliau':'Rezultatai')+'</button><button class="btn alt" id="end" type="button">Baigti testą</button></div>';
+/* ===================== EGZAMINAS ===================== */
+const RUBRIC=[
+ {k:'Temos supratimas',max:2,step:1,desc:['0 – tema nesuprasta arba klaidinga','1 – tema suprasta, bet paaiškinimas paviršutiniškas','2 – aiškiai paaiškinta pagrindinė esmė']},
+ {k:'Muzikos sąvokos',max:1,step:1,desc:['0 – sąvokų nėra arba neteisingos','1 – teisingai vartojamos sąvokos']},
+ {k:'Pavyzdžiai (kompozitoriai / kūriniai)',max:1,step:1,desc:['0 – pavyzdžių nėra','1 – paminėtas bent 1 tinkamas pavyzdys']},
+ {k:'Analizė / palyginimas / kontekstas',max:0.5,step:0.5,desc:['0 – tik faktų išvardijimas','0,5 – įvardytas skirtumas, panašumas ar platesnis kontekstas']},
+ {k:'Aiškumas ir struktūra',max:0.5,step:0.5,desc:['0 – chaotiškas, sunkiai suprantamas','0,5 – aiškus, nuoseklus']}
+];
+const Exam={
+  area:'exam', sim:null,
+  render(el,arg){
+    const dates=Store.get('dates',{});
+    el.innerHTML='<div><h2>Egzaminas</h2><p class="sub">Muzikos istorijos atsiskaitymas: tvarka, vertinimas, simuliatorius ir literatūra.</p></div>'+
+    '<div class="grid g2"><section class="card"><h3>Egzamino tvarka</h3><ul style="margin:10px 0 0;padding-left:20px"><li>Studentas išsitraukia <strong>2 klausimus</strong> iš bendro 20 klausimų sąrašo.</li><li>Atsako žodžiu.</li><li>Rekomenduojama <strong>5–7 min.</strong> vienam klausimui.</li><li>Maksimalus įvertinimas: <strong>10 balų</strong> (1 klausimas = iki 5 balų).</li></ul></section>'+
+    '<section class="card"><h3>Datos</h3><p class="sub">Įrašykite savo atsiskaitymų datas, kad matytumėte likusį laiką.</p><div class="grid g2" style="margin-top:10px"><div class="fld"><label class="lbl" for="dm">Muzikos istorija</label><input type="date" id="dm" value="'+esc(dates.music||'')+'"></div><div class="fld"><label class="lbl" for="dl">Logika</label><input type="date" id="dl" value="'+esc(dates.logic||'')+'"></div></div><div class="muted" id="dleft" style="margin-top:8px;font-size:14px"></div></section></div>'+
+    '<section class="card"><h3>Vertinimo rubrika (1 klausimas = 5 balai)</h3><div class="scroll" style="margin-top:8px"><table><thead><tr><th>Kategorija</th><th>Balai</th><th>Lygiai</th></tr></thead><tbody>'+RUBRIC.map(r=>'<tr><td>'+esc(r.k)+'</td><td class="mono">'+String(r.max).replace('.',',')+'</td><td>'+r.desc.map(esc).join('<br>')+'</td></tr>').join('')+'</tbody></table></div><p class="muted" style="margin-top:10px;font-size:14px">Kiekvienas klausimas vertinamas pagal tas pačias 5 kategorijas: 2 + 1 + 1 + 0,5 + 0,5 = 5.</p></section>'+
+    '<section class="card" id="simcard"></section>'+
+    '<section class="card"><h3>Literatūros šaltiniai</h3><ol style="margin:10px 0 0;padding-left:22px">'+MUSIC_LIT.map(l=>'<li style="margin-bottom:6px">'+esc(l)+'</li>').join('')+'</ol></section>'+
+    '<section class="card"><h3>Logikos egzaminas</h3><p class="muted" style="margin:6px 0 0">Šiame sąraše nėra logikos egzamino tvarkos aprašo, tik skaidrės. Treniruotę rasite skiltyje <a href="#/logika/treniruoklis">Logika</a>.</p></section>';
+    const upd=()=>{ const d=Store.get('dates',{}); const t=(k,l)=>{ if(!d[k]) return l+': data nenustatyta'; const days=Math.ceil((new Date(d[k]+'T00:00:00')-new Date())/864e5); return l+': '+(days>0?('liko '+days+' d.'):days===0?'šiandien':'praėjo'); }; $('#dleft',el).innerHTML=t('music','Muzika')+'<br>'+t('logic','Logika'); };
+    $('#dm',el).onchange=e=>{const d=Store.get('dates',{});d.music=e.target.value;Store.set('dates',d);upd();};
+    $('#dl',el).onchange=e=>{const d=Store.get('dates',{});d.logic=e.target.value;Store.set('dates',d);upd();};
+    upd();
+    this.el=el; const pre=arg&&!isNaN(+arg)?+arg:null; this.simStart(pre);
+    if(pre!==null) setTimeout(()=>$('#simcard',el).scrollIntoView({block:'start'}),60);
+  },
+  leave(){ clearInterval(this.tm); },
+  simStart(pre){
+    const ids=pre?[pre]:shuffle(MQA.map(q=>q.n)).slice(0,2);
+    this.sim={ids,i:0,sec:0,run:false,score:{},plan:false,pre:!!pre}; this.drawSim();
+  },
+  drawSim(){
+    const S=this.sim, c=$('#simcard',this.el); const q=MQA.find(x=>x.n===S.ids[S.i]);
+    const sc=S.score[q.n]||{}; const sum=RUBRIC.reduce((a,r,j)=>a+(+sc[j]||0),0);
+    const tot=S.ids.reduce((a,id)=>a+RUBRIC.reduce((b,r,j)=>b+(+((S.score[id]||{})[j])||0),0),0);
+    const warn=S.sec>=420?' warn':'';
+    c.innerHTML='<div class="row" style="justify-content:space-between"><h3>Egzamino simuliatorius</h3><div class="row"><button class="btn sm alt" id="nw" type="button">Traukti 2 naujus klausimus</button></div></div>'+
+    '<div class="row" style="margin:12px 0 4px">'+S.ids.map((id,j)=>'<button type="button" class="chip" data-qi="'+j+'" aria-pressed="'+(j===S.i)+'">Klausimas '+(j+1)+'</button>').join('')+'<span class="muted mono" style="font-size:13px">Iš viso: '+String(tot).replace('.',',')+(S.ids.length>1?' / 10':' / 5')+'</span></div>'+
+    '<div class="qbox" style="font:600 18px/1.45 var(--f-body)"><span class="tag acc">'+q.n+'</span> '+esc(q.q)+'</div>'+
+    '<div class="row"><div class="timer'+warn+'" id="tm">'+fmt(S.sec)+'</div><button class="btn sm" id="tgo" type="button">'+(S.run?'Pauzė':'Pradėti atsakymą')+'</button><button class="btn sm alt" id="trs" type="button">Nunulinti</button><span class="muted" style="font-size:13px">Tikslas: 5–7 min.</span></div>'+
+    '<div class="row" style="margin-top:12px"><button class="btn sm alt" id="pl" type="button">'+(S.plan?'Slėpti atsakymo planą':'Rodyti atsakymo planą')+'</button></div>'+
+    (S.plan?'<div style="margin-top:10px">'+Music.row(q,false,true).replace('<details','<details open')+'</div>':'')+
+    '<h4 style="margin-top:18px">Įsivertinimas pagal rubriką: <span class="mono">'+String(sum).replace('.',',')+' / 5</span></h4><div id="rub">'+RUBRIC.map((r,j)=>{
+      const opts=[]; for(let v=0;v<=r.max+1e-9;v+=r.step) opts.push(v);
+      return '<div class="rub"><span>'+esc(r.k)+' <span class="muted mono" style="font-size:12px">(iki '+String(r.max).replace('.',',')+')</span></span><select data-j="'+j+'" aria-label="'+esc(r.k)+'">'+opts.map(v=>'<option value="'+v+'"'+((+sc[j]||0)===v?' selected':'')+'>'+String(v).replace('.',',')+'</option>').join('')+'</select></div>';}).join('')+'</div>'+
+    '<p class="muted" style="font-size:13px;margin-top:10px">Atsakydami garsiai paminėkite: esmę, 2–3 sąvokas, bent vieną kompozitorių ar kūrinį, palyginimą ir aiškią struktūrą (įvadas → bruožai → pavyzdžiai → palyginimas → išvada).</p>';
+    $('#nw',c).onclick=()=>{clearInterval(this.tm);this.simStart(null);};
+    $$('[data-qi]',c).forEach(b=>b.onclick=()=>{clearInterval(this.tm);S.run=false;S.i=+b.dataset.qi;S.sec=0;this.drawSim();});
+    $('#tgo',c).onclick=()=>{S.run=!S.run;clearInterval(this.tm);if(S.run)this.tm=setInterval(()=>{S.sec++;const t=$('#tm',c);if(t){t.textContent=fmt(S.sec);t.classList.toggle('warn',S.sec>=420);}else clearInterval(this.tm);},1000);$('#tgo',c).textContent=S.run?'Pauzė':'Pradėti atsakymą';};
+    $('#trs',c).onclick=()=>{clearInterval(this.tm);S.run=false;S.sec=0;this.drawSim();};
+    $('#pl',c).onclick=()=>{S.plan=!S.plan;this.drawSim();};
+    $$('#rub select',c).forEach(s=>s.onchange=()=>{(S.score[q.n]=S.score[q.n]||{})[s.dataset.j]=+s.value;this.drawSim();});
+    $$('[data-learn]',c).forEach(b=>b.onclick=()=>{const L=Store.get('learned',{});L[b.dataset.learn]=!L[b.dataset.learn];Store.set('learned',L);this.drawSim();});
   }
-  h+='</section>';
-  $('#view').innerHTML=h;
-  if(!shown){
-    $('#view').querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{q.pick=+b.dataset.s;$('#view').querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.s===q.pick));}));
-    $('#chk').onclick=()=>checkAnswer(false); $('#dk').onclick=()=>checkAnswer(true);
-    $('#rep').onclick=()=>{ if(P.player) {P.pendingRandom=false;P.player.seekTo(0,true);P.player.playVideo();} };
-    ['fc','ft','styleText'].forEach(id=>{const e=document.getElementById(id); if(e) e.addEventListener('keydown',ev=>{if(ev.key==='Enter')checkAnswer();});});
-  }else{
-    $('#nx').onclick=nextQ; $('#end').onclick=finish;
-    $('#view').querySelectorAll('[data-flip]').forEach(b=>b.addEventListener('click',()=>{const p=q.parts[b.dataset.flip];p.ok=!p.ok;p.manual=true;recordStat(q);renderQuestion();}));
-  }
+};
+Views.egzaminas=Exam;
+
+/* ===================== LOGIKA: sąsaja ===================== */
+function looseMatch(pat,f){
+  if(pat.t==='var'&&/^[p-s]$/.test(pat.n)) return true;
+  if(pat.t!==f.t) return false;
+  if(pat.t==='var') return pat.n===f.n;
+  if(pat.t==='not') return looseMatch(pat.a,f.a);
+  return looseMatch(pat.l,f.l)&&looseMatch(pat.r,f.r);
 }
-function checkAnswer(giveUp){
-  const q=S.queue[S.i], w=q.w, parts=partsFor(w); q.parts={};
-  const givenStyle = opts.typeStyle? ($('#styleText')||{}).value||'' : (q.pick==null?'':TOPICS[q.pick].n);
-  const gu = giveUp===true;
-  const sOk = !gu && (opts.typeStyle? matches(givenStyle,TOPICS[w.t].al) : q.pick===w.t);
-  q.parts.style={given:gu?'':givenStyle,ok:sOk};
-  if(parts.includes('composer')){
-    const gc=gu?'':($('#fc').value||''), gt=gu?'':($('#ft').value||'');
-    q.parts.composer={given:gc,ok:matches(gc,w.ca)};
-    q.parts.title={given:gt,ok:matches(gt,w.ta)};
-  }
-  S.phase='shown'; setCover(false); nowPlaying(w);
-  const st=store.stats[w.id]=store.stats[w.id]||{n:0,lastOk:true}; st.n++;
-  recordStat(q); renderQuestion();
+function premBlock(prem,conc){
+  return '<div class="qbox" style="font-size:17px">'+prem.map(p=>esc(Lg.str(p))).join('<br>')+'<br><span class="muted">∴</span> '+esc(Lg.str(conc))+'</div>';
 }
-function recordStat(q){
-  const ok=Object.values(q.parts).every(p=>p.ok);
-  store.stats[q.w.id].lastOk=ok; save();
-}
-function feedbackHtml(q){
-  const w=q.w; const names={style:'Stilius',composer:'Kompozitorius',title:'Pavadinimas'};
-  const correct={style:TOPICS[w.t].n+(w.sub?' ('+w.sub+')':''),composer:w.c,title:w.ti};
-  let h='<div class="fb" style="margin-top:12px">';
-  Object.keys(q.parts).forEach(k=>{
-    const p=q.parts[k];
-    h+='<div class="fbrow '+(p.ok?'ok':'no')+'"><div class="k">'+names[k]+'</div><div class="v"><strong>'+esc(correct[k])+'</strong><em>Jūsų atsakymas: '+(p.given?esc(p.given):'nieko')+'</em></div><div><span class="mark">'+(p.ok?'Teisingai':'Neteisingai')+'</span><br><button class="linkbtn" type="button" data-flip="'+k+'">Pakeisti vertinimą</button></div></div>';
+const RULE_LABEL={}; RULE_INFO.inf.concat(RULE_INFO.eqv).forEach(r=>RULE_LABEL[r.k]=r.k+' – '+r.n);
+function schemeOf(k){ const r=RULE_INFO.inf.concat(RULE_INFO.eqv).find(x=>x.k===k); return r?r.s.join(' ; '):''; }
+
+const TRAIN={
+  main:{label:'Pagrindinis operatorius',gen(){
+    const g=Lg.genMainOp(); const names=['not','and','or','imp','eqv'];
+    return {prompt:'<p>Koks yra šios formulės pagrindinis operatorius?</p><div class="qbox">'+esc(Lg.str(g.f))+'</div>',
+      options:names.map(n=>({t:Lg.NAMES[n],ok:n===g.ans})),
+      explain:'Pagrindinis operatorius: <b>'+Lg.NAMES[g.ans]+'</b>. Tai operatorius, kuris apima visą formulę (už visų skliaustų; jei tokių keli, tas, kuris nėra tildė).'};}},
+  subst:{label:'Substitucijos atvejis',gen(){
+    const want=Math.random()<.5; const g=Lg.genSubst(want); const is=!!g.b;
+    let ex;
+    if(is){ ex='Taip. Pakeitimai: '+Object.keys(g.b).map(k=>'<b>'+k+'</b> = '+esc(Lg.str(g.b[k]))).join(', ')+'.'; }
+    else if(looseMatch(g.fp,g.cand)) ex='Ne. Struktūra tinka, bet tas pats kintamasis pakeistas skirtingais teiginiais, o taip daryti negalima.';
+    else ex='Ne. Formulės struktūra (operatoriai ir jų vieta) nesutampa su forma.';
+    return {prompt:'<p>Ar ši formulė yra formos <b class="mono">'+esc(g.form)+'</b> substitucijos atvejis?</p><div class="qbox">'+esc(Lg.str(g.cand))+'</div>',
+      options:[{t:'Taip, atvejis',ok:is},{t:'Ne, nėra atvejis',ok:!is}],explain:ex+' (Skirtingus kintamuosius galima pakeisti vienodais teiginiais, bet to paties kintamojo negalima pakeisti skirtingais.)'};}},
+  inf:{label:'Išvedimo taisyklė',gen(){
+    const g=Lg.genInf(); const keys=Object.keys(Lg.INF); const okSet=keys.filter(k=>Lg.checkInf(k,g.prem,g.conc));
+    return {prompt:'<p>Kuri išvedimo taisyklė leidžia gauti išvadą iš prielaidų?</p>'+premBlock(g.prem,g.conc),
+      options:keys.map(k=>({t:RULE_LABEL[k],ok:okSet.includes(k)})),
+      explain:'Tai <b>'+okSet.map(k=>RULE_LABEL[k]).join(' / ')+'</b>. Schema: <span class="mono">'+esc(schemeOf(okSet[0]))+'</span>'};}},
+  apply:{label:'Ar taisyklė pritaikyta teisingai?',gen(){
+    const g=Lg.genApply();
+    return {prompt:'<p>Ar išvada pagrįsta taisykle <b>'+RULE_LABEL[g.rule]+'</b>?</p>'+premBlock(g.prem,g.conc),
+      options:[{t:'Taip, pagrįsta',ok:g.valid},{t:'Ne, netinkamas taikymas',ok:!g.valid}],
+      explain:(g.valid?'Taip, atitinka schemą ':'Ne, išvada neatitinka schemos ')+'<span class="mono">'+esc(schemeOf(g.rule))+'</span>'+(g.valid?'.':'. Taisyklės taikomos tik visai eilutei ir tik tokia forma, kokia pateikta schemoje.')};}},
+  eqv:{label:'Ekvivalencijos taisyklė',gen(){
+    const g=Lg.genEqv(); const keys=Object.keys(Lg.EQV);
+    return {prompt:'<p>Kuri ekvivalencijos taisyklė paverčia pirmąją formulę antrąja?</p><div class="qbox">'+esc(Lg.str(g.src))+'<br><span class="muted">≡</span> '+esc(Lg.str(g.tgt))+'</div>',
+      options:keys.map(k=>({t:RULE_LABEL[k],ok:g.rules.includes(k)})),
+      explain:'Tai <b>'+g.rules.map(k=>RULE_LABEL[k]).join(' / ')+'</b>. Schema: <span class="mono">'+esc(schemeOf(g.rules[0]))+'</span>. Ekvivalencijos taisyklės taikomos ir visai eilutei, ir jos daliai.'};}},
+  pib:{label:'Pakankama ir būtina sąlyga',gen(){
+    const t=pick(PIB_TEMPLATES); const opts=shuffle(PIB_OPTS);
+    return {prompt:'<p>Kaip formalizuoti šį teiginį?</p><div class="qbox">'+esc(t.s)+'</div>',
+      options:opts.map(o=>({t:o,ok:o===t.a})),explain:'Teisingas atsakymas: <b class="mono">'+esc(t.a)+'</b>. '+esc(t.x)+' Mnemonika PIB: Pakankama → Būtina.'};}}
+};
+const TRAIN_KEYS=Object.keys(TRAIN);
+
+const KEYPAD=['∼','·','∨','→','≡','(',')','[',']'];
+function ttHtml(input){
+  const raw=input.trim(); if(!raw) throw new Error('Įveskite formulę');
+  let prem=[],conc=null;
+  const m=raw.split(/\s*(?:\/\s*∴|∴|\|-|⊢)\s*/);
+  if(m.length>1){ prem=m[0].split(/[;,]/).map(x=>x.trim()).filter(Boolean).map(Lg.parse); conc=Lg.parse(m[1]); }
+  else prem=raw.split(/[;]/).map(x=>x.trim()).filter(Boolean).map(Lg.parse);
+  const forms=conc?prem.concat([conc]):prem;
+  const vs=new Set(); forms.forEach(f=>Lg.vars(f,vs)); const V=Lg.sortVars(vs);
+  if(V.length>6) throw new Error('Per daug kintamųjų (daugiausia 6)');
+  // stulpeliai: kintamieji, tarpiniai poformuliai, formulės
+  const cols=[]; const seen=new Set();
+  function addSub(f){ if(f.t==='var') return; if(f.t==='not') addSub(f.a); else {addSub(f.l);addSub(f.r);} const k=Lg.str(f); if(!seen.has(k)){seen.add(k);cols.push({f,k});} }
+  const mainKeys=forms.map(f=>Lg.str(f));
+  forms.forEach(f=>addSub(f));
+  const R=Lg.rows(V); const T=b=>b?'T':'F';
+  let h='<div class="scroll"><table class="tt"><thead><tr>'+V.map(v=>'<th>'+v+'</th>').join('')+cols.map(c=>'<th>'+esc(c.k)+'</th>').join('')+'</tr></thead><tbody>';
+  R.forEach(env=>{
+    const allP=conc?prem.every(p=>Lg.evalF(p,env)):false; const bad=conc&&allP&&!Lg.evalF(conc,env);
+    h+='<tr'+(bad?' style="outline:2px solid var(--bad)"':'')+'>'+V.map(v=>'<td class="'+(env[v]?'t':'f')+'">'+T(env[v])+'</td>').join('')+cols.map(c=>{const val=Lg.evalF(c.f,env); return '<td class="'+(val?'t':'f')+(mainKeys.includes(c.k)?' out':'')+'">'+T(val)+'</td>';}).join('')+'</tr>';
   });
-  if(!('composer' in q.parts)) h+='<div class="fbrow" style="background:var(--surface2)"><div class="k">Kūrinys</div><div class="v"><strong>'+esc(w.c)+' – '+esc(w.ti)+'</strong></div><div></div></div>';
-  if(w.note) h+='<div class="hint">Egzamine: '+esc(w.note)+'.</div>';
-  h+='<div class="hint"><strong>Kaip atpažinti:</strong> '+esc(TOPICS[w.t].h)+'</div>';
-  h+='</div>';
-  return h;
+  h+='</tbody></table></div>';
+  let verdict='';
+  if(conc){ const v=Lg.validity(prem,conc); verdict=v.valid?'<div class="verdict ok">Argumentas pagrįstas: nėra eilutės, kurioje visos prielaidos teisingos, o išvada klaidinga.</div>':'<div class="verdict no">Argumentas nepagrįstas. Priešpavyzdis: '+v.vars.map(x=>x+' = '+(v.counter[x]?'T':'F')).join(', ')+' (raudonai apvesta eilutė).</div>'; }
+  else if(forms.length===1){ const vals=R.map(e=>Lg.evalF(forms[0],e)); const k=vals.every(Boolean)?'Tautologija (visada teisinga)':vals.every(x=>!x)?'Prieštara (visada klaidinga)':'Kontingentinė (kartais teisinga, kartais klaidinga)'; verdict='<div class="verdict ok" style="background:var(--surface2);color:var(--ink)">'+k+'</div>'; }
+  else if(forms.length===2){ const eq=R.every(e=>Lg.evalF(forms[0],e)===Lg.evalF(forms[1],e)); verdict='<div class="verdict '+(eq?'ok':'no')+'">'+(eq?'Formulės logiškai ekvivalentiškos.':'Formulės nėra ekvivalentiškos.')+'</div>'; }
+  return h+verdict;
 }
-function collect(q){return {w:q.w,parts:q.parts};}
-function nextQ(){
-  S.results.push(collect(S.queue[S.i]));
-  if(S.i+1<S.queue.length){S.i++;nextLoad();} else finish(true);
-}
-function finish(already){
-  if(already!==true){ const q=S.queue[S.i]; if(S.phase==='shown') S.results.push(collect(q)); }
-  S.phase='done'; stopPlayer(); showPlayer(false); renderSummary();
-}
-function renderSummary(){
-  const R=S.results; let pts=0,max=0; const byT={};
-  R.forEach(r=>{Object.values(r.parts).forEach(p=>{max++;if(p.ok)pts++;});
-    const b=byT[r.w.t]=byT[r.w.t]||{p:0,m:0}; Object.values(r.parts).forEach(p=>{b.m++;if(p.ok)b.p++;});});
-  const wrong=R.filter(r=>Object.values(r.parts).some(p=>!p.ok));
-  const pct=max?Math.round(pts/max*100):0;
-  let h='<section class="card"><h2>Rezultatai</h2>';
-  if(!R.length){h+='<p class="sub">Atsakytų klausimų nėra.</p>';}
-  else{
-    h+='<div class="row" style="margin-top:10px;gap:20px;align-items:flex-end"><div class="score">'+pct+'%</div><div class="sub">'+pts+' iš '+max+' dalių teisingai, '+R.length+' kūrinių</div></div>';
-    h+='<div class="grp"><span class="lbl">Pagal temas</span><div class="scroll"><table><thead><tr><th>Tema</th><th>Taškai</th><th></th></tr></thead><tbody>'+
-      Object.keys(byT).sort((a,b)=>a-b).map(t=>{const b=byT[t];return '<tr><td>'+esc(TOPICS[t].n)+'</td><td>'+b.p+' / '+b.m+'</td><td><div class="mini"><i style="width:'+(b.p/b.m*100)+'%"></i></div></td></tr>';}).join('')+'</tbody></table></div></div>';
-    if(wrong.length){
-      h+='<div class="grp"><span class="lbl">Ką kartoti</span><div class="scroll"><table><thead><tr><th>Kūrinys</th><th>Stilius</th><th>Klaidos</th></tr></thead><tbody>'+
-        wrong.map(r=>'<tr><td><a href="'+ytUrl(r.w.id)+'" target="_blank" rel="noopener" style="color:var(--accent)">'+esc(r.w.c)+' – '+esc(r.w.ti)+'</a></td><td>'+esc(TOPICS[r.w.t].n)+'</td><td>'+Object.keys(r.parts).filter(k=>!r.parts[k].ok).map(k=>({style:'stilius',composer:'kompozitorius',title:'pavadinimas'})[k]).join(', ')+'</td></tr>').join('')+'</tbody></table></div></div>';
-    }else h+='<p class="sub">Klaidų nebuvo.</p>';
+
+const Logic={
+  area:'logic',
+  render(el,sub){
+    sub=sub||'santrauka';
+    el.innerHTML='<div class="row" style="justify-content:space-between"><div><h2>Logika</h2><p class="sub">Teiginių logika, išvedimo ir ekvivalencijos taisyklės, tiesioginis išvedimas.</p></div>'+subtabs('logika',[['santrauka','Santrauka'],['taisykles','Taisyklės'],['treniruoklis','Treniruoklis'],['lentele','Teisingumo lentelė'],['irodymai','Įrodymų tikrintuvas']],sub)+'</div><div id="lb"></div>';
+    const B=$('#lb',el); (this[sub]||this.santrauka).call(this,B);
+  },
+  santrauka(B){
+    B.innerHTML='<div class="note card" style="padding:12px 14px;font-size:14px;margin-bottom:12px">Santrauka sudaryta iš jūsų įkeltų skaidrių (6, 7, 9, 14 ir 15 temos).</div>'+LOGIC_NOTES.map((t,i)=>'<details'+(i===0?' open':'')+'><summary><span>'+esc(t.title)+' <span class="muted" style="font-weight:400;font-size:14px">· '+esc(t.sub)+'</span></span></summary><div class="in">'+t.secs.map(s=>'<h4 style="margin-top:14px">'+esc(s.h)+'</h4>'+(s.table?'<div class="scroll"><table style="margin:8px 0"><thead><tr><th>Simbolis</th><th>Pavadinimas</th><th>Kalba</th></tr></thead><tbody>'+s.table.map(r=>'<tr><td class="mono" style="font-size:18px">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('')+'</tbody></table></div>':'')+(s.p||[]).map(p=>'<p style="margin-top:6px">'+esc(p)+'</p>').join('')).join('')+'</div></details>').join('');
+  },
+  taisykles(B){
+    const card=r=>'<div class="rcard"><div class="k">'+r.k+' <span class="muted" style="font-family:var(--f-body);font-weight:500">· '+esc(r.n)+'</span></div><div class="s">'+r.s.map((x,i,a)=>'<div'+(x.startsWith('∴')?' class="concl"':'')+'>'+esc(x)+'</div>').join('')+'</div></div>';
+    B.innerHTML='<h3>9 išvedimo taisyklės</h3><p class="sub" style="margin-bottom:10px">Taikomos tik visai įrodymo eilutei.</p><div class="grid g3">'+RULE_INFO.inf.map(card).join('')+'</div>'+
+    '<h3 style="margin-top:24px">Ekvivalencijos taisyklės</h3><p class="sub" style="margin-bottom:10px">Taikomos visai eilutei ir eilutės daliai. Skaidrėje minima 11 taisyklių, o lentelėje išvardyti 10 pavadinimų (Dup, ME ir kitos turi po dvi formas).</p><div class="grid g3">'+RULE_INFO.eqv.map(card).join('')+'</div>';
+  },
+  treniruoklis(B){
+    let mode=Store.get('trainMode','mix');
+    B.innerHTML='<section class="card"><div class="seg" id="tm"></div><div id="tq" style="margin-top:16px"></div></section>';
+    const start=()=>{
+      $('#tm',B).innerHTML=[['mix','Mišrus']].concat(TRAIN_KEYS.map(k=>[k,TRAIN[k].label])).map(([k,l])=>'<button class="chip" type="button" data-m="'+k+'" aria-pressed="'+(mode===k)+'">'+esc(l)+'</button>').join('');
+      $$('#tm button',B).forEach(b=>b.onclick=()=>{mode=b.dataset.m;Store.set('trainMode',mode);start();});
+      const gen=()=>{const k=mode==='mix'?pick(TRAIN_KEYS):mode; const q=TRAIN[k].gen(); q.prompt='<div class="muted mono" style="font-size:12px;margin-bottom:6px">'+esc(TRAIN[k].label)+'</div>'+q.prompt; return q;};
+      quizRun($('#tq',B),gen,'logic_'+mode,'Logikos treniruoklis');
+    };
+    start();
+  },
+  lentele(B){
+    B.innerHTML='<section class="card"><h3>Teisingumo lentelių generatorius</h3><p class="sub">Įveskite formulę (skliaustai ( ), [ ], { }). Kelias formules atskirkite „;“, argumentą rašykite su „∴“: <span class="mono">A → B ; A ∴ B</span>. Klaviatūroje galima rašyti ir <span class="mono">~ . v -&gt; &lt;-&gt;</span>.</p>'+
+    '<div class="fld" style="margin-top:12px"><label class="lbl" for="ttin">Formulė</label><input type="text" id="ttin" autocomplete="off" spellcheck="false" value="∼(A · B) ≡ (∼A ∨ ∼B)"></div>'+
+    '<div class="kbd" style="margin-top:10px">'+KEYPAD.concat(['∴',';']).map(k=>'<button type="button" data-k="'+k+'">'+k+'</button>').join('')+'</div>'+
+    '<div class="row" style="margin-top:10px"><button class="btn" id="ttgo" type="button">Sudaryti lentelę</button><span class="muted" style="font-size:13px">Pavyzdžiai:</span>'+['A → B ; ∼B ∴ ∼A','(A → B) ≡ (∼A ∨ B)','A ∨ B ; A ∴ ∼B','A → (B → C) ≡ (A · B) → C'].map(x=>'<button class="chip" type="button" data-ex="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div><div id="ttout" style="margin-top:16px"></div></section>';
+    const inp=$('#ttin',B), go=()=>{ try{ $('#ttout',B).innerHTML=ttHtml(inp.value); }catch(e){ $('#ttout',B).innerHTML='<div class="verdict no">'+esc(e.message)+'</div>'; } };
+    $$('[data-k]',B).forEach(b=>b.onclick=()=>{const s=inp.selectionStart||inp.value.length,e=inp.selectionEnd||s; inp.value=inp.value.slice(0,s)+b.dataset.k+inp.value.slice(e); inp.focus(); inp.setSelectionRange(s+1,s+1);});
+    $$('[data-ex]',B).forEach(b=>b.onclick=()=>{inp.value=b.dataset.ex;go();});
+    $('#ttgo',B).onclick=go; inp.addEventListener('keydown',e=>{if(e.key==='Enter')go();}); go();
+  },
+  irodymai(B){
+    B.innerHTML='<section class="card"><h3>Įrodymų tikrintuvas (FD)</h3><p class="sub">Įrašykite įrodymą: kiekviena eilutė su numeriu, išvedamosios eilutės gale taisyklė ir cituojamos eilutės. Paskutinę prielaidą pažymėkite <span class="mono">/∴ išvada</span>. Tikrintuvas patikrins kiekvieną žingsnį.</p>'+
+    '<div class="row" style="margin:10px 0">'+LOGIC_EXAMPLES.map((e,i)=>'<button class="chip" type="button" data-e="'+i+'">'+esc(e.n)+'</button>').join('')+'</div>'+
+    '<textarea id="pfin" rows="9" spellcheck="false"></textarea>'+
+    '<div class="kbd" style="margin-top:10px">'+KEYPAD.concat(['∴']).map(k=>'<button type="button" data-k="'+k+'">'+k+'</button>').join('')+'</div>'+
+    '<p class="muted" style="font-size:13px;margin-top:10px">Taisyklės: '+Object.keys(Lg.INF).concat(Object.keys(Lg.EQV)).join(', ')+'. Cituojant kelias eilutes atskirkite kableliais: <span class="mono">MP 1, 3</span>.</p>'+
+    '<div class="row" style="margin-top:6px"><button class="btn" id="pfgo" type="button">Tikrinti</button></div><div id="pfout"></div></section>';
+    const ta=$('#pfin',B); ta.value=LOGIC_EXAMPLES[1].t;
+    const go=()=>{
+      const o=$('#pfout',B);
+      try{
+        const r=Lg.checkProof(ta.value);
+        o.innerHTML='<div class="pf">'+r.rows.map(x=>'<div class="pfrow '+(x.just?(x.ok?'ok':'no'):(x.ok?'':'no'))+'"><span>'+x.n+'.</span><span>'+esc(x.text)+'</span><span class="m">'+(x.just?esc(x.just.rule+' '+x.just.nums.join(', '))+' · ':'')+esc(x.msg)+'</span></div>').join('')+'</div>'+
+        '<div class="verdict '+(r.ok?'ok':'no')+'">'+(r.ok?'Įrodymas teisingas'+(r.conclusion?': '+esc(r.concMsg):''):'Įrodymas neteisingas'+(r.concMsg?'. '+esc(r.concMsg):'. Pataisykite raudonai pažymėtas eilutes.'))+'</div>';
+      }catch(e){ o.innerHTML='<div class="verdict no">'+esc(e.message)+'</div>'; }
+    };
+    $$('[data-e]',B).forEach(b=>b.onclick=()=>{ta.value=LOGIC_EXAMPLES[+b.dataset.e].t;go();});
+    $$('[data-k]',B).forEach(b=>b.onclick=()=>{const s=ta.selectionStart,e=ta.selectionEnd; ta.value=ta.value.slice(0,s)+b.dataset.k+ta.value.slice(e); ta.focus(); ta.setSelectionRange(s+1,s+1);});
+    $('#pfgo',B).onclick=go; go();
   }
-  h+='<div class="row" style="margin-top:18px">'+(wrong.length?'<button class="btn" id="redo" type="button">Kartoti klaidas</button>':'')+'<button class="btn alt" id="again" type="button">Naujas testas</button></div></section>';
-  $('#view').innerHTML=h;
-  if($('#redo')) $('#redo').onclick=()=>{
-    const ids=new Set(wrong.map(r=>r.w.id));
-    S.queue=shuffle(wrong.map(r=>({w:r.w,pick:null,parts:null}))); S.i=0;S.results=[];S.phase='ask'; nextLoad();
+};
+Views.logika=Logic;
+
+/* ===================== PRADŽIA ===================== */
+let glyphRAF=null;
+function glyphs(cv){
+  const ctx=cv.getContext('2d'); const G=['♩','♪','♯','♭','∼','·','∨','→','≡','∴','♫','¬'];
+  let W,H,items=[];
+  const size=()=>{const r=cv.getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2);W=cv.width=r.width*d;H=cv.height=r.height*d;ctx.setTransform(1,0,0,1,0,0);};
+  size();
+  const css=getComputedStyle(document.body);
+  for(let i=0;i<26;i++) items.push({x:Math.random()*W,y:Math.random()*H,g:G[i%G.length],s:(14+Math.random()*26)*(devicePixelRatio>1?2:1),v:.1+Math.random()*.35,m:i%12<6});
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const draw=()=>{
+    ctx.clearRect(0,0,W,H);
+    const music=getComputedStyle(document.body).getPropertyValue('--music').trim()||'#b45f06', logic=getComputedStyle(document.body).getPropertyValue('--logic').trim()||'#0a7898';
+    items.forEach(it=>{ ctx.font=it.s+'px "Space Grotesk",serif'; ctx.fillStyle=(it.g.match(/[♩♪♯♭♫]/)?music:logic); ctx.globalAlpha=.35; ctx.fillText(it.g,it.x,it.y); if(!reduce){it.y-=it.v; if(it.y<-40){it.y=H+40;it.x=Math.random()*W;}} });
+    glyphRAF=requestAnimationFrame(draw);
   };
-  $('#again').onclick=()=>{S.phase='setup';S.msg='';renderSetup();};
+  draw();
 }
+const Home={
+  area:'home',
+  render(el){
+    const learned=Object.values(Store.get('learned',{})).filter(Boolean).length, qs=Store.get('qstats',{});
+    const pct=k=>{const s=qs[k]; return s&&s.n?Math.round(s.ok/s.n*100)+'% ('+s.n+')':'dar nebandyta';};
+    const logicN=Object.keys(qs).filter(k=>k.startsWith('logic_')).reduce((a,k)=>({n:a.n+qs[k].n,ok:a.ok+qs[k].ok}),{n:0,ok:0});
+    const dates=Store.get('dates',{});
+    const left=k=>{ if(!dates[k]) return null; return Math.ceil((new Date(dates[k]+'T00:00:00')-new Date())/864e5); };
+    const cd=(k,l)=>{const d=left(k); return '<div class="card"><div class="lbl">'+l+'</div>'+(d===null?'<div class="muted" style="margin-top:8px">Data nenustatyta. <a href="#/egzaminas">Nustatyti</a></div>':'<div class="count" style="margin-top:8px">'+(d>0?d:d===0?'Šiandien':'–')+'<span class="muted" style="font:500 15px var(--f-body)"> '+(d>0?'d. liko':d===0?'':'praėjo')+'</span></div>')+'</div>';};
+    el.innerHTML='<section class="hero"><canvas id="gl" aria-hidden="true"></canvas><span class="lbl">Sesijos konsolė</span><h1 style="margin:8px 0 10px"><span class="m">Muzika</span> ir <span class="l">logika</span>,<br>viena vieta.</h1><p style="max-width:520px">Klausymo testas, 20 muzikos istorijos klausimų, egzamino simuliatorius, logikos taisyklės, treniruoklis ir įrodymų tikrintuvas.</p>'+
+      '<div class="term"><div><span class="p">$</span> study --music --logic</div><div class="d">'+WORKS.length+' kūriniai · '+MQA.length+' klausimai · 19 taisyklių</div><div class="o">paruošta</div><div class="d">Paspauskite <span class="p">`</span> arba <span class="p">Ctrl+K</span> konsolei</div></div></section>'+
+      '<div class="grid g3">'+cd('music','Iki muzikos atsiskaitymo')+cd('logic','Iki logikos egzamino')+'<div class="card"><div class="lbl">Pažanga</div><div style="margin-top:8px;font-size:14px;line-height:1.8">Klausimai išmokti: <b>'+learned+' / 20</b><br>Klausymas: <b>'+pct('listen')+'</b><br>Logika: <b>'+(logicN.n?Math.round(logicN.ok/logicN.n*100)+'% ('+logicN.n+')':'dar nebandyta')+'</b></div></div></div>'+
+      '<div class="grid g2"><a class="navcard m" href="#/klausymas"><h3>Klausymas <span class="tag music">muzika</span></h3><p class="muted" style="margin:0">Spėkite stilių, kompozitorių ir kūrinį iš garso. 14 temų, '+WORKS.length+' kūriniai.</p></a>'+
+      '<a class="navcard m" href="#/muzika"><h3>Muzikos istorija <span class="tag music">muzika</span></h3><p class="muted" style="margin:0">20 klausimų su atsakymų planais, sąvokomis ir pavyzdžiais.</p></a>'+
+      '<a class="navcard l" href="#/logika"><h3>Logika <span class="tag logic">logika</span></h3><p class="muted" style="margin:0">Santraukos, 9 + 10 taisyklių, treniruoklis, teisingumo lentelės, įrodymų tikrintuvas.</p></a>'+
+      '<a class="navcard e" href="#/egzaminas"><h3>Egzaminas <span class="tag">tvarka</span></h3><p class="muted" style="margin:0">Tvarka, rubrika, simuliatorius su laikmačiu, literatūra, datos.</p></a></div>'+
+      '<div class="row"><a class="btn" style="text-decoration:none" href="#/muzika/'+(1+Math.floor(Math.random()*20))+'">Atsitiktinis muzikos klausimas</a><a class="btn alt" style="text-decoration:none" href="#/logika/treniruoklis">Greita logikos užduotis</a></div>';
+    cancelAnimationFrame(glyphRAF); glyphs($('#gl',el));
+  },
+  leave(){ cancelAnimationFrame(glyphRAF); }
+};
+Views.home=Home;
 
-/* ================= SĄRAŠAS ================= */
-function renderList(){
-  let h='<section class="card"><h2>Visi kūriniai</h2><p class="sub">Čia pavadinimai matomi. Spauskite „Klausyti“, kad išgirstumėte kūrinį ir pamatytumėte, kam jis priklauso.</p></section>';
-  TOPICS.forEach((t,i)=>{
-    const ws=WORKS.filter(w=>w.t===i); if(!ws.length) return;
-    h+='<section class="card tgroup" style="margin-top:12px"><h3>'+esc(t.n)+'</h3><p class="cnt" style="margin:0 0 6px">'+esc(t.h)+'</p>'+
-      ws.map(w=>'<div class="work"><div class="t"><strong>'+esc(w.c)+'</strong> – '+esc(w.ti)+'<span class="badge '+w.kind+'">'+(w.kind==='k'?'žinotinas':'stiliui')+'</span>'+(w.sub?'<span class="badge">'+esc(w.sub)+'</span>':'')+(w.note?'<div class="cnt">'+esc(w.note)+'</div>':'')+'</div><button class="ibtn" type="button" data-id="'+w.id+'">'+ICON_PLAY+'Klausyti</button></div>').join('')+'</section>';
-  });
-  $('#view').innerHTML=h;
-  $('#view').querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>{
-    const w=WORKS.find(x=>x.id===b.dataset.id); playWork(w,{cover:false}); nowPlaying(w);
-  }));
-}
+/* ===================== KONSOLĖ ===================== */
+const Con={
+  hist:[],hi:-1,
+  HASH:'447a013c27ab6556f71a6a8e767b36eb90588b6581faf600812db65e77d735dc', SALT:'sesijos-konsole-v1',
+  unlocked(){ try{return sessionStorage.getItem('con_ok')==='1';}catch(e){return false;} },
+  async check(pw){
+    if(!(window.crypto&&crypto.subtle)) throw new Error('Naršyklė nepalaiko saugaus patikrinimo (reikia https)');
+    const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+    const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(this.SALT),iterations:150000,hash:'SHA-256'},k,256);
+    return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')===this.HASH;
+  },
+  lockUI(){ const L=!this.unlocked(); this.inp.type=L?'password':'text'; this.inp.placeholder=L?'slaptažodis':'help'; this.inp.autocomplete=L?'current-password':'off'; },
+  init(){
+    this.box=$('#console'); this.out=$('#cout'); this.inp=$('#cinput');
+    $('#fab').onclick=()=>this.toggle(); $('#cbtn').onclick=()=>this.toggle(); $('#cclose').onclick=()=>this.toggle(false);
+    document.addEventListener('keydown',e=>{
+      const typing=/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName);
+      if((e.key==='`'&&!typing)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();this.toggle();}
+      else if(e.key==='Escape'&&!this.box.hidden){this.toggle(false);}
+    });
+    this.inp.addEventListener('keydown',e=>{
+      if(e.key==='Enter'&&!this.unlocked()){ const v=this.inp.value; this.inp.value=''; if(!v) return;
+        this.check(v).then(ok=>{ if(ok){ try{sessionStorage.setItem('con_ok','1');}catch(_){} this.lockUI(); this.print('Prisijungta. Rašykite help.','o'); } else this.print('Neteisingas slaptažodis','e'); }).catch(err=>this.print(err.message,'e')); }
+      else if(e.key==='Enter'){const v=this.inp.value.trim(); this.inp.value=''; if(v){this.hist.push(v);this.hi=this.hist.length;this.run(v);}}
+      else if(e.key==='ArrowUp'){ if(this.hi>0){this.hi--;this.inp.value=this.hist[this.hi];} e.preventDefault(); }
+      else if(e.key==='ArrowDown'){ if(this.hi<this.hist.length-1){this.hi++;this.inp.value=this.hist[this.hi];}else{this.hi=this.hist.length;this.inp.value='';} e.preventDefault(); }
+      else if(e.key==='Tab'){ e.preventDefault(); const p=this.inp.value.trim(); if(!p.includes(' ')){const m=Object.keys(this.cmds).filter(c=>c.startsWith(p)); if(m.length===1) this.inp.value=m[0]+' '; else if(m.length>1) this.print(m.join('  '),'d');} }
+    });
+    this.lockUI();
+    this.print(this.unlocked()?'Sesijos konsolė. Rašykite <b>help</b>, kad pamatytumėte komandas.':'Konsolė užrakinta. Įveskite slaptažodį ir spauskite Enter.','d',true);
+  },
+  toggle(v){ const show=v===undefined?this.box.hidden:v; this.box.hidden=!show; $('#fab').hidden=show; if(show) setTimeout(()=>this.inp.focus(),30); },
+  print(t,cls,html){ const d=document.createElement('div'); if(cls) d.className=cls; if(html) d.innerHTML=t; else d.textContent=t; this.out.appendChild(d); this.out.scrollTop=this.out.scrollHeight; },
+  run(line){
+    this.print('› '+line,'c');
+    const [cmd,...rest]=line.split(/\s+/); const arg=rest.join(' ');
+    const f=this.cmds[cmd.toLowerCase()];
+    if(!f) return this.print('Nežinoma komanda „'+cmd+'“. Rašykite help.','e');
+    try{ f.run.call(this,arg); }catch(e){ this.print('Klaida: '+e.message,'e'); }
+  },
+  cmds:{
+    help:{d:'komandų sąrašas',run(){ this.print(Object.keys(this.cmds).map(k=>k.padEnd(8)+' '+this.cmds[k].d+(this.cmds[k].u?'  ['+this.cmds[k].u+']':'')).join('\n')); }},
+    go:{d:'pereiti į skiltį',u:'go klausymas|muzika|logika|egzaminas|home',run(a){ const m={klausymas:'klausymas',muzika:'muzika',logika:'logika',egzaminas:'egzaminas',home:'',pradzia:'',taisykles:'logika/taisykles',trenir:'logika/treniruoklis',lentele:'logika/lentele',irodymai:'logika/irodymai',sarasas:'klausymas/sarasas'}; const k=(a||'').toLowerCase(); if(!(k in m)) throw new Error('Nežinoma skiltis. Bandykite: '+Object.keys(m).join(', ')); location.hash='#/'+m[k]; this.print('→ '+(m[k]||'pradžia'),'o'); }},
+    q:{d:'atidaryti muzikos klausimą',u:'q 1-20 | q random',run(a){ let n=a==='random'||!a?1+Math.floor(Math.random()*20):+a; if(!(n>=1&&n<=20)) throw new Error('Numeris 1–20'); location.hash='#/muzika/'+n; const q=MQA[n-1]; this.print(n+'. '+q.q,'o'); this.print(q.essence); }},
+    rule:{d:'taisyklės schema',u:'rule MP | rule DeM',run(a){ const k=(a||'').toLowerCase(); const r=RULE_INFO.inf.concat(RULE_INFO.eqv).find(x=>x.k.toLowerCase()===k); if(!r) throw new Error('Taisyklės: '+RULE_INFO.inf.concat(RULE_INFO.eqv).map(x=>x.k).join(', ')); this.print(r.k+' – '+r.n+'\n'+r.s.join('\n'),'o'); }},
+    tt:{d:'teisingumo lentelė',u:'tt A > B ; A ∴ B',run(a){ if(!a) throw new Error('Pvz.: tt ~(A.B) = (~A v ~B)'); const parts=a.split(/\s*(?:\/\s*∴|∴|\|-)\s*/); let prem=[],conc=null; if(parts.length>1){prem=parts[0].split(/[;,]/).filter(x=>x.trim()).map(Lg.parse);conc=Lg.parse(parts[1]);} else prem=a.split(';').filter(x=>x.trim()).map(Lg.parse); const forms=conc?prem.concat([conc]):prem; const vs=new Set(); forms.forEach(f=>Lg.vars(f,vs)); const V=Lg.sortVars(vs); if(V.length>5) throw new Error('Daugiausia 5 kintamieji'); const head=V.join(' ')+' │ '+forms.map(f=>Lg.str(f)).join(' │ '); const lines=[head,'─'.repeat(head.length)]; Lg.rows(V).forEach(env=>{lines.push(V.map(v=>env[v]?'T':'F').join(' ')+' │ '+forms.map(f=>{const s=Lg.str(f);return (Lg.evalF(f,env)?'T':'F').padEnd(s.length);}).join(' │ '));}); this.print(lines.join('\n')); if(conc){const v=Lg.validity(prem,conc); this.print(v.valid?'Argumentas pagrįstas':'Nepagrįstas, priešpavyzdis: '+v.vars.map(x=>x+'='+(v.counter[x]?'T':'F')).join(' '),v.valid?'o':'e');} else if(forms.length===1){const all=Lg.rows(V).map(e=>Lg.evalF(forms[0],e)); this.print(all.every(Boolean)?'Tautologija':all.every(x=>!x)?'Prieštara':'Kontingentinė','o');} }},
+    proof:{d:'proof <eilutės atskirtos |> (įrodymo patikra)',u:'proof 1. A>B | 2. A.C /∴ B | 3. A Simp 2 | 4. B MP 1,3',run(a){ if(!a) throw new Error('Pvz.: proof 1. A>B | 2. A.C /∴ B | 3. A Simp 2 | 4. B MP 1, 3'); const r=Lg.checkProof(a.split('|').join('\n')); r.rows.forEach(x=>this.print((x.ok?'✓ ':'✗ ')+x.n+'. '+x.text+'  — '+x.msg,x.ok?'o':'e')); this.print(r.ok?'Įrodymas teisingas':'Įrodymas neteisingas'+(r.concMsg?': '+r.concMsg:''),r.ok?'o':'e'); }},
+    search:{d:'ieškoti klausimuose ir kūriniuose',u:'search ligeti',run(a){ if(!a) throw new Error('Įveskite paieškos žodį'); const w=norm(a).split(' '); const qs=MQA.filter(q=>{const h=norm([q.q,q.essence,q.pts.join(' '),q.terms.join(' '),q.ex.map(e=>e.join(' ')).join(' ')].join(' '));return w.every(x=>h.includes(x));}); const ws=WORKS.filter(x=>{const h=norm(x.c+' '+x.ti+' '+TOPICS[x.t].n+' '+x.sub);return w.every(y=>h.includes(y));}); if(!qs.length&&!ws.length) return this.print('Nieko nerasta','d'); qs.forEach(q=>this.print('klausimas '+q.n+': '+q.q.slice(0,90),'o')); ws.slice(0,12).forEach(x=>this.print('kūrinys: '+x.c+' – '+x.ti+' ('+TOPICS[x.t].n+')')); }},
+    stats:{d:'statistika',run(){ const s=Store.get('qstats',{}); const L=Object.values(Store.get('learned',{})).filter(Boolean).length; this.print('Išmokta klausimų: '+L+'/20'); const ks=Object.keys(s); if(!ks.length) return this.print('Testų statistikos dar nėra','d'); ks.forEach(k=>this.print(k.padEnd(14)+s[k].ok+'/'+s[k].n+' ('+Math.round(s[k].ok/s[k].n*100)+'%)')); }},
+    date:{d:'nustatyti datą',u:'date music|logic 2027-01-15',run(a){ const m=a.match(/^(music|logic)\s+(\d{4}-\d{2}-\d{2})$/i); if(!m) throw new Error('Formatas: date music 2027-01-15'); const d=Store.get('dates',{}); d[m[1].toLowerCase()]=m[2]; Store.set('dates',d); this.print('Išsaugota. Liko '+Math.ceil((new Date(m[2]+'T00:00:00')-new Date())/864e5)+' d.','o'); }},
+    theme:{d:'tema',u:'theme dark|light|auto',run(a){ if(!['dark','light','auto'].includes(a)) throw new Error('dark, light arba auto'); Store.set('theme',a); applyTheme(a); this.print('Tema: '+a,'o'); }},
+    reset:{d:'ištrinti išsaugotą progresą',u:'reset confirm',run(a){ if(a!=='confirm') return this.print('Jei tikrai norite, rašykite: reset confirm','e'); Store.d={}; Store.save(); this.print('Duomenys ištrinti. Perkraukite puslapį.','o'); }},
+    clear:{d:'išvalyti ekraną',run(){ this.out.innerHTML=''; }},
+    logout:{d:'atsijungti nuo konsolės',run(){ try{sessionStorage.removeItem('con_ok');}catch(_){} this.out.innerHTML=''; this.lockUI(); this.print('Atsijungta. Konsolė užrakinta.','d'); }},
+    about:{d:'apie svetainę',run(){ this.print('Sesijos konsolė: muzikos istorija ir logika. Duomenys saugomi tik jūsų naršyklėje.'); }}
+  }
+};
 
-/* ================= PALEIDIMAS ================= */
-$('#subline').textContent='Šiuolaikinė muzika · '+TOPICS.length+' temų · '+WORKS.length+' kūrinių';
-if(location.protocol==='file:') $('#fileBanner').hidden=false;
-renderSetup();
+/* ===================== PALEIDIMAS ===================== */
+(function boot(){
+  $('#themeBtn').onclick=()=>{ const o=['auto','dark','light']; const c=Store.get('theme','auto'); const n=o[(o.indexOf(c)+1)%3]; Store.set('theme',n); applyTheme(n); $('#themeBtn').title='Tema: '+n; };
+  if(location.protocol==='file:') $('#fileBanner').hidden=false;
+  Con.init(); navigate();
+})();
+
 </script>
 </body>
 </html>
