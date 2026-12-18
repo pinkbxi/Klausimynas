@@ -1429,6 +1429,32 @@ const LSTAT = Store.get('listen_stats',{});
 const saveL=()=>{Store.set('listen_opts',LOPT);Store.set('listen_stats',LSTAT);};
 
 const PL={player:null,ready:null,cover:true,pendingRandom:false,timer:null,state:-1,cur:null,seeking:false};
+PL.local=false;
+/* Savi garso failai: laikomi tik šios naršyklės IndexedDB, niekur neįkeliami. */
+const Loc={
+  has:new Set(),
+  open(){ return this.dbp||(this.dbp=new Promise(res=>{ try{ const r=indexedDB.open('modus_audio',1); r.onupgradeneeded=()=>r.result.createObjectStore('a'); r.onsuccess=()=>res(r.result); r.onerror=()=>res(null); }catch(e){ res(null); } })); },
+  async tx(mode,fn){ const db=await this.open(); if(!db) return null; return new Promise(res=>{ try{ const t=db.transaction('a',mode); const rq=fn(t.objectStore('a')); t.oncomplete=()=>res(rq&&rq.result!==undefined?rq.result:true); t.onerror=t.onabort=()=>res(null); }catch(e){ res(null); } }); },
+  async init(){ const k=await this.tx('readonly',s=>s.getAllKeys()); if(Array.isArray(k)) k.forEach(x=>this.has.add(x)); },
+  async get(id){ if(!this.has.has(id)) return null; const b=await this.tx('readonly',s=>s.get(id)); return (b&&b!==true)?b:null; },
+  async put(id,blob){ const r=await this.tx('readwrite',s=>s.put(blob,id)); if(r){ this.has.add(id); return true; } return false; },
+  async del(id){ await this.tx('readwrite',s=>s.delete(id)); this.has.delete(id); }
+};
+Loc.init();
+const LP={
+  a:null, url:null,
+  el(){ if(!this.a){ const a=new Audio(); a.preload='auto';
+    a.addEventListener('play',()=>{ if(PL.local) onPState({data:1}); }); a.addEventListener('pause',()=>{ if(PL.local) onPState({data:2}); }); a.addEventListener('ended',()=>{ if(PL.local) onPState({data:0}); });
+    a.addEventListener('error',()=>{ if(PL.local&&a.src) perr('Nepavyko paleisti šio failo. Pabandykite .mp3, .wav arba .m4a.'); });
+    this.a=a; } return this.a; },
+  playVideo(){ this.el().play().catch(()=>{}); }, pauseVideo(){ if(this.a) this.a.pause(); },
+  seekTo(t){ this.el().currentTime=Math.max(0,t); }, getCurrentTime(){ return this.a?this.a.currentTime:0; },
+  getDuration(){ const d=this.a?this.a.duration:0; return isFinite(d)?d:0; },
+  load(blob,random){ const a=this.el(); a.pause(); if(this.url) URL.revokeObjectURL(this.url); this.url=URL.createObjectURL(blob);
+    a.onloadedmetadata=()=>{ a.onloadedmetadata=null; const d=this.getDuration(); if(random&&d>90) a.currentTime=d*(0.08+Math.random()*0.6); };
+    a.src=this.url; a.load(); a.play().catch(()=>{}); }
+};
+const AP=()=>PL.local?LP:PL.player;
 const ICON_PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>';
 const ICON_PAUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h4v13H3zM9 1.5h4v13H9z"/></svg>';
 function loadApi(){
@@ -1461,13 +1487,19 @@ function openFix(w,msg){
   const hasOv=!!Store.get('yt',{})[w.id];
   B.hidden=false;
   B.innerHTML=(msg?'<div class="perr" style="margin-bottom:6px">'+esc(msg)+'</div>':'')+
-    '<div class="muted" style="font-size:13px;margin-bottom:6px">Reklamų pašalinti negaliu, jas rodo „YouTube“. Padeda „YouTube Premium“ (prisijungus šioje naršyklėje) arba kitas to paties kūrinio įrašas. Įklijuokite „YouTube“ nuorodą:</div>'+
+    '<div class="muted" style="font-size:13px;margin-bottom:6px">Geriausias sprendimas: pasirinkite savo turimą šio kūrinio garso failą (.mp3, .wav, .m4a). Jis lieka tik šioje naršyklėje ir niekur neįkeliamas. Arba įklijuokite kitą „YouTube“ nuorodą (reklamų pašalinti negaliu, padeda „YouTube Premium“):</div>'+
+    '<div class="row" style="margin-bottom:8px"><label class="btn sm" style="cursor:pointer">Pasirinkti savo garso failą<input type="file" id="fixfile" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg" hidden></label>'+(Loc.has.has(w.id)?'<button class="btn alt sm" id="fixdelfile" type="button">Pašalinti mano failą</button>':'')+'</div>'+
     '<div class="row"><input type="text" id="fixin" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off" style="flex:1 1 240px;min-width:0"><button class="btn sm" id="fixgo" type="button">Išbandyti</button>'+
     (hasOv?'<button class="btn alt sm" id="fixreset" type="button">Grąžinti originalą</button>':'')+
     (inTest?'<button class="btn alt sm" id="fixskip" type="button">Praleisti šį kūrinį</button>':'')+
     '<button class="btn alt sm" id="fixclose" type="button">Uždaryti</button></div><div id="fixmsg" class="perr" style="margin-top:6px" hidden></div>';
   $('#fixgo').onclick=()=>{ const p=ytParse($('#fixin').value); const m=$('#fixmsg'); if(!p){ m.textContent='Nepavyko atpažinti nuorodos.'; m.hidden=false; return; }
     const o=Store.get('yt',{}); o[w.id]=p; Store.set('yt',o); const b=Store.get('ytbad',{}); delete b[w.id]; Store.set('ytbad',b); B.hidden=true; playWork(w,{cover:PL.cover,random:false}); if(!inTest) nowPlaying(w); };
+  $('#fixfile').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const m=$('#fixmsg');
+    if(f.size>150*1024*1024){ m.textContent='Failas per didelis (daugiau nei 150 MB).'; m.hidden=false; return; }
+    const ok=await Loc.put(w.id,f); if(!ok){ m.textContent='Naršyklė neleido išsaugoti failo (gali būti privatus langas).'; m.hidden=false; return; }
+    B.hidden=true; playWork(w,{cover:PL.cover,random:false}); if(!inTest) nowPlaying(w); };
+  if(Loc.has.has(w.id)) $('#fixdelfile').onclick=async()=>{ await Loc.del(w.id); B.hidden=true; playWork(w,{cover:PL.cover}); if(!inTest) nowPlaying(w); };
   if(hasOv) $('#fixreset').onclick=()=>{ const o=Store.get('yt',{}); delete o[w.id]; Store.set('yt',o); B.hidden=true; playWork(w,{cover:PL.cover}); };
   if(inTest) $('#fixskip').onclick=()=>{ B.hidden=true; Listen.skipBroken(); };
   $('#fixclose').onclick=()=>{ B.hidden=true; };
@@ -1480,7 +1512,7 @@ function ensurePlayer(){
     if(location.protocol.startsWith('http')) vars.origin=location.origin;
     PL.player=new YT.Player('yt',{width:'100%',height:'100%',playerVars:vars,events:{
       onReady:()=>{startPoll();res();},
-      onStateChange:onPState,
+      onStateChange:e=>{ if(!PL.local) onPState(e); },
       onError:e=>{
         const m={2:'Neteisingas vaizdo identifikatorius.',5:'Grotuvo klaida.',100:'Vaizdo įrašas nerastas arba pašalintas.',101:'Autorius neleidžia įterpti šio įrašo.',150:'Autorius neleidžia įterpti šio įrašo.',153:'„YouTube“ nepriėmė puslapio šaltinio (klaida 153). Paleiskite per vietinį serverį arba GitHub Pages.'};
         perr('');
@@ -1495,13 +1527,13 @@ function onPState(e){
   ['#stage','#playerCard'].forEach(s=>$(s).classList.toggle('playing',playing));
   $('#bPlay').innerHTML=(playing?ICON_PAUSE+'Pauzė':ICON_PLAY+'Groti');
   if(playing) perr('');
-  if(playing&&PL.pendingRandom){ const d=PL.player.getDuration(); if(d>90){ PL.pendingRandom=false; PL.player.seekTo(d*(0.08+Math.random()*0.6),true); } }
+  if(playing&&PL.pendingRandom&&!PL.local){ const d=PL.player.getDuration(); if(d>90){ PL.pendingRandom=false; PL.player.seekTo(d*(0.08+Math.random()*0.6),true); } }
 }
 function startPoll(){
   clearInterval(PL.timer);
   PL.timer=setInterval(()=>{
-    if(!PL.player||!PL.player.getCurrentTime) return;
-    const t=PL.player.getCurrentTime(), d=PL.player.getDuration();
+    const P=AP(); if(!P||!P.getCurrentTime) return;
+    const t=P.getCurrentTime(), d=P.getDuration();
     if(!PL.seeking) $('#seek').value=d?Math.round(t/d*1000):0;
     $('#time').textContent=fmt(t)+' / '+fmt(d);
   },300);
@@ -1509,19 +1541,26 @@ function startPoll(){
 function setCover(on){PL.cover=on;$('#cover').hidden=!on;$('#stage').classList.toggle('hid',!!on);}
 function showPlayer(v){$('#playerCard').hidden=!v;}
 async function playWork(w,o){
-  o=o||{}; PL.cur=w; perr(''); $('#fixbox').hidden=true; showPlayer(true); setCover(!!o.cover); $('#nowp').hidden=true; $('#bPlay').innerHTML=ICON_PLAY+'Groti';
-  try{ await ensurePlayer(); PL.pendingRandom=!!o.random&&!w.fs&&!startOf(w); PL.player.loadVideoById({videoId:vidOf(w),startSeconds:startOf(w)}); }catch(e){}
+  o=o||{}; PL.cur=w; perr(''); $('#fixbox').hidden=true; showPlayer(true); $('#nowp').hidden=true; $('#bPlay').innerHTML=ICON_PLAY+'Groti';
+  const blob=await Loc.get(w.id); if(PL.cur!==w) return;
+  if(blob){
+    try{ if(PL.player&&PL.player.pauseVideo) PL.player.pauseVideo(); }catch(e){}
+    PL.local=true; PL.pendingRandom=false; setCover(true); $('#cover p').textContent=o.cover?'Pavadinimas paslėptas':'Groja jūsų garso failas';
+    LP.load(blob,!!o.random); return;
+  }
+  LP.pauseVideo(); PL.local=false; setCover(!!o.cover); $('#cover p').textContent='Pavadinimas paslėptas';
+  try{ await ensurePlayer(); if(PL.cur!==w) return; PL.pendingRandom=!!o.random&&!w.fs&&!startOf(w); PL.player.loadVideoById({videoId:vidOf(w),startSeconds:startOf(w)}); }catch(e){}
 }
-function stopPlayer(){ try{ if(PL.player&&PL.player.pauseVideo) PL.player.pauseVideo(); }catch(e){} }
-function nowPlaying(w){ const n=$('#nowp'); n.hidden=false; n.innerHTML='Groja: <strong>'+esc(w.c)+' – '+esc(w.ti)+'</strong> · <a href="'+ytUrl(vidOf(w))+'" target="_blank" rel="noopener">Atidaryti „YouTube“</a>'; }
+function stopPlayer(){ try{ if(PL.player&&PL.player.pauseVideo) PL.player.pauseVideo(); }catch(e){} LP.pauseVideo(); }
+function nowPlaying(w){ const n=$('#nowp'); n.hidden=false; n.innerHTML='Groja: <strong>'+esc(w.c)+' – '+esc(w.ti)+'</strong> · '+(Loc.has.has(w.id)?'jūsų failas':'<a href="'+ytUrl(vidOf(w))+'" target="_blank" rel="noopener">Atidaryti „YouTube“</a>'); }
 (function bindPlayer(){
   $('#fixtoggle').addEventListener('click',()=>{ if(PL.cur) openFix(PL.cur,''); });
   $('#bPlay').innerHTML=ICON_PLAY+'Groti';
-  $('#bPlay').addEventListener('click',()=>{ if(PL.player) PL.state===1?PL.player.pauseVideo():PL.player.playVideo(); });
-  $('#bBack').addEventListener('click',()=>{ if(PL.player) PL.player.seekTo(Math.max(0,PL.player.getCurrentTime()-10),true); });
-  $('#bFwd').addEventListener('click',()=>{ if(PL.player) PL.player.seekTo(PL.player.getCurrentTime()+10,true); });
+  $('#bPlay').addEventListener('click',()=>{ const P=AP(); if(P) PL.state===1?P.pauseVideo():P.playVideo(); });
+  $('#bBack').addEventListener('click',()=>{ const P=AP(); if(P) P.seekTo(Math.max(0,P.getCurrentTime()-10),true); });
+  $('#bFwd').addEventListener('click',()=>{ const P=AP(); if(P) P.seekTo(P.getCurrentTime()+10,true); });
   const sk=$('#seek'); sk.addEventListener('input',()=>{PL.seeking=true;});
-  sk.addEventListener('change',()=>{ if(PL.player){const d=PL.player.getDuration(); PL.player.seekTo(d*sk.value/1000,true);} PL.seeking=false; });
+  sk.addEventListener('change',()=>{ const P=AP(); if(P){const d=P.getDuration(); P.seekTo(d*sk.value/1000,true);} PL.seeking=false; });
 })();
 
 /* ---------- testas ---------- */
@@ -1596,7 +1635,7 @@ const Listen={
     if(!shown){
       $$('[data-s]',B).forEach(b=>b.addEventListener('click',()=>{q.pick=+b.dataset.s;$$('[data-s]',B).forEach(x=>x.setAttribute('aria-pressed',+x.dataset.s===q.pick));}));
       $('#chk').onclick=()=>this.check(false); $('#dk').onclick=()=>this.check(true);
-      $('#rep').onclick=()=>{ if(PL.player){PL.pendingRandom=false;PL.player.seekTo(0,true);PL.player.playVideo();} };
+      $('#rep').onclick=()=>{ const P=AP(); if(P){PL.pendingRandom=false;P.seekTo(0,true);P.playVideo();} };
       ['fc','ft','styleText'].forEach(id=>{const e=document.getElementById(id); if(e) e.addEventListener('keydown',ev=>{if(ev.key==='Enter')this.check(false);});});
     } else {
       $('#nx').onclick=()=>this.next(); $('#end').onclick=()=>this.finish();
@@ -1656,7 +1695,7 @@ const Listen={
     TOPICS.forEach((t,i)=>{
       if(only!==null&&only!==i) return; const ws=WORKS.filter(w=>w.t===i); if(!ws.length) return;
       h+='<section class="card" id="top'+i+'" style="margin-bottom:12px"><h3>'+esc(t.n)+'</h3><p class="muted" style="margin:4px 0 8px;font-size:14px">'+esc(t.h)+'</p>'+
-        ws.map(w=>'<div class="work"><div class="t"><strong>'+esc(w.c)+'</strong> – '+esc(w.ti)+' <span class="tag '+(w.kind==='k'?'acc':'')+'">'+(w.kind==='k'?'žinotinas':'stiliui')+'</span>'+(w.sub?' <span class="tag">'+esc(w.sub)+'</span>':'')+(w.note?'<div class="muted" style="font-size:13px">'+esc(w.note)+'</div>':'')+'</div><button class="ibtn" type="button" data-id="'+w.id+'">'+ICON_PLAY+'Klausyti</button><button class="linkbtn" type="button" data-fix="'+w.id+'" title="Pakeisti įrašą">'+(Store.get('ytbad',{})[w.id]?'⚠ ':'')+'Pakeisti įrašą</button></div>').join('')+'</section>';
+        ws.map(w=>'<div class="work"><div class="t"><strong>'+esc(w.c)+'</strong> – '+esc(w.ti)+' <span class="tag '+(w.kind==='k'?'acc':'')+'">'+(w.kind==='k'?'žinotinas':'stiliui')+'</span>'+(w.sub?' <span class="tag">'+esc(w.sub)+'</span>':'')+(Loc.has.has(w.id)?' <span class="tag acc">jūsų failas</span>':'')+(w.note?'<div class="muted" style="font-size:13px">'+esc(w.note)+'</div>':'')+'</div><button class="ibtn" type="button" data-id="'+w.id+'">'+ICON_PLAY+'Klausyti</button><button class="linkbtn" type="button" data-fix="'+w.id+'" title="Pakeisti įrašą">'+(Store.get('ytbad',{})[w.id]?'⚠ ':'')+'Pakeisti įrašą</button></div>').join('')+'</section>';
     });
     this.body.innerHTML=h;
     $$('[data-fix]',this.body).forEach(b=>b.addEventListener('click',()=>{ const w=WORKS.find(x=>x.id===b.dataset.fix); playWork(w,{cover:false}); nowPlaying(w); openFix(w,''); }));
